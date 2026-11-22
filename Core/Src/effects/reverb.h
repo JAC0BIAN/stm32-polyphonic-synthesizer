@@ -27,11 +27,13 @@ typedef struct{
 typedef struct{
 	R_Voice		voices[NR];
 	float		beta;
+	float		mix;
 	Allpass 	ap[2];
     LPF 		lpf;
 }Reverb;
 
 void 	Reverb_Init(Reverb * r);
 float 	Reverb_Process(Reverb * r, float x);
+void 	Reverb_SetParams(Reverb *r, float rt60_s, float damp_hz, float mix);
 
 #endif /* SRC_EFFECTS_REVERB_H_ */

@@ -24,12 +24,64 @@ public:
 
     virtual void volumeChanged(int value) override;
     virtual void muteToggled() override;
-    virtual void handleGestureEvent(const touchgfx::GestureEvent& evt) override;
+    //virtual void handleGestureEvent(const touchgfx::GestureEvent& evt) override;
 
     virtual void toggleLanguage();
     virtual void handleTickEvent() override;
+
+    virtual void editReverbClicked() override;
+    virtual void editDelayClicked() override;
+    virtual void editChorusClicked() override;
+    virtual void editFlangerClicked() override;
+    virtual void editPhaserClicked() override;
+    virtual void editOverdriveClicked() override;
+    virtual void editDistortionClicked() override;
+    virtual void editCompressorClicked() override;
+    virtual void effectsBack() override;
+
+    virtual void reverbDecayChanged(int value) override;
+    virtual void reverbDampingChanged(int value) override;
+    virtual void reverbMixChanged(int value) override;
+
+    virtual void delayBPMChanged(int value) override;
+    virtual void delayNoteChanged(int value) override;
+    virtual void delayRepeatsChanged(int value) override;
+    virtual void delayDampingChanged(int value) override;
+
+    virtual void chorusVoicesChanged(int value) override;
+    virtual void chorusRateChanged(int value) override;
+    virtual void chorusDepthChanged(int value) override;
+    virtual void chorusDelayChanged(int value) override;
+    virtual void chorusMixChanged(int value) override;
+
+    virtual void flangerRateChanged(int value) override;
+    virtual void flangerDepthChanged(int value) override;
+    virtual void flangerDelayChanged(int value) override;
+    virtual void flangerFeedbackChanged(int value) override;
+    virtual void flangerMixChanged(int value) override;
+
+    virtual void phaserRateChanged(int value) override;
+    virtual void phaserDepthChanged(int value) override;
+    virtual void phaserCenterChanged(int value) override;
+    virtual void phaserFeedbackChanged(int value) override;
+    virtual void phaserStagesChanged(int value) override;
+    virtual void phaserMixChanged(int value) override;
+
+    //TODO: add adjustable overdrive, distortion & compressor params (changed in GUI)
 protected:
     bool midiShown = false;
+
+    enum EffectPanel { PANEL_NONE, PANEL_REVERB, PANEL_DELAY, PANEL_CHORUS, PANEL_FLANGER,
+                       PANEL_PHASER, PANEL_OVERDRIVE, PANEL_DISTORTION, PANEL_COMPRESSOR };
+    EffectPanel activePanel = PANEL_NONE;
+
+    void showPanel(EffectPanel p);
+    void updateReverbLabels();
+    void updateDelayLabels();
+    void updateChorusLabels();
+    void updateFlangerLabels();
+    void updatePhaserLabels();
+    //TODO: add adjustable overdrive, distortion & compressor params (changed in GUI)
 };
 
 #endif // SCREEN1VIEW_HPP

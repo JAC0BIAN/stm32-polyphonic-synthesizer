@@ -691,43 +691,6 @@
             "AutoSize": true
           },
           {
-            "Type": "SlideMenu",
-            "Name": "volumeMenu",
-            "X": 400,
-            "Width": 80,
-            "Height": 272,
-            "FileNameBackground": "right_slide_menu_background.png",
-            "UseButton": true,
-            "FileNameButtonPressed": "right_slide_menu_button.png",
-            "FileNameButtonReleased": "right_slide_menu_button.png",
-            "ButtonY": 110,
-            "State": "Collapsed",
-            "ExpandDirection": "West",
-            "Easing": "Cubic",
-            "EasingOption": "InOut",
-            "AnimationDuration": 300,
-            "VisiblePixelsWhenCollapsed": 30,
-            "ExpandedStateTimeout": 10000,
-            "Components": [
-              {
-                "Type": "Slider",
-                "Name": "volume",
-                "X": 41,
-                "Y": 24,
-                "Width": 24,
-                "Height": 224,
-                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_track_small.png",
-                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_filler_small.png",
-                "Indicator": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_round_light.png",
-                "BackgroundX": 9,
-                "BackgroundY": 12,
-                "IndicatorMax": 200,
-                "ValueMax": 100,
-                "InitValue": 50
-              }
-            ]
-          },
-          {
             "Type": "FlexButton",
             "Name": "basicButton",
             "X": 84,
@@ -860,7 +823,7 @@
                     "Type": "IconButtonStyle",
                     "Y": 1,
                     "IconReleased": "__generated\\icon_theme_images_hardware_keyboard_arrow_left_32_32_E8F6FB.svg.png",
-                    "IconPressed": "__generated\\icon_theme_images_action_done_32_32_E8F6FB.svg.png"
+                    "IconPressed": "__generated\\icon_theme_images_hardware_keyboard_arrow_left_32_32_E8F6FB.svg.png"
                   },
                   {
                     "Type": "BoxWithBorderButtonStyle",
@@ -1282,7 +1245,7 @@
                     "Type": "IconButtonStyle",
                     "Y": 1,
                     "IconReleased": "__generated\\icon_theme_images_hardware_keyboard_arrow_left_32_32_E8F6FB.svg.png",
-                    "IconPressed": "__generated\\icon_theme_images_action_done_32_32_E8F6FB.svg.png"
+                    "IconPressed": "__generated\\icon_theme_images_hardware_keyboard_arrow_left_32_32_E8F6FB.svg.png"
                   },
                   {
                     "Type": "BoxWithBorderButtonStyle",
@@ -2211,6 +2174,43 @@
             "ScalingAlgorithm": "Nearest-neighbor"
           },
           {
+            "Type": "SlideMenu",
+            "Name": "volumeMenu",
+            "X": 400,
+            "Width": 80,
+            "Height": 272,
+            "FileNameBackground": "right_slide_menu_background.png",
+            "UseButton": true,
+            "FileNameButtonPressed": "right_slide_menu_button.png",
+            "FileNameButtonReleased": "right_slide_menu_button.png",
+            "ButtonY": 110,
+            "State": "Collapsed",
+            "ExpandDirection": "West",
+            "Easing": "Cubic",
+            "EasingOption": "InOut",
+            "AnimationDuration": 300,
+            "VisiblePixelsWhenCollapsed": 30,
+            "ExpandedStateTimeout": 10000,
+            "Components": [
+              {
+                "Type": "Slider",
+                "Name": "volume",
+                "X": 41,
+                "Y": 24,
+                "Width": 24,
+                "Height": 224,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_round_light.png",
+                "BackgroundX": 9,
+                "BackgroundY": 12,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "InitValue": 50
+              }
+            ]
+          },
+          {
             "Type": "FlexButton",
             "Name": "additiveButton",
             "X": 153,
@@ -3055,6 +3055,1300 @@
             ]
           },
           {
+            "Type": "Container",
+            "Name": "compressorSliders",
+            "X": 16,
+            "Y": 17,
+            "Width": 384,
+            "Height": 193,
+            "Visible": false,
+            "Components": [
+              {
+                "Type": "Box",
+                "Name": "box_7",
+                "Width": 384,
+                "Height": 193,
+                "Color": {
+                  "Red": 135,
+                  "Green": 135,
+                  "Blue": 135
+                },
+                "Alpha": 90
+              },
+              {
+                "Type": "TextArea",
+                "Name": "effectName_7",
+                "X": 233,
+                "Y": 163,
+                "Width": 144,
+                "Height": 24,
+                "TextId": "COMPRESSOR",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              }
+            ]
+          },
+          {
+            "Type": "Container",
+            "Name": "distortionSliders",
+            "X": 16,
+            "Y": 17,
+            "Width": 384,
+            "Height": 193,
+            "Visible": false,
+            "Components": [
+              {
+                "Type": "Box",
+                "Name": "box_6",
+                "Width": 384,
+                "Height": 193,
+                "Color": {
+                  "Red": 135,
+                  "Green": 135,
+                  "Blue": 135
+                },
+                "Alpha": 90
+              },
+              {
+                "Type": "TextArea",
+                "Name": "effectName_6",
+                "X": 247,
+                "Y": 163,
+                "Width": 130,
+                "Height": 24,
+                "TextId": "DISTORTION",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              }
+            ]
+          },
+          {
+            "Type": "Container",
+            "Name": "overdriveSliders",
+            "X": 16,
+            "Y": 17,
+            "Width": 384,
+            "Height": 193,
+            "Visible": false,
+            "Components": [
+              {
+                "Type": "Box",
+                "Name": "box_5",
+                "Width": 384,
+                "Height": 193,
+                "Color": {
+                  "Red": 135,
+                  "Green": 135,
+                  "Blue": 135
+                },
+                "Alpha": 90
+              },
+              {
+                "Type": "TextArea",
+                "Name": "effectName_5",
+                "X": 256,
+                "Y": 163,
+                "Width": 121,
+                "Height": 24,
+                "TextId": "OVERDRIVE",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              }
+            ]
+          },
+          {
+            "Type": "ScrollableContainer",
+            "Name": "phaserSliders",
+            "X": 16,
+            "Y": 17,
+            "Width": 384,
+            "Height": 193,
+            "Visible": false,
+            "VerticalScrollEnabled": true,
+            "ScrollbarsVisibleOnPressed": true,
+            "ScrollbarsColor": {
+              "Red": 48,
+              "Green": 48,
+              "Blue": 48
+            },
+            "ScrollbarsAlpha": 255,
+            "Components": [
+              {
+                "Type": "Box",
+                "Name": "box_4",
+                "Width": 384,
+                "Height": 284,
+                "Color": {
+                  "Red": 135,
+                  "Green": 135,
+                  "Blue": 135
+                },
+                "Alpha": 90
+              },
+              {
+                "Type": "TextArea",
+                "Name": "phaserFeedbackValue",
+                "X": 81,
+                "Y": 178,
+                "Width": 88,
+                "Height": 12,
+                "TextId": "__SingleUse_3N3T",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "phaserFeedback",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "phaserRateSlider",
+                "X": 13,
+                "Y": 15,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "ValueMin": 1,
+                "InitValue": 50,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "phaserMixValue",
+                "X": 85,
+                "Y": 265,
+                "Width": 81,
+                "Height": 12,
+                "TextId": "__SingleUse_KPFK",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "phaserMix",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "phaserDepthSlider",
+                "X": 13,
+                "Y": 60,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 95,
+                "InitValue": 50,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "phaserCenterValue",
+                "X": 88,
+                "Y": 131,
+                "Width": 74,
+                "Height": 12,
+                "TextId": "__SingleUse_9VMA",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "phaserCenter",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "phaserCenterSlider",
+                "X": 13,
+                "Y": 107,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 50,
+                "ValueMin": -50,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "phaserDepthValue",
+                "X": 89,
+                "Y": 84,
+                "Width": 72,
+                "Height": 12,
+                "TextId": "__SingleUse_5QSB",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "phaserDepth",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "phaserFeedbackSlider",
+                "X": 13,
+                "Y": 154,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 90,
+                "ValueMin": -90,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "phaserStagesValue",
+                "X": 101,
+                "Y": 222,
+                "Width": 49,
+                "Height": 12,
+                "TextId": "__SingleUse_A381",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "phaserStages",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "phaserStagesSlider",
+                "X": 13,
+                "Y": 198,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 8,
+                "ValueMin": 2,
+                "InitValue": 6,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "phaserRateValue",
+                "X": 87,
+                "Y": 39,
+                "Width": 77,
+                "Height": 12,
+                "TextId": "__SingleUse_4VVR",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "phaserRate",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "phaserMixSlider",
+                "X": 13,
+                "Y": 241,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "InitValue": 50,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              }
+            ]
+          },
+          {
+            "Type": "TextArea",
+            "Name": "effectName_4",
+            "X": 312,
+            "Y": 180,
+            "Width": 82,
+            "Height": 24,
+            "Visible": false,
+            "TextId": "PHASER",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "ScrollableContainer",
+            "Name": "flangerSliders",
+            "X": 15,
+            "Y": 17,
+            "Width": 385,
+            "Height": 193,
+            "Visible": false,
+            "HorizontalScrollEnabled": true,
+            "VerticalScrollEnabled": true,
+            "ScrollbarsVisibleOnPressed": true,
+            "ScrollbarsColor": {
+              "Red": 48,
+              "Green": 48,
+              "Blue": 48
+            },
+            "ScrollbarsAlpha": 255,
+            "Components": [
+              {
+                "Type": "Box",
+                "Name": "box_3",
+                "X": 1,
+                "Y": -10,
+                "Width": 384,
+                "Height": 234,
+                "Color": {
+                  "Red": 135,
+                  "Green": 135,
+                  "Blue": 135
+                },
+                "Alpha": 90
+              },
+              {
+                "Type": "TextArea",
+                "Name": "flangerMixValue",
+                "X": 86,
+                "Y": 205,
+                "Width": 81,
+                "Height": 12,
+                "TextId": "__SingleUse_DKII",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "flangerMix",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "flangerMixSlider",
+                "X": 14,
+                "Y": 181,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "InitValue": 50,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "flangerFeedbackValue",
+                "X": 82,
+                "Y": 160,
+                "Width": 88,
+                "Height": 12,
+                "TextId": "__SingleUse_35IH",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "flangerFeedback",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "flangerFeedbackSlider",
+                "X": 14,
+                "Y": 136,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 90,
+                "ValueMin": -90,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "flangerDelayValue",
+                "X": 87,
+                "Y": 113,
+                "Width": 79,
+                "Height": 12,
+                "TextId": "__SingleUse_7RCK",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "flangerDelay",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "flangerDelaySlider",
+                "X": 14,
+                "Y": 89,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "ValueMin": 2,
+                "InitValue": 50,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "flangerDepthValue",
+                "X": 86,
+                "Y": 67,
+                "Width": 80,
+                "Height": 12,
+                "TextId": "__SingleUse_UNMA",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "flangerDepth",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "flangerDepthSlider",
+                "X": 14,
+                "Y": 43,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "ValueMin": 1,
+                "InitValue": 50,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "flangerRateValue",
+                "X": 91,
+                "Y": 22,
+                "Width": 71,
+                "Height": 12,
+                "TextId": "__SingleUse_LXK4",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "flangerRate",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "flangerRateSlider",
+                "X": 14,
+                "Y": -2,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "ValueMin": 1,
+                "InitValue": 50,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              }
+            ]
+          },
+          {
+            "Type": "TextArea",
+            "Name": "effectName_3",
+            "X": 298,
+            "Y": 181,
+            "Width": 95,
+            "Height": 24,
+            "Visible": false,
+            "TextId": "FLANGER",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "ScrollableContainer",
+            "Name": "chorusSliders",
+            "X": 15,
+            "Y": 17,
+            "Width": 385,
+            "Height": 193,
+            "Visible": false,
+            "HorizontalScrollEnabled": true,
+            "VerticalScrollEnabled": true,
+            "ScrollbarsVisibleOnPressed": true,
+            "ScrollbarsColor": {
+              "Red": 48,
+              "Green": 48,
+              "Blue": 48
+            },
+            "ScrollbarsAlpha": 255,
+            "Components": [
+              {
+                "Type": "Box",
+                "Name": "box_2",
+                "X": 1,
+                "Width": 384,
+                "Height": 231,
+                "Color": {
+                  "Red": 135,
+                  "Green": 135,
+                  "Blue": 135
+                },
+                "Alpha": 90
+              },
+              {
+                "Type": "TextArea",
+                "Name": "chorusVoicesValue",
+                "X": 100,
+                "Y": 28,
+                "Width": 53,
+                "Height": 12,
+                "TextId": "__SingleUse_ZT28",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "chorusVoices",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "chorusRateValue",
+                "X": 91,
+                "Y": 73,
+                "Width": 71,
+                "Height": 12,
+                "TextId": "__SingleUse_NZGF",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "chorusRate",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "chorusMixSlider",
+                "X": 14,
+                "Y": 182,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "InitValue": 50,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "chorusMixValue",
+                "X": 86,
+                "Y": 206,
+                "Width": 81,
+                "Height": 12,
+                "TextId": "__SingleUse_G3MH",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "chorusMix",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "chorusDelaySlider",
+                "X": 14,
+                "Y": 138,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 30,
+                "ValueMin": 5,
+                "InitValue": 10,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "chorusDelayValue",
+                "X": 92,
+                "Y": 162,
+                "Width": 69,
+                "Height": 12,
+                "TextId": "__SingleUse_GMNZ",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "chorusDelay",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "chorusDepthSlider",
+                "X": 14,
+                "Y": 94,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 60,
+                "ValueMin": 1,
+                "InitValue": 30,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "chorusDepthValue",
+                "X": 86,
+                "Y": 118,
+                "Width": 80,
+                "Height": 12,
+                "TextId": "__SingleUse_2T6B",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "chorusDepth",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "chorusRateSlider",
+                "X": 14,
+                "Y": 49,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 50,
+                "ValueMin": 1,
+                "InitValue": 25,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "Slider",
+                "Name": "chorusVoicesSlider",
+                "X": 14,
+                "Y": 4,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 8,
+                "ValueMin": 2,
+                "InitValue": 3,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              }
+            ]
+          },
+          {
+            "Type": "TextArea",
+            "Name": "effectName_2",
+            "X": 307,
+            "Y": 181,
+            "Width": 88,
+            "Height": 24,
+            "Visible": false,
+            "TextId": "CHORUS",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "Container",
+            "Name": "delaySliders",
+            "X": 16,
+            "Y": 17,
+            "Width": 384,
+            "Height": 193,
+            "Visible": false,
+            "Components": [
+              {
+                "Type": "Box",
+                "Name": "box_1",
+                "Width": 384,
+                "Height": 193,
+                "Color": {
+                  "Red": 135,
+                  "Green": 135,
+                  "Blue": 135
+                },
+                "Alpha": 90
+              },
+              {
+                "Type": "TextArea",
+                "Name": "effectName_1",
+                "X": 313,
+                "Y": 163,
+                "Width": 64,
+                "Height": 24,
+                "TextId": "DELAY",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "delayDampingValue",
+                "X": 85,
+                "Y": 175,
+                "Width": 81,
+                "Height": 12,
+                "TextId": "__SingleUse_FMPY",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "delayDamping",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "delayDampingSlider",
+                "X": 13,
+                "Y": 151,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 90,
+                "ValueMin": 10,
+                "InitValue": 10,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "delayRepeatValue",
+                "X": 95,
+                "Y": 126,
+                "Width": 61,
+                "Height": 12,
+                "TextId": "__SingleUse_MHC4",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "delayRepeat",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "delayRepeatsSlider",
+                "X": 13,
+                "Y": 102,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 10,
+                "ValueMin": 1,
+                "InitValue": 1,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "delayNoteValue",
+                "X": 93,
+                "Y": 76,
+                "Width": 67,
+                "Height": 12,
+                "TextId": "__SingleUse_Y7G7",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "delayNote",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "delayNoteSlider",
+                "X": 13,
+                "Y": 52,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 10,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "delayBPMValue",
+                "X": 82,
+                "Y": 30,
+                "Width": 86,
+                "Height": 12,
+                "TextId": "__SingleUse_JSWN",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "delayBPM",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "delayBPMSlider",
+                "X": 13,
+                "Y": 6,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 240,
+                "ValueMin": 40,
+                "InitValue": 40,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              }
+            ]
+          },
+          {
+            "Type": "Container",
+            "Name": "reverbSliders",
+            "X": 16,
+            "Y": 17,
+            "Width": 384,
+            "Height": 193,
+            "Visible": false,
+            "Components": [
+              {
+                "Type": "Box",
+                "Name": "box",
+                "Width": 384,
+                "Height": 193,
+                "Color": {
+                  "Red": 135,
+                  "Green": 135,
+                  "Blue": 135
+                },
+                "Alpha": 90
+              },
+              {
+                "Type": "TextArea",
+                "Name": "effectName",
+                "X": 296,
+                "Y": 163,
+                "Width": 82,
+                "Height": 24,
+                "TextId": "REVERB",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "reverbDecayValue",
+                "X": 87,
+                "Y": 34,
+                "Width": 77,
+                "Height": 12,
+                "TextId": "__SingleUse_D34K",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "reverbDecay",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "reverbDecaySlider",
+                "X": 13,
+                "Y": 10,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "reverbDampingValue",
+                "X": 86,
+                "Y": 100,
+                "Width": 78,
+                "Height": 12,
+                "TextId": "__SingleUse_7X6J",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "reverbDamping",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "reverbDampingSlider",
+                "X": 13,
+                "Y": 76,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "reverbMixValue",
+                "X": 85,
+                "Y": 163,
+                "Width": 81,
+                "Height": 12,
+                "TextId": "__SingleUse_T7M5",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "reverbMix",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "reverbMixSlider",
+                "X": 13,
+                "Y": 139,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              }
+            ]
+          },
+          {
+            "Type": "FlexButton",
+            "Name": "effectsBackButton",
+            "X": 361,
+            "Y": 27,
+            "Width": 32,
+            "Height": 32,
+            "Visible": false,
+            "ButtonTrigger": {
+              "Type": "ClickButtonTrigger"
+            },
+            "ButtonStyles": [
+              {
+                "Type": "IconButtonStyle",
+                "X": 2,
+                "Y": 2,
+                "IconReleased": "__generated\\icon_theme_images_hardware_keyboard_return_30_30_E8F6FB.svg.png",
+                "IconPressed": "__generated\\icon_theme_images_action_done_30_30_E8F6FB.svg.png"
+              },
+              {
+                "Type": "BoxWithBorderButtonStyle",
+                "Width": 32,
+                "Height": 32,
+                "LockToFlexButtonSize": true,
+                "BorderSize": 2,
+                "ColorReleased": {
+                  "Green": 102,
+                  "Blue": 153
+                },
+                "ColorPressed": {
+                  "Green": 153,
+                  "Blue": 204
+                },
+                "ColorBorderReleased": {
+                  "Green": 51,
+                  "Blue": 102
+                },
+                "ColorBorderPressed": {
+                  "Red": 51,
+                  "Green": 102,
+                  "Blue": 153
+                }
+              }
+            ]
+          },
+          {
             "Type": "ScrollableContainer",
             "Name": "effectsContainer",
             "X": 16,
@@ -3100,7 +4394,7 @@
                     "X": 2,
                     "Y": 2,
                     "IconReleased": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png",
-                    "IconPressed": "__generated\\icon_theme_images_action_edit_off_30_30_E8F6FB.svg.png"
+                    "IconPressed": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png"
                   },
                   {
                     "Type": "BoxWithBorderButtonStyle",
@@ -3144,7 +4438,7 @@
                     "X": 2,
                     "Y": 2,
                     "IconReleased": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png",
-                    "IconPressed": "__generated\\icon_theme_images_action_edit_off_30_30_E8F6FB.svg.png"
+                    "IconPressed": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png"
                   },
                   {
                     "Type": "BoxWithBorderButtonStyle",
@@ -3188,7 +4482,7 @@
                     "X": 2,
                     "Y": 2,
                     "IconReleased": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png",
-                    "IconPressed": "__generated\\icon_theme_images_action_edit_off_30_30_E8F6FB.svg.png"
+                    "IconPressed": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png"
                   },
                   {
                     "Type": "BoxWithBorderButtonStyle",
@@ -3232,7 +4526,7 @@
                     "X": 2,
                     "Y": 2,
                     "IconReleased": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png",
-                    "IconPressed": "__generated\\icon_theme_images_action_edit_off_30_30_E8F6FB.svg.png"
+                    "IconPressed": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png"
                   },
                   {
                     "Type": "BoxWithBorderButtonStyle",
@@ -3276,7 +4570,7 @@
                     "X": 2,
                     "Y": 2,
                     "IconReleased": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png",
-                    "IconPressed": "__generated\\icon_theme_images_action_edit_off_30_30_E8F6FB.svg.png"
+                    "IconPressed": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png"
                   },
                   {
                     "Type": "BoxWithBorderButtonStyle",
@@ -3320,7 +4614,7 @@
                     "X": 2,
                     "Y": 2,
                     "IconReleased": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png",
-                    "IconPressed": "__generated\\icon_theme_images_action_edit_off_30_30_E8F6FB.svg.png"
+                    "IconPressed": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png"
                   },
                   {
                     "Type": "BoxWithBorderButtonStyle",
@@ -3572,7 +4866,7 @@
                     "X": 2,
                     "Y": 2,
                     "IconReleased": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png",
-                    "IconPressed": "__generated\\icon_theme_images_action_edit_off_30_30_E8F6FB.svg.png"
+                    "IconPressed": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png"
                   },
                   {
                     "Type": "BoxWithBorderButtonStyle",
@@ -3616,7 +4910,7 @@
                     "X": 2,
                     "Y": 2,
                     "IconReleased": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png",
-                    "IconPressed": "__generated\\icon_theme_images_action_edit_off_30_30_E8F6FB.svg.png"
+                    "IconPressed": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png"
                   },
                   {
                     "Type": "BoxWithBorderButtonStyle",
@@ -3908,6 +5202,428 @@
               "Type": "ActionGotoScreen",
               "ScreenTransitionType": "ScreenTransitionNone",
               "ActionComponent": "Screen3"
+            }
+          },
+          {
+            "InteractionName": "reverbEdit",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "editReverb"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "editReverbClicked"
+            }
+          },
+          {
+            "InteractionName": "delayEdit",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "editDelay"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "editDelayClicked"
+            }
+          },
+          {
+            "InteractionName": "chorusEdit",
+            "HasCompletedTrigger": true,
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "editChorus"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "editChorusClicked"
+            }
+          },
+          {
+            "InteractionName": "flangerEdit",
+            "HasCompletedTrigger": true,
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "editFlanger"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "editFlangerClicked"
+            }
+          },
+          {
+            "InteractionName": "phaserEdit",
+            "HasCompletedTrigger": true,
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "editPhaser"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "editPhaserClicked"
+            }
+          },
+          {
+            "InteractionName": "overdriveEdit",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "editOverdrive"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "editOverdriveClicked"
+            }
+          },
+          {
+            "InteractionName": "distortionEdit",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "editDistortion"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "editDistortionClicked"
+            }
+          },
+          {
+            "InteractionName": "compressorEdit",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "editCompressor"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "editCompressorClicked"
+            }
+          },
+          {
+            "InteractionName": "effectsReturn",
+            "HasCompletedTrigger": true,
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "effectsBackButton"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "effectsBack"
+            }
+          },
+          {
+            "InteractionName": "reverbDecayChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "reverbDecaySlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "reverbDecayChanged"
+            }
+          },
+          {
+            "InteractionName": "reverbDampingChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "reverbDampingSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "reverbDampingChanged"
+            }
+          },
+          {
+            "InteractionName": "reverbMixChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "reverbMixSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "reverbMixChanged"
+            }
+          },
+          {
+            "InteractionName": "delayBPMChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "delayBPMSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "delayBPMChanged"
+            }
+          },
+          {
+            "InteractionName": "delayNoteChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "delayNoteSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "delayNoteChanged"
+            }
+          },
+          {
+            "InteractionName": "delayRepeatsChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "delayRepeatsSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "delayRepeatsChanged"
+            }
+          },
+          {
+            "InteractionName": "delayDampingChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "delayDampingSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "delayDampingChanged"
+            }
+          },
+          {
+            "InteractionName": "chorusMixChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "chorusMixSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "chorusMixChanged"
+            }
+          },
+          {
+            "InteractionName": "chorusDelayChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "chorusDelaySlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "chorusDelayChanged"
+            }
+          },
+          {
+            "InteractionName": "chorusDepthChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "chorusDepthSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "chorusDepthChanged"
+            }
+          },
+          {
+            "InteractionName": "chorusRateChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "chorusRateSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "chorusRateChanged"
+            }
+          },
+          {
+            "InteractionName": "chorusVoicesChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "chorusVoicesSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "chorusVoicesChanged"
+            }
+          },
+          {
+            "InteractionName": "flangerMixChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "flangerMixSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "flangerMixChanged"
+            }
+          },
+          {
+            "InteractionName": "flangerFeedbackChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "flangerFeedbackSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "flangerFeedbackChanged"
+            }
+          },
+          {
+            "InteractionName": "flangerDelayChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "flangerDelaySlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "flangerDelayChanged"
+            }
+          },
+          {
+            "InteractionName": "flangerDepthChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "flangerDepthSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "flangerDepthChanged"
+            }
+          },
+          {
+            "InteractionName": "flangerRateChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "flangerRateSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "flangerRateChanged"
+            }
+          },
+          {
+            "InteractionName": "phaserRateChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "phaserRateSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "phaserRateChanged"
+            }
+          },
+          {
+            "InteractionName": "phaserDepthChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "phaserDepthSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "phaserDepthChanged"
+            }
+          },
+          {
+            "InteractionName": "phaserCenterChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "phaserCenterSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "phaserCenterChanged"
+            }
+          },
+          {
+            "InteractionName": "phaserFeedbackChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "phaserFeedbackSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "phaserFeedbackChanged"
+            }
+          },
+          {
+            "InteractionName": "phaserStagesChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "phaserStagesSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "phaserStagesChanged"
+            }
+          },
+          {
+            "InteractionName": "phaserMixChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "phaserMixSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "phaserMixChanged"
+            }
+          },
+          {
+            "InteractionName": "showPhaserTxt",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "phaserEdit"
+            },
+            "Action": {
+              "Type": "ActionShow",
+              "ActionComponent": "effectName_4"
+            }
+          },
+          {
+            "InteractionName": "hidePhaserTxt",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "effectsReturn"
+            },
+            "Action": {
+              "Type": "ActionHide",
+              "ActionComponent": "effectName_4"
+            }
+          },
+          {
+            "InteractionName": "showChorusTxt",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "chorusEdit"
+            },
+            "Action": {
+              "Type": "ActionShow",
+              "ActionComponent": "effectName_2"
+            }
+          },
+          {
+            "InteractionName": "hideChorusTxt",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "effectsReturn"
+            },
+            "Action": {
+              "Type": "ActionHide",
+              "ActionComponent": "effectName_2"
+            }
+          },
+          {
+            "InteractionName": "showFlangerTxt",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "flangerEdit"
+            },
+            "Action": {
+              "Type": "ActionShow",
+              "ActionComponent": "effectName_3"
+            }
+          },
+          {
+            "InteractionName": "hideFlangerTxt",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "effectsReturn"
+            },
+            "Action": {
+              "Type": "ActionHide",
+              "ActionComponent": "effectName_3"
             }
           }
         ]

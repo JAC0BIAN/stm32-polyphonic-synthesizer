@@ -100,6 +100,83 @@ void audio_set_osc2_semitones(float semi)    { osc2_cfg.semi   = semi;          
 void audio_set_osc2_detune(float cents)      { osc2_cfg.detune = cents;          __DMB(); osc2_dirty = 1; }
 void audio_set_osc2_level(float level)       { osc2_cfg.level  = level;          __DMB(); osc2_dirty = 1; }
 
+// ----------------------------- REVERB ---------------------------------------
+static struct { float rt60, damp_hz, mix; } reverb_cfg = { 0.8f, 5000.0f, 0.5f };
+static volatile uint8_t reverb_dirty = 0;
+
+void audio_set_reverb_decay(float s)   { reverb_cfg.rt60    = s;   __DMB(); reverb_dirty = 1; }
+void audio_set_reverb_damping(float f) { reverb_cfg.damp_hz = f;   __DMB(); reverb_dirty = 1; }
+void audio_set_reverb_mix(float m)     { reverb_cfg.mix     = m;   __DMB(); reverb_dirty = 1; }
+
+float audio_get_reverb_decay(void)     { return reverb_cfg.rt60; 	}
+float audio_get_reverb_damping(void)   { return reverb_cfg.damp_hz; }
+float audio_get_reverb_mix(void)       { return reverb_cfg.mix; 	}
+// ----------------------------- DELAY ---------------------------------------
+static struct { float bpm; uint8_t note, repeats; float damping;} delay_cfg = { 120.0f, 6u, 6u, 0.7f};
+static volatile uint8_t delay_dirty = 0;
+
+void audio_set_delay_bpm(float v)        { delay_cfg.bpm      = v; __DMB(); delay_dirty = 1; }
+void audio_set_delay_note(uint8_t v)     { delay_cfg.note     = v; __DMB(); delay_dirty = 1; }
+void audio_set_delay_repeats(uint8_t v)  { delay_cfg.repeats  = v; __DMB(); delay_dirty = 1; }
+void audio_set_delay_damping(float v)    { delay_cfg.damping  = v; __DMB(); delay_dirty = 1; }
+
+float   audio_get_delay_bpm(void)      	 { return delay_cfg.bpm; 	}
+uint8_t audio_get_delay_note(void)     	 { return delay_cfg.note; 	}
+uint8_t audio_get_delay_repeats(void)  	 { return delay_cfg.repeats;}
+float   audio_get_delay_damping(void)  	 { return delay_cfg.damping;}
+// ----------------------------- CHORUS ---------------------------------------
+static struct { uint8_t voices; float rate, depth_ms, delay_ms, mix; } chorus_cfg = { 3u, 1.5f, 1.25f, 12.5f, 0.85f };
+static volatile uint8_t chorus_dirty = 0;
+
+void audio_set_chorus_voices(uint8_t n) { chorus_cfg.voices   = n; __DMB(); chorus_dirty = 1; }
+void audio_set_chorus_rate(float hz)    { chorus_cfg.rate     = hz; __DMB(); chorus_dirty = 1; }
+void audio_set_chorus_depth(float ms)   { chorus_cfg.depth_ms = ms; __DMB(); chorus_dirty = 1; }
+void audio_set_chorus_delay(float ms)   { chorus_cfg.delay_ms = ms; __DMB(); chorus_dirty = 1; }
+void audio_set_chorus_mix(float m)      { chorus_cfg.mix      = m;  __DMB(); chorus_dirty = 1; }
+// ----------------------------- FLANGER --------------------------------------
+static struct { float rate, depth_ms, delay_ms, feedback, mix; } flanger_cfg = { 0.3f, 10.0f, 0.4f, 0.42f, 0.7f };
+static volatile uint8_t flanger_dirty = 0;
+
+void audio_set_flanger_rate(float v)     { flanger_cfg.rate     = v; __DMB(); flanger_dirty = 1; }
+void audio_set_flanger_depth(float v)    { flanger_cfg.depth_ms = v; __DMB(); flanger_dirty = 1; }
+void audio_set_flanger_delay(float v)    { flanger_cfg.delay_ms = v; __DMB(); flanger_dirty = 1; }
+void audio_set_flanger_feedback(float v) { flanger_cfg.feedback = v; __DMB(); flanger_dirty = 1; }
+void audio_set_flanger_mix(float v)      { flanger_cfg.mix      = v; __DMB(); flanger_dirty = 1; }
+
+float audio_get_flanger_rate(void)     { return flanger_cfg.rate; }
+float audio_get_flanger_depth(void)    { return flanger_cfg.depth_ms; }
+float audio_get_flanger_delay(void)    { return flanger_cfg.delay_ms; }
+float audio_get_flanger_feedback(void) { return flanger_cfg.feedback; }
+float audio_get_flanger_mix(void)      { return flanger_cfg.mix; }
+// ----------------------------- PHASER ---------------------------------------
+static struct { float rate, depth, center, feedback; uint8_t stages; float mix; } phaser_cfg = { 0.1f, 0.9f, 0.06f, 0.4f, 8u, 0.8f };
+static volatile uint8_t phaser_dirty = 0;
+
+void audio_set_phaser_rate(float v)     { phaser_cfg.rate     = v; __DMB(); phaser_dirty = 1; }
+void audio_set_phaser_depth(float v)    { phaser_cfg.depth    = v; __DMB(); phaser_dirty = 1; }
+void audio_set_phaser_center(float v)   { phaser_cfg.center   = v; __DMB(); phaser_dirty = 1; }
+void audio_set_phaser_feedback(float v) { phaser_cfg.feedback = v; __DMB(); phaser_dirty = 1; }
+void audio_set_phaser_stages(uint8_t v) { phaser_cfg.stages   = v; __DMB(); phaser_dirty = 1; }
+void audio_set_phaser_mix(float v)      { phaser_cfg.mix      = v; __DMB(); phaser_dirty = 1; }
+
+float   audio_get_phaser_rate(void)     { return phaser_cfg.rate; }
+float   audio_get_phaser_depth(void)    { return phaser_cfg.depth; }
+float   audio_get_phaser_center(void)   { return phaser_cfg.center; }
+float   audio_get_phaser_feedback(void) { return phaser_cfg.feedback; }
+uint8_t audio_get_phaser_stages(void)   { return phaser_cfg.stages; }
+float   audio_get_phaser_mix(void)      { return phaser_cfg.mix; }
+// --------------------------- OVERDRIVE --------------------------------------
+// --------------------------- DISTORTION -------------------------------------
+// --------------------------- COMPRESSOR -------------------------------------
+//TODO: add adjustable overdrive, distortion & compressor params (changed in GUI)
+// ----------------------------------------------------------------------------
+
+uint8_t audio_get_chorus_voices(void) { return chorus_cfg.voices; }
+float   audio_get_chorus_rate(void)   { return chorus_cfg.rate; }
+float   audio_get_chorus_depth(void)  { return chorus_cfg.depth_ms; }
+float   audio_get_chorus_delay(void)  { return chorus_cfg.delay_ms; }
+float   audio_get_chorus_mix(void)    { return chorus_cfg.mix; }
+
 AudioSynthType audio_get_synth_type(void)     { return (AudioSynthType)patch_type; }
 AudioWave      audio_get_wave(void)           { return (AudioWave)patch_wave; }
 uint8_t        audio_get_harmonics(void)      { return patch_harmonics; }
@@ -152,7 +229,6 @@ static void midi_queue_push(uint8_t note, uint8_t velocity, MIDI_event_type type
 
 	if ((next == midi_queue_tail)){
 		return;			// Return instead of overwriting
-		// TODO add logs or debug here to see if queue doesn't over fill
 	}
 
 	// Assign values and pass into queue
@@ -175,7 +251,6 @@ static void midi_queue_pop(void){
 		case MIDI_EVENT_NOTE_ON: {
 			//last 3 parameters below are: number of voices in additive, basic waveform type (for basic synth type), synth type (basic, add, sub)
 			synth_note_on(&synth, voice, temp.note, temp.velocity, patch_harmonics, patch_wave, patch_type);
-			//TODO: change preset parameters passing from hardcoded above to config files loaded once on preset selection. ADD GUI handled selection.
 			}
 			break;
 		case MIDI_EVENT_NOTE_OFF: {
@@ -225,12 +300,44 @@ static void fill_stereo_block(int16_t *dst, size_t frames)
 	    if (gap > dbg_gap_max_cyc) dbg_gap_max_cyc = gap;
 	}
 	dbg_last_cyc = t_start;
-	// --------------------------
+	// ----------------------------------------------------------------------------------------------------- osc2
 	if (osc2_dirty) {
 	    osc2_dirty = 0;
-	    synth_set_osc2(&synth, osc2_cfg.en, osc2_cfg.wave,
-	                   osc2_cfg.semi, osc2_cfg.detune, osc2_cfg.level);
+	    synth_set_osc2(&synth, osc2_cfg.en, osc2_cfg.wave, osc2_cfg.semi, osc2_cfg.detune, osc2_cfg.level);
 	}
+	// ----------------------------------------------------------------------------------------------------- reverb
+	if (reverb_dirty) {
+	    reverb_dirty = 0;
+	    Reverb_SetParams(&synth.reverb, reverb_cfg.rt60, reverb_cfg.damp_hz, reverb_cfg.mix);
+	}
+	// ----------------------------------------------------------------------------------------------------- delay
+	if (delay_dirty) {
+	    delay_dirty = 0;
+	    Delay_SetParams(&synth.delay, delay_cfg.bpm, delay_cfg.note, delay_cfg.repeats, delay_cfg.damping);
+	}
+	// ----------------------------------------------------------------------------------------------------- chorus
+	if (chorus_dirty) {
+	    chorus_dirty = 0;
+	    Chorus_SetParams(&synth.chorus, chorus_cfg.voices, chorus_cfg.rate, chorus_cfg.depth_ms, chorus_cfg.delay_ms, chorus_cfg.mix);
+	}
+	// ----------------------------------------------------------------------------------------------------- flanger
+	if (flanger_dirty) {
+	    flanger_dirty = 0;
+	    Flanger_SetParams(&synth.flanger, flanger_cfg.rate, flanger_cfg.depth_ms, flanger_cfg.delay_ms, flanger_cfg.feedback, flanger_cfg.mix);
+	}
+	// ----------------------------------------------------------------------------------------------------- phaser
+	if (phaser_dirty) {
+	    phaser_dirty = 0;
+	    Phaser_SetParams(&synth.phaser, phaser_cfg.rate, phaser_cfg.depth, phaser_cfg.center, phaser_cfg.feedback, phaser_cfg.stages, phaser_cfg.mix);
+	}
+	// ----------------------------------------------------------------------------------------------------- overdrive
+	//overdrive
+	// ----------------------------------------------------------------------------------------------------- distortion
+	//distortion
+	// ----------------------------------------------------------------------------------------------------- compressor
+	//compressor
+	//TODO: add adjustable overdrive, distortion & compressor params (changed in GUI)
+	// -----------------------------------------------------------------------------------------------------
 	midi_queue_pop();
 	midi_queue_pop();
 	uint32_t t_midi = DWT->CYCCNT;

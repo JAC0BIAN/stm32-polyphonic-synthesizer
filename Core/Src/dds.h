@@ -2,7 +2,7 @@
  * dds.h
  *
  *  Created on: Aug 22, 2026
- *      Author: JAC0BIAN
+ *      Author: ARTUR-MICHNA
  */
 
 #ifndef SRC_DDS_H_

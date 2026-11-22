@@ -6,6 +6,190 @@
   </Languages>
   <Texts>
     <TextGroup Id="Unsorted">
+      <Text Id="phaserMix" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">100</Translation>
+        <Translation Language="PL">100</Translation>
+      </Text>
+      <Text Id="phaserStages" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">8</Translation>
+        <Translation Language="PL">8</Translation>
+      </Text>
+      <Text Id="phaserFeedback" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">-90</Translation>
+        <Translation Language="PL">-90</Translation>
+      </Text>
+      <Text Id="phaserCenter" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">-50</Translation>
+        <Translation Language="PL">-50</Translation>
+      </Text>
+      <Text Id="phaserDepth" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">100</Translation>
+        <Translation Language="PL">95</Translation>
+      </Text>
+      <Text Id="phaserRate" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">100.0</Translation>
+        <Translation Language="PL">100</Translation>
+      </Text>
+      <Text Id="__SingleUse_9VMA" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Center: &lt;value&gt; %</Translation>
+        <Translation Language="PL">Środek: &lt;value&gt; %</Translation>
+      </Text>
+      <Text Id="__SingleUse_3N3T" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Feedback: &lt;value&gt; %</Translation>
+        <Translation Language="PL">Sprzężenie zwrotne: &lt;value&gt; %</Translation>
+      </Text>
+      <Text Id="__SingleUse_KPFK" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Mix: &lt;value&gt; % wet</Translation>
+        <Translation Language="PL">Miks: &lt;value&gt; % efektu</Translation>
+      </Text>
+      <Text Id="__SingleUse_5QSB" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Depth: &lt;value&gt; %</Translation>
+        <Translation Language="PL">Głębia: &lt;value&gt; %</Translation>
+      </Text>
+      <Text Id="__SingleUse_A381" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Stages: &lt;value&gt;</Translation>
+        <Translation Language="PL">Stopnie: &lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_4VVR" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Rate: &lt;value&gt; Hz</Translation>
+        <Translation Language="PL">Częstotliwość: &lt;value&gt; Hz</Translation>
+      </Text>
+      <Text Id="flangerMix" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">100</Translation>
+        <Translation Language="PL">100</Translation>
+      </Text>
+      <Text Id="flangerFeedback" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">-90</Translation>
+        <Translation Language="PL">-90</Translation>
+      </Text>
+      <Text Id="flangerDelay" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">0.10</Translation>
+        <Translation Language="PL">0.10</Translation>
+      </Text>
+      <Text Id="flangerDepth" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">0.10</Translation>
+        <Translation Language="PL">0.10</Translation>
+      </Text>
+      <Text Id="flangerRate" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">0.05</Translation>
+        <Translation Language="PL">0.05</Translation>
+      </Text>
+      <Text Id="__SingleUse_DKII" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Mix: &lt;value&gt; % wet</Translation>
+        <Translation Language="PL">Miks: &lt;value&gt; % efektu.</Translation>
+      </Text>
+      <Text Id="__SingleUse_35IH" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Feedback: &lt;value&gt; %</Translation>
+        <Translation Language="PL">Sprzężenie zwrotne: &lt;value&gt; %</Translation>
+      </Text>
+      <Text Id="__SingleUse_7RCK" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Delay: &lt;value&gt; ms</Translation>
+        <Translation Language="PL">Opóźnienie bazowe: &lt;value&gt; ms</Translation>
+      </Text>
+      <Text Id="__SingleUse_UNMA" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Depth: &lt;value&gt; ms</Translation>
+        <Translation Language="PL">Głębia: &lt;value&gt; ms</Translation>
+      </Text>
+      <Text Id="__SingleUse_LXK4" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Rate: &lt;value&gt; Hz</Translation>
+        <Translation Language="PL">Częstotliwość: &lt;value&gt; Hz</Translation>
+      </Text>
+      <Text Id="chorusMix" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">100</Translation>
+        <Translation Language="PL">100</Translation>
+      </Text>
+      <Text Id="chorusDelay" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">10</Translation>
+        <Translation Language="PL">10</Translation>
+      </Text>
+      <Text Id="chorusDepth" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">0.60</Translation>
+        <Translation Language="PL">0.60</Translation>
+      </Text>
+      <Text Id="chorusRate" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">0.50</Translation>
+        <Translation Language="PL">0.50</Translation>
+      </Text>
+      <Text Id="chorusVoices" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">12</Translation>
+        <Translation Language="PL">12</Translation>
+      </Text>
+      <Text Id="__SingleUse_G3MH" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Mix: &lt;value&gt; % wet</Translation>
+        <Translation Language="PL">Miks: &lt;value&gt; % efektu</Translation>
+      </Text>
+      <Text Id="__SingleUse_GMNZ" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Delay: &lt;value&gt; ms</Translation>
+        <Translation Language="PL">Opóźnienie bazowe: &lt;value&gt; ms</Translation>
+      </Text>
+      <Text Id="__SingleUse_2T6B" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Depth: &lt;value&gt; ms</Translation>
+        <Translation Language="PL">Głębia: &lt;value&gt; ms</Translation>
+      </Text>
+      <Text Id="__SingleUse_NZGF" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Rate: &lt;value&gt; Hz</Translation>
+        <Translation Language="PL">Częstotliwość: &lt;value&gt; Hz</Translation>
+      </Text>
+      <Text Id="__SingleUse_ZT28" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Voices: &lt;value&gt;</Translation>
+        <Translation Language="PL">Głosy: &lt;value&gt;</Translation>
+      </Text>
+      <Text Id="delayDamping" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">90</Translation>
+        <Translation Language="PL">90</Translation>
+      </Text>
+      <Text Id="delayRepeat" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">10</Translation>
+        <Translation Language="PL">10</Translation>
+      </Text>
+      <Text Id="delayNote" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">1/16 D</Translation>
+        <Translation Language="PL">1/16 T</Translation>
+      </Text>
+      <Text Id="__SingleUse_FMPY" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Damping: &lt;value&gt; %</Translation>
+        <Translation Language="PL">Tłumienie: &lt;value&gt; %</Translation>
+      </Text>
+      <Text Id="__SingleUse_MHC4" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Repeats: &lt;value&gt;</Translation>
+        <Translation Language="PL">Powtórzenia : &lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_Y7G7" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Note: &lt;value&gt;</Translation>
+        <Translation Language="PL">Nuta: &lt;value&gt;</Translation>
+      </Text>
+      <Text Id="delayBPM" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">120</Translation>
+        <Translation Language="PL">120</Translation>
+      </Text>
+      <Text Id="__SingleUse_JSWN" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Tempo: &lt;value&gt; BPM</Translation>
+        <Translation Language="PL">Tempo: &lt;value&gt; BPM</Translation>
+      </Text>
+      <Text Id="reverbMix" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">100</Translation>
+        <Translation Language="PL">100</Translation>
+      </Text>
+      <Text Id="reverbDamping" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">10.0</Translation>
+        <Translation Language="PL">100</Translation>
+      </Text>
+      <Text Id="reverbDecay" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">20.00</Translation>
+        <Translation Language="PL">100</Translation>
+      </Text>
+      <Text Id="__SingleUse_T7M5" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Mix: &lt;value&gt; % wet</Translation>
+        <Translation Language="PL">Miks: &lt;value&gt; % efektu</Translation>
+      </Text>
+      <Text Id="__SingleUse_7X6J" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Tone: &lt;value&gt; kHz</Translation>
+        <Translation Language="PL">Barwa: &lt;value&gt; kHz</Translation>
+      </Text>
+      <Text Id="__SingleUse_D34K" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Decay: &lt;value&gt; s</Translation>
+        <Translation Language="PL">Zanikanie: &lt;value&gt; s</Translation>
+      </Text>
       <Text Id="A" Alignment="Left" TypographyId="Default">
         <Translation Language="GB">A</Translation>
         <Translation Language="PL">A</Translation>
@@ -261,8 +445,8 @@
     </TextGroup>
   </Texts>
   <Typographies>
-    <Typography Id="Default" Font="verdana.ttf" Size="20" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789-" />
+    <Typography Id="Default" Font="verdana.ttf" Size="20" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789-.,/TD" />
     <Typography Id="Large" Font="verdana.ttf" Size="40" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
-    <Typography Id="Small" Font="verdana.ttf" Size="10" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789-" />
+    <Typography Id="Small" Font="verdana.ttf" Size="10" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789-.,/TD" />
   </Typographies>
 </TextDatabase>

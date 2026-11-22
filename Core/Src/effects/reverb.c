@@ -15,7 +15,6 @@
 
 void Reverb_Init(Reverb * r)
 {
-	LPF_Init(&r->lpf, 15000.0f);
 	Allpass_Init(&r->ap[0], 400u, 0.65f);
 	Allpass_Init(&r->ap[1], 113u, 0.65f);
 	r -> beta = 1.0f / (float)NR;
@@ -26,7 +25,6 @@ void Reverb_Init(Reverb * r)
 		for (uint32_t i = 0; i < R_BUF_SIZE; i++) { // Initialize reverb buffer with 0's
 			v->r_buff[i] = 0.0f;
 		};
-		v->gain = 0.95;
 	};
 
 	r -> voices[0].d0 	= 1559;
@@ -48,6 +46,8 @@ void Reverb_Init(Reverb * r)
 	        r->ap[k].buf[i] = 0.0f;
 	    };
 	};
+
+	Reverb_SetParams(r, 2.0f, 15000.0f, 0.3f);
 }
 
 float Reverb_Process(Reverb *r, float x)
@@ -73,5 +73,23 @@ float Reverb_Process(Reverb *r, float x)
     }
 
     wet = LPF_Process(&r->lpf, wet);
-    return 0.7f * x + 0.3f * wet;
+    return (1.0f - r->mix) * x + r->mix * wet;
+}
+
+void Reverb_SetParams(Reverb *r, float rt60_s, float damp_hz, float mix)
+{
+	if (rt60_s < 0.2f)     rt60_s = 0.2f;
+	if (rt60_s > 20.0f)    rt60_s = 20.0f;
+	if (damp_hz < 500.0f)  damp_hz = 500.0f;
+	if (damp_hz > 18000.0f) damp_hz = 18000.0f;
+	if (mix < 0.0f) mix = 0.0f;
+	if (mix > 1.0f) mix = 1.0f;
+
+	for (uint32_t k = 0; k < NR; k++) {
+		float d = r->voices[k].d0;
+		r->voices[k].gain = powf(10.0f, -3.0f * d / (rt60_s * SAMPLE_RATE_HZ));
+	}
+
+	LPF_Init(&r->lpf, damp_hz);
+	r->mix = mix;
 }

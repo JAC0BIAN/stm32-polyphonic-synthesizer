@@ -47,7 +47,7 @@ void Screen3View::toggleLanguage()
     invalidate();
 }
 
-void Screen3View::handleGestureEvent(const touchgfx::GestureEvent& evt)
+/*void Screen3View::handleGestureEvent(const touchgfx::GestureEvent& evt)
 {
     if (evt.getType() == touchgfx::GestureEvent::SWIPE_HORIZONTAL)
     {
@@ -59,7 +59,7 @@ void Screen3View::handleGestureEvent(const touchgfx::GestureEvent& evt)
         }
     }
     Screen3ViewBase::handleGestureEvent(evt);
-}
+}*/
 
 void Screen3View::handleTickEvent()
 {

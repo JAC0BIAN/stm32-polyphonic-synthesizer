@@ -48,7 +48,7 @@ void homeScreenView::toggleLanguage()
     invalidate();
 }
 
-void homeScreenView::handleGestureEvent(const touchgfx::GestureEvent& evt)
+/*void homeScreenView::handleGestureEvent(const touchgfx::GestureEvent& evt)
 {
     if (evt.getType() == touchgfx::GestureEvent::SWIPE_HORIZONTAL)
     {
@@ -60,7 +60,7 @@ void homeScreenView::handleGestureEvent(const touchgfx::GestureEvent& evt)
         }
     }
     homeScreenViewBase::handleGestureEvent(evt);
-}
+}*/
 
 void homeScreenView::handleTickEvent()
 {

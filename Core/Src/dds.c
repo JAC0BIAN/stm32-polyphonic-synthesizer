@@ -2,7 +2,7 @@
  * dds.c
  *
  *  Created on: Aug 22, 2026
- *      Author: JAC0BIAN
+ *      Author: ARTUR-MICHNA
  */
 
 
@@ -41,12 +41,15 @@ uint32_t freq_to_phase_inc(float f, float fs)
     return (uint32_t)(v + 0.5f);
 }
 
-
 float lut_sine_direct(const float *lut, uint32_t phase)
 {
-    return lut[phase >> (32u - LUT_BITS)];
+    const uint32_t shift = 32u - LUT_BITS;
+    const uint32_t i     = phase >> shift;
+    const float    frac  = (float)(phase & ((1u << shift) - 1u)) * (1.0f / (float)(1u << shift));
+    const float    a     = lut[i];
+    const float    b     = lut[(i + 1u) & LUT_MASK];
+    return a + frac * (b - a);
 }
-
 
 void generate_sine_lut(float *lut, uint32_t size)
 {

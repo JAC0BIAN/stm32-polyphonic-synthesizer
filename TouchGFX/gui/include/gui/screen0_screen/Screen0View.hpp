@@ -16,7 +16,7 @@ public:
 
     virtual void volumeChanged(int value) override;
     virtual void muteToggled() override;
-    virtual void handleGestureEvent(const touchgfx::GestureEvent& evt) override;
+    //virtual void handleGestureEvent(const touchgfx::GestureEvent& evt) override;
 
     virtual void toggleLanguage();
     virtual void handleTickEvent() override;

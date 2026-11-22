@@ -34,20 +34,76 @@ typedef enum { AUDIO_WAVE_SINE = 0, AUDIO_WAVE_SAW, AUDIO_WAVE_SQUARE,
 
 void    audio_set_effect(AudioFx fx, uint8_t on);
 uint8_t audio_get_effect(AudioFx fx);
-// ------------------------------------------------------------------------------
+// ----------------------------- REVERB ---------------------------------------
+void  	audio_set_reverb_decay(float seconds);
+void  	audio_set_reverb_damping(float hz);
+void  	audio_set_reverb_mix(float mix);
+float 	audio_get_reverb_decay(void);
+float 	audio_get_reverb_damping(void);
+float 	audio_get_reverb_mix(void);
+// ----------------------------  DELAY ------------------------------------------
+void  	audio_set_delay_bpm(float bpm);
+void  	audio_set_delay_note(uint8_t note);
+void  	audio_set_delay_repeats(uint8_t n);
+void  	audio_set_delay_damping(float f);
+float   audio_get_delay_bpm(void);
+uint8_t audio_get_delay_note(void);
+uint8_t audio_get_delay_repeats(void);
+float   audio_get_delay_damping(void);
+// ----------------------------- CHORUS -----------------------------------------
+void  audio_set_chorus_voices(uint8_t n);
+void  audio_set_chorus_rate(float hz);
+void  audio_set_chorus_depth(float ms);
+void  audio_set_chorus_delay(float ms);
+void  audio_set_chorus_mix(float m);
+
+uint8_t audio_get_chorus_voices(void);
+float   audio_get_chorus_rate(void);
+float   audio_get_chorus_depth(void);
+float   audio_get_chorus_delay(void);
+float   audio_get_chorus_mix(void);
+// ----------------------------- FLANGER -----------------------------------------
+void  audio_set_flanger_rate(float hz);
+void  audio_set_flanger_depth(float ms);
+void  audio_set_flanger_delay(float ms);
+void  audio_set_flanger_feedback(float fb);
+void  audio_set_flanger_mix(float mix);
+float audio_get_flanger_rate(void);
+float audio_get_flanger_depth(void);
+float audio_get_flanger_delay(void);
+float audio_get_flanger_feedback(void);
+float audio_get_flanger_mix(void);
+// ----------------------------- PHASER ------------------------------------------
+void  audio_set_phaser_rate(float hz);
+void  audio_set_phaser_depth(float d);
+void  audio_set_phaser_center(float c);
+void  audio_set_phaser_feedback(float fb);
+void  audio_set_phaser_stages(uint8_t n);
+void  audio_set_phaser_mix(float m);
+float   audio_get_phaser_rate(void);
+float   audio_get_phaser_depth(void);
+float   audio_get_phaser_center(void);
+float   audio_get_phaser_feedback(void);
+uint8_t audio_get_phaser_stages(void);
+float   audio_get_phaser_mix(void);
+// --------------------------- OVERDRIVE -----------------------------------------
+// --------------------------- DISTORTION ----------------------------------------
+// --------------------------- COMPRESSOR ----------------------------------------
+//TODO: add adjustable overdrive, distortion & compressor params (changed in GUI)
+// -------------------------------------------------------------------------------
 
 void    audio_set_synth_type(AudioSynthType t);
 void    audio_set_wave(AudioWave w);
 void    audio_set_harmonics(uint8_t n);
 
-void audio_set_osc2_enable(uint8_t on);
-void audio_set_osc2_wave(AudioWave w);
-void audio_set_osc2_semitones(float semi);
-void audio_set_osc2_detune(float cents);
-void audio_set_osc2_level(float level);
+void 	audio_set_osc2_enable(uint8_t on);
+void 	audio_set_osc2_wave(AudioWave w);
+void 	audio_set_osc2_semitones(float semi);
+void 	audio_set_osc2_detune(float cents);
+void 	audio_set_osc2_level(float level);
 
-void  audio_set_volume(float v);
-float audio_get_volume(void);
+void  	audio_set_volume(float v);
+float 	audio_get_volume(void);
 
 void    audio_set_mute(uint8_t on);
 uint8_t audio_get_mute(void);

@@ -13,6 +13,55 @@
 #include <math.h>
 #include "../dds.h"
 
+#define D_SLEW 0.0003f
+static const float D_NOTE_BEATS[D_NOTE_COUNT] = {
+	    4.0f,       // 1/1       Whole note
+	    2.0f,       // 1/2       Half note
+	    1.5f,       // 1/2 D     Dotted half
+	    1.0f,       // 1/4       Quarter note
+	    0.75f,      // 1/4 D     Dotted quarter
+	    2.0f/3.0f,  // 1/4 T     Quarter triplet
+	    0.5f,       // 1/8       Eighth note
+	    0.375f,     // 1/8 D     Dotted eighth
+		1.0f/3.0f,  // 1/8 T     Eighth triplet
+	    0.25f,      // 1/16      Sixteenth note
+	    0.1875f,    // 1/16 D    Dotted sixteenth
+		1.0f/6.0f  // 1/16 T    Sixteenth triplet
+	};
+
+static inline float slew(float cur, float tgt)
+{
+	float diff = tgt - cur;
+	if (diff > -1e-4f && diff < 1e-4f) return tgt;
+	return cur + diff * D_SLEW;
+}
+
+void Delay_SetParams(Delay *d, float bpm, uint32_t note, uint32_t repeats, float damping)
+{
+	if (bpm < 40.0f)  bpm = 40.0f;
+	if (bpm > 240.0f) bpm = 240.0f;
+	if (note >= D_NOTE_COUNT) note = D_NOTE_COUNT - 1u;
+	if (repeats < 1u)  repeats = 1u;
+	if (repeats > ND)  repeats = ND;
+	if (damping < 0.0f)  damping = 0.0f;
+	if (damping > 0.9f) damping = 0.9f;
+
+	const float max_d = (float)(D_BUF_SIZE - 1u);
+	float base_d = (SAMPLE_RATE_HZ * 60.0f / bpm) * D_NOTE_BEATS[note];
+	if (base_d > max_d) base_d = max_d;
+
+	uint32_t fit = (uint32_t)(max_d / base_d);
+	if (fit < 1u) fit = 1u;
+	if (repeats > fit) repeats = fit;
+
+	for (uint32_t i = 0; i < ND; i++) {
+		float dt = base_d * (float)(i + 1u);
+		if (dt > max_d) dt = max_d;
+		d->voices[i].d0_t   = dt;
+		d->voices[i].gain_t = (i < repeats) ? powf(damping, (float)i) : 0.0f;
+	}
+}
+
 void Delay_Init(Delay * d, float *buf)
 {
 	d -> d_buff = buf;
@@ -22,13 +71,12 @@ void Delay_Init(Delay * d, float *buf)
 		d->d_buff[i] = 0.0f;
 	};
 
-	float q		 = 2;							   // q = 1 -> 4th of a note, 4 -> 16th of a note
-	float base_d = (SAMPLE_RATE_HZ*60.0f)/(BPM*q); // based? (base delay depending on BPM and q (4ths/8ths etc. of a note)
+	Delay_SetParams(d, 120.0f, 2u, ND, 0.7f);
 
 	for (uint32_t i = 0; i < ND; i++){
 		D_Voice *v	= &d->voices[i];
-		v -> d0 	= base_d * (float)(i + 1);   // delay, multiplied for next voices
-		v -> gain 	= powf(0.7f, i);			 // exponentially decaying amplitude for next voices
+		v -> d0   = d->voices[i].d0_t;   // delay, multiplied for next voices
+		v -> gain = d->voices[i].gain_t; // exponentially decaying amplitude for next voices
 	};
 }
 
@@ -39,6 +87,10 @@ float Delay_Process(Delay * d, float x)
 
 	for (uint32_t i = 0; i < ND; i++){
 		D_Voice *v = &d->voices[i];
+
+		v->d0   = slew(v->d0,   v->d0_t);
+		v->gain = slew(v->gain, v->gain_t);
+
 		float delay = v->d0;				// delay
 		uint32_t d_int = (uint32_t)delay;	// change delay to integer (will be used as an index)
 		float frac = delay - (float)d_int;

@@ -242,7 +242,7 @@ void Screen0View::decayChanged(int v)   { audio_set_decay(v / 100.0f * DECAY_MAX
 void Screen0View::sustainChanged(int v) { audio_set_sustain(v / 100.0f);                 updateAdsrLabels(); envDirty = true; }
 void Screen0View::releaseChanged(int v) { audio_set_release(v / 100.0f * RELEASE_MAX_S); updateAdsrLabels(); envDirty = true; }
 
-void Screen0View::handleGestureEvent(const touchgfx::GestureEvent& evt)
+/*void Screen0View::handleGestureEvent(const touchgfx::GestureEvent& evt)
 {
     if (evt.getType() == touchgfx::GestureEvent::SWIPE_HORIZONTAL)
     {
@@ -258,7 +258,7 @@ void Screen0View::handleGestureEvent(const touchgfx::GestureEvent& evt)
         }
     }
     Screen0ViewBase::handleGestureEvent(evt);
-}
+}*/
 
 void Screen0View::envLeft()
 {
