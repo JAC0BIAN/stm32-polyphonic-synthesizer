@@ -8,43 +8,43 @@
     <TextGroup Id="Unsorted">
       <Text Id="__SingleUse_V2LG" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">&lt;value&gt; dB/oct</Translation>
-        <Translation Language="PL">New Text&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt; dB/oct</Translation>
       </Text>
       <Text Id="lpfSlope" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">10</Translation>
-        <Translation Language="PL">New Text</Translation>
+        <Translation Language="PL">10</Translation>
       </Text>
       <Text Id="__SingleUse_MMBE" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">&lt;value&gt; dB/oct</Translation>
-        <Translation Language="PL">New Text&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt; dB/oct</Translation>
       </Text>
       <Text Id="__SingleUse_QZND" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">&lt;value&gt; Hz</Translation>
-        <Translation Language="PL">New Text&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt; Hz</Translation>
       </Text>
       <Text Id="lpfCutoff" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">30000</Translation>
-        <Translation Language="PL">New Text</Translation>
+        <Translation Language="PL">30000</Translation>
       </Text>
       <Text Id="__SingleUse_YM3E" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">&lt;value&gt; Hz</Translation>
-        <Translation Language="PL">New Text&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt; Hz</Translation>
       </Text>
       <Text Id="slope" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">Slope</Translation>
-        <Translation Language="PL">New Text</Translation>
+        <Translation Language="PL">Nachylenie</Translation>
       </Text>
       <Text Id="cutoff" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">Cutoff</Translation>
-        <Translation Language="PL">New Text</Translation>
+        <Translation Language="PL">Odcięcie</Translation>
       </Text>
       <Text Id="__SingleUse_SKJ1" Alignment="Left" TypographyId="Default">
         <Translation Language="GB">HPF</Translation>
-        <Translation Language="PL">New Text</Translation>
+        <Translation Language="PL">HPF</Translation>
       </Text>
       <Text Id="__SingleUse_ODI9" Alignment="Left" TypographyId="Default">
         <Translation Language="GB">LPF</Translation>
-        <Translation Language="PL">New Text</Translation>
+        <Translation Language="PL">LPF</Translation>
       </Text>
       <Text Id="compressorMakeup" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">20</Translation>

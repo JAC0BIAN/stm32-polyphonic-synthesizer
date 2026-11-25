@@ -5,10 +5,10 @@ This project is a real-time polyphonic digital synthesizer developed as part of 
 ## Project status
 - [x] Basic project setup
 - [x] MIDI-USB communication
-- [ ] Audio synthesis
-- [ ] Effects
-- [ ] Modulation
-- [ ] Touchscreen GUI
+- [x] Audio synthesis
+- [x] Antialiasing
+- [x] Effects
+- [x] Touchscreen GUI
 
 ## Requirements
 
@@ -16,27 +16,59 @@ The project is developed and tested on the **STM32F746G-DISCO Discovery Kit** by
 
 ### Required software:
 
-- **STM32CubeIDE** 1.18.1 or newer (newer versions may require project metadata updates)
-- **STM32CubeMX** (required separately in newer STM32CubeIDE versions for editing `.ioc` configuration files)
+- **STM32CubeIDE** 1.18.1 or newer (newer versions may require project metadata updates),
+- **STM32CubeMX** (required separately in newer STM32CubeIDE versions for editing `.ioc` configuration files),
+- **TouchGFX Designer & environment** preferably version 4.26.1 (needed for GUI code generation and GUI modifications).
 
-### Required hardware:
+### Required hardware
 
-- **STM32F746G-DISCO** Discovery Kit
-- USB-MIDI controller
-- **USB Mini-B** cable for the ST-LINK interface – used for programming, debugging and primary board power
-- **Micro-USB** cable for the USB OTG FS connector – used to connect the MIDI controller
-- External 5 V USB power supply for the USB OTG FS port (USB host operation)
+- **STM32F746G-DISCO** Discovery Kit.
+- USB-MIDI controller.
+- USB Mini-B cable for the ST-LINK interface (programming, debugging and optionally powering the board),
+- Micro-USB cable for the USB FS OTG connector (connecting the MIDI controller),
+- Micro-USB cable with an external 5 V USB power supply for the USB HS connector (when using an external power source).
 
-### Power Configuration
+## Hardware connections
 
-The board should be configured to use the **ST-LINK USB connector as the primary power source**. Set the power selection jumper accordingly, as described in the **STM32F746G-DISCO** user manual.
+The system uses three USB connections:
 
-When using a **USB-MIDI controller**, the **USB OTG FS connector** requires an **external 5 V supply** to provide power to the connected USB device (connect the power supply to **USB HS** port).
+| Connection | Purpose |
+|---|---|
+| PC ↔ USB ST-LINK | Programming, debugging and communication with the development environment. |
+| External 5 V supply ↔ USB HS | Alternative power source for the STM32F746G-DISCO board. |
+| USB FS OTG ↔ USB-MIDI controller | USB host communication and MIDI message transfer. |
+
+
+The STM32F746G-DISCO board supports two power configurations. Set the **JP1 jumper** according to the selected power source.
+
+**Option 1: Power through ST-LINK**
+
+- Connect the ST-LINK USB connector to the PC,
+- Set JP1 to the **USB ST-LINK** position,
+- The board is powered directly through the ST-LINK USB connection.
+
+**Option 2: External power supply**
+
+- Connect the ST-LINK USB connector to the PC for programming and debugging,
+- Connect an external 5 V USB power supply to the **USB HS** connector,
+- Set JP1 to the **USB HS** position,
+- The board is powered through the external supply, while ST-LINK is used only for programming and debugging.
+
+In both configurations, connect the USB-MIDI controller to the **USB FS OTG** connector.
+
+The USB FS OTG port is used for USB host communication with the MIDI controller. The USB HS port is used as an external power input in the second configuration.
+
+**Important:** Make sure JP1 is set to the correct position before powering the board. Refer to the official [STM32F746G-DISCO user manual](https://www.st.com/resource/en/user_manual/um1907-discovery-kit-with-stm32f746ng-mcu-stmicroelectronics.pdf#page=17) for the exact jumper configuration.
 
 ## Setup
 
-To run the project on your **STM32F746G-DISCO** board, connect it to your PC (as described in the user manual), open the project in **STM32CubeIDE** and compile the firmware.
+The project is prepared for the STM32F746G-DISCO board. After cloning the repository and installing the required software, no manual firmware configuration should be necessary.
+1. **Clone the repository**,
+2. **Open TouchGFX/SynthTouchGFX.touchgfx** file in TouchGFX Designer (just double click it in project view),
+3. In TouchGFX Designer, click the **Generate Code** button (marked with `</>`),
+4. **Run the project** Click the Run button in CubeIDE.
 
+If the LCD screen appears empty after running the project on board, restart STM32 board using the **Reset button B2** (black button).
 ## Authors
 
 - Jakub Łukaszewski ([@JAC0BIAN](https://github.com/JAC0BIAN))
@@ -56,3 +88,4 @@ This project uses external software components licensed as follows:
 | CMSIS Device            | [Apache License 2.0](https://github.com/STMicroelectronics/STM32CubeF7/blob/master/LICENSE.md)                        |
 | STM32Utilities          | [BSD 3-Clause](https://github.com/STMicroelectronics/STM32CubeF7/blob/master/LICENSE.md)                              |
 | STM32 Projects          | [SLA0044 (BSD-3-Clause for basic Examples)](https://github.com/STMicroelectronics/STM32CubeF7/blob/master/LICENSE.md) |
+| TouchGFX				  | [SLA0044](https://github.com/STMicroelectronics/STM32CubeF7/blob/master/LICENSE.md) |
