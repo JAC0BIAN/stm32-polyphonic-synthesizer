@@ -26,6 +26,16 @@ static int   dampToSlider(float f)  { return (int)lroundf(100.0f * logf(f / 1000
 
 static const char* const DELAY_NOTE_NAMES[11] = { "1/1", "1/2", "1/4 D", "1/4", "1/4 T", "1/8 D", "1/8", "1/8 T", "1/16 D", "1/16", "1/16 T"};
 
+static float sliderToTone(int v)   { return 500.0f * powf(40.0f, v / 100.0f); }
+static int   toneToSlider(float f) { return (int)lroundf(100.0f * logf(f / 500.0f) / logf(40.0f)); }
+
+static float sliderToRatio(int v)     { return powf(20.0f, v / 100.0f); }                 // 1 .. 20
+static int   ratioToSlider(float r)   { return (int)lroundf(100.0f * logf(r) / logf(20.0f)); }
+static float sliderToAttack(int v)    { return powf(200.0f, v / 100.0f); }                // 1 .. 200 ms
+static int   attackToSlider(float t)  { return (int)lroundf(100.0f * logf(t) / logf(200.0f)); }
+static float sliderToRelease(int v)   { return 20.0f * powf(50.0f, v / 100.0f); }         // 20 .. 1000 ms
+static int   releaseToSlider(float t) { return (int)lroundf(100.0f * logf(t / 20.0f) / logf(50.0f)); }
+
 Screen1View::Screen1View()
 {
 	reverbButton.forceState(audio_get_effect(AUDIO_FX_REVERB));
@@ -103,7 +113,24 @@ void Screen1View::setupScreen()
     phaserMixSlider.setValue((int)lroundf(audio_get_phaser_mix() * 100.0f));
     updatePhaserLabels();
 
-    //TODO: add adjustable overdrive, distortion & compressor params (changed in GUI)
+    distortionGainSlider.setValue((int)lroundf(audio_get_distortion_gain()));
+    distortionThreshSlider.setValue((int)lroundf(audio_get_distortion_thresh() * 100.0f));
+    distortionToneSlider.setValue(toneToSlider(audio_get_distortion_tone()));
+    distortionLevelSlider.setValue((int)lroundf(audio_get_distortion_level() * 100.0f));
+    updateDistortionLabels();
+
+    overdriveGainSlider.setValue((int)lroundf(audio_get_overdrive_gain()));
+    overdriveToneSlider.setValue(toneToSlider(audio_get_overdrive_tone()));
+    overdriveLevelSlider.setValue((int)lroundf(audio_get_overdrive_level() * 100.0f));
+    updateOverdriveLabels();
+
+    compressorThresholdSlider.setValue((int)lroundf(-audio_get_compressor_threshold()));
+    compressorRatioSlider.setValue(ratioToSlider(audio_get_compressor_ratio()));
+    compressorKneeSlider.setValue((int)lroundf(audio_get_compressor_knee()));
+    compressorAttackSlider.setValue(attackToSlider(audio_get_compressor_attack()));
+    compressorReleaseSlider.setValue(releaseToSlider(audio_get_compressor_release()));
+    compressorMakeupSlider.setValue((int)lroundf(audio_get_compressor_makeup()));
+    updateCompressorLabels();
 
     showPanel(PANEL_NONE);
 }
@@ -260,7 +287,72 @@ void Screen1View::phaserFeedbackChanged(int v) { audio_set_phaser_feedback(v / 1
 void Screen1View::phaserStagesChanged(int v)   { audio_set_phaser_stages((uint8_t)v);   updatePhaserLabels(); }
 void Screen1View::phaserMixChanged(int v)      { audio_set_phaser_mix(v / 100.0f);      updatePhaserLabels(); }
 
-//TODO: add adjustable overdrive, distortion & compressor params (changed in GUI)
+void Screen1View::updateDistortionLabels()
+{
+    Unicode::snprintf(distortionGainValueBuffer, DISTORTIONGAINVALUE_SIZE, "%d", (int)lroundf(audio_get_distortion_gain()));
+    relayout(distortionGainValue);
+
+    Unicode::snprintf(distortionThreshValueBuffer, DISTORTIONTHRESHVALUE_SIZE, "%d", (int)lroundf(audio_get_distortion_thresh() * 100.0f));
+    relayout(distortionThreshValue);
+
+    int kt = (int)lroundf(audio_get_distortion_tone() / 100.0f);
+    Unicode::snprintf(distortionToneValueBuffer, DISTORTIONTONEVALUE_SIZE, "%d.%d", kt / 10, kt % 10);
+    relayout(distortionToneValue);
+
+    Unicode::snprintf(distortionLevelValueBuffer, DISTORTIONLEVELVALUE_SIZE, "%d", (int)lroundf(audio_get_distortion_level() * 100.0f));
+    relayout(distortionLevelValue);
+}
+
+void Screen1View::distortionGainChanged(int v)   { audio_set_distortion_gain((float)v);        updateDistortionLabels(); }
+void Screen1View::distortionThreshChanged(int v) { audio_set_distortion_thresh(v / 100.0f);    updateDistortionLabels(); }
+void Screen1View::distortionToneChanged(int v)   { audio_set_distortion_tone(sliderToTone(v)); updateDistortionLabels(); }
+void Screen1View::distortionLevelChanged(int v)  { audio_set_distortion_level(v / 100.0f);     updateDistortionLabels(); }
+
+void Screen1View::updateOverdriveLabels()
+{
+    Unicode::snprintf(overdriveGainValueBuffer, OVERDRIVEGAINVALUE_SIZE, "%d", (int)lroundf(audio_get_overdrive_gain()));
+    relayout(overdriveGainValue);
+
+    int kt = (int)lroundf(audio_get_overdrive_tone() / 100.0f);
+    Unicode::snprintf(overdriveToneValueBuffer, OVERDRIVETONEVALUE_SIZE, "%d.%d", kt / 10, kt % 10);
+    relayout(overdriveToneValue);
+
+    Unicode::snprintf(overdriveLevelValueBuffer, OVERDRIVELEVELVALUE_SIZE, "%d", (int)lroundf(audio_get_overdrive_level() * 100.0f));
+    relayout(overdriveLevelValue);
+}
+
+void Screen1View::overdriveGainChanged(int v)  { audio_set_overdrive_gain((float)v);        updateOverdriveLabels(); }
+void Screen1View::overdriveToneChanged(int v)  { audio_set_overdrive_tone(sliderToTone(v)); updateOverdriveLabels(); }
+void Screen1View::overdriveLevelChanged(int v) { audio_set_overdrive_level(v / 100.0f);     updateOverdriveLabels(); }
+
+void Screen1View::updateCompressorLabels()
+{
+    Unicode::snprintf(compressorThresholdValueBuffer, COMPRESSORTHRESHOLDVALUE_SIZE, "%d", (int)lroundf(audio_get_compressor_threshold()));
+    relayout(compressorThresholdValue);
+
+    int r = (int)lroundf(audio_get_compressor_ratio() * 10.0f);
+    Unicode::snprintf(compressorRatioValueBuffer, COMPRESSORRATIOVALUE_SIZE, "%d.%d", r / 10, r % 10);
+    relayout(compressorRatioValue);
+
+    Unicode::snprintf(compressorKneeValueBuffer, COMPRESSORKNEEVALUE_SIZE, "%d", (int)lroundf(audio_get_compressor_knee()));
+    relayout(compressorKneeValue);
+
+    Unicode::snprintf(compressorAttackValueBuffer, COMPRESSORATTACKVALUE_SIZE, "%d", (int)lroundf(audio_get_compressor_attack()));
+    relayout(compressorAttackValue);
+
+    Unicode::snprintf(compressorReleaseValueBuffer, COMPRESSORRELEASEVALUE_SIZE, "%d", (int)lroundf(audio_get_compressor_release()));
+    relayout(compressorReleaseValue);
+
+    Unicode::snprintf(compressorMakeupValueBuffer, COMPRESSORMAKEUPVALUE_SIZE, "%d", (int)lroundf(audio_get_compressor_makeup()));
+    relayout(compressorMakeupValue);
+}
+
+void Screen1View::compressorThresholdChanged(int v) { audio_set_compressor_threshold(-(float)v);     updateCompressorLabels(); }
+void Screen1View::compressorRatioChanged(int v)     { audio_set_compressor_ratio(sliderToRatio(v));  updateCompressorLabels(); }
+void Screen1View::compressorKneeChanged(int v)      { audio_set_compressor_knee((float)v);           updateCompressorLabels(); }
+void Screen1View::compressorAttackChanged(int v)    { audio_set_compressor_attack(sliderToAttack(v));   updateCompressorLabels(); }
+void Screen1View::compressorReleaseChanged(int v)   { audio_set_compressor_release(sliderToRelease(v)); updateCompressorLabels(); }
+void Screen1View::compressorMakeupChanged(int v)    { audio_set_compressor_makeup((float)v);         updateCompressorLabels(); }
 
 void Screen1View::reverbToggled()
 {
@@ -355,7 +447,21 @@ void Screen1View::toggleLanguage()
 	phaserStagesValue.resizeToCurrentText();
 	phaserMixValue.resizeToCurrentText();
 
-	//TODO: add adjustable overdrive, distortion & compressor params (changed in GUI)
+	distortionGainValue.resizeToCurrentText();
+	distortionThreshValue.resizeToCurrentText();
+	distortionToneValue.resizeToCurrentText();
+	distortionLevelValue.resizeToCurrentText();
+
+	overdriveGainValue.resizeToCurrentText();
+	overdriveToneValue.resizeToCurrentText();
+	overdriveLevelValue.resizeToCurrentText();
+
+	compressorThresholdValue.resizeToCurrentText();
+	compressorRatioValue.resizeToCurrentText();
+	compressorKneeValue.resizeToCurrentText();
+	compressorAttackValue.resizeToCurrentText();
+	compressorReleaseValue.resizeToCurrentText();
+	compressorMakeupValue.resizeToCurrentText();
     invalidate();
 }
 

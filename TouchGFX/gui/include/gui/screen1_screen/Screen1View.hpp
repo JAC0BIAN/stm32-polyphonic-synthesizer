@@ -67,7 +67,21 @@ public:
     virtual void phaserStagesChanged(int value) override;
     virtual void phaserMixChanged(int value) override;
 
-    //TODO: add adjustable overdrive, distortion & compressor params (changed in GUI)
+    virtual void distortionGainChanged(int value) override;
+    virtual void distortionThreshChanged(int value) override;
+    virtual void distortionToneChanged(int value) override;
+    virtual void distortionLevelChanged(int value) override;
+
+    virtual void overdriveGainChanged(int value) override;
+    virtual void overdriveToneChanged(int value) override;
+    virtual void overdriveLevelChanged(int value) override;
+
+    virtual void compressorThresholdChanged(int value) override;
+    virtual void compressorRatioChanged(int value) override;
+    virtual void compressorKneeChanged(int value) override;
+    virtual void compressorAttackChanged(int value) override;
+    virtual void compressorReleaseChanged(int value) override;
+    virtual void compressorMakeupChanged(int value) override;
 protected:
     bool midiShown = false;
 
@@ -81,7 +95,9 @@ protected:
     void updateChorusLabels();
     void updateFlangerLabels();
     void updatePhaserLabels();
-    //TODO: add adjustable overdrive, distortion & compressor params (changed in GUI)
+    void updateDistortionLabels();
+    void updateOverdriveLabels();
+    void updateCompressorLabels();
 };
 
 #endif // SCREEN1VIEW_HPP

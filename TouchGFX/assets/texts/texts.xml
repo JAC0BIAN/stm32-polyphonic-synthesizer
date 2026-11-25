@@ -6,6 +6,582 @@
   </Languages>
   <Texts>
     <TextGroup Id="Unsorted">
+      <Text Id="__SingleUse_V2LG" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt; dB/oct</Translation>
+        <Translation Language="PL">New Text&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="lpfSlope" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">10</Translation>
+        <Translation Language="PL">New Text</Translation>
+      </Text>
+      <Text Id="__SingleUse_MMBE" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt; dB/oct</Translation>
+        <Translation Language="PL">New Text&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_QZND" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt; Hz</Translation>
+        <Translation Language="PL">New Text&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="lpfCutoff" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">30000</Translation>
+        <Translation Language="PL">New Text</Translation>
+      </Text>
+      <Text Id="__SingleUse_YM3E" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt; Hz</Translation>
+        <Translation Language="PL">New Text&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="slope" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Slope</Translation>
+        <Translation Language="PL">New Text</Translation>
+      </Text>
+      <Text Id="cutoff" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Cutoff</Translation>
+        <Translation Language="PL">New Text</Translation>
+      </Text>
+      <Text Id="__SingleUse_SKJ1" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">HPF</Translation>
+        <Translation Language="PL">New Text</Translation>
+      </Text>
+      <Text Id="__SingleUse_ODI9" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">LPF</Translation>
+        <Translation Language="PL">New Text</Translation>
+      </Text>
+      <Text Id="compressorMakeup" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">20</Translation>
+        <Translation Language="PL">20</Translation>
+      </Text>
+      <Text Id="compressorRelease" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">20</Translation>
+        <Translation Language="PL">20</Translation>
+      </Text>
+      <Text Id="compressorAttack" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">50</Translation>
+        <Translation Language="PL">50</Translation>
+      </Text>
+      <Text Id="compressorKnee" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">50</Translation>
+        <Translation Language="PL">50</Translation>
+      </Text>
+      <Text Id="compressorRatio" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">50</Translation>
+        <Translation Language="PL">50</Translation>
+      </Text>
+      <Text Id="compressorThreshold" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">50</Translation>
+        <Translation Language="PL">50</Translation>
+      </Text>
+      <Text Id="__SingleUse_U8HD" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Threshold: &lt;value&gt; dB</Translation>
+        <Translation Language="PL">Próg: &lt;value&gt; dB</Translation>
+      </Text>
+      <Text Id="__SingleUse_1SLK" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Ratio: &lt;value&gt;</Translation>
+        <Translation Language="PL">Stosunek: &lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_X3K8" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Knee: &lt;value&gt; dB</Translation>
+        <Translation Language="PL">Kolano: &lt;value&gt; dB</Translation>
+      </Text>
+      <Text Id="__SingleUse_T3CK" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Compressor attack: &lt;value&gt; ms</Translation>
+        <Translation Language="PL">Atak kompresora: &lt;value&gt; ms</Translation>
+      </Text>
+      <Text Id="__SingleUse_VGS6" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Compressor release: &lt;value&gt; ms</Translation>
+        <Translation Language="PL">Zwolnienie kompresora: &lt;value&gt; ms</Translation>
+      </Text>
+      <Text Id="__SingleUse_JFUO" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Makeup: &lt;value&gt; dB</Translation>
+        <Translation Language="PL">Wzmocnienie: &lt;value&gt; dB</Translation>
+      </Text>
+      <Text Id="overdriveLevelValue" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">100</Translation>
+        <Translation Language="PL">100</Translation>
+      </Text>
+      <Text Id="overdriveTone" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">1000</Translation>
+        <Translation Language="PL">1000</Translation>
+      </Text>
+      <Text Id="overdriveGain" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">10</Translation>
+        <Translation Language="PL">10</Translation>
+      </Text>
+      <Text Id="__SingleUse_9BQA" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Gain: &lt;value&gt; dB</Translation>
+        <Translation Language="PL">Wzmocnienie: &lt;value&gt; dB</Translation>
+      </Text>
+      <Text Id="__SingleUse_M2EK" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Cutoff: &lt;value&gt; kHz</Translation>
+        <Translation Language="PL">Częstotliwość odcięcia: &lt;value&gt; kHz</Translation>
+      </Text>
+      <Text Id="__SingleUse_AGRO" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Level: &lt;value&gt;%</Translation>
+        <Translation Language="PL">Poziom: &lt;value&gt;%</Translation>
+      </Text>
+      <Text Id="distortionLevel1" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">100</Translation>
+        <Translation Language="PL">100</Translation>
+      </Text>
+      <Text Id="distortionTone" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">1000</Translation>
+        <Translation Language="PL">1000</Translation>
+      </Text>
+      <Text Id="distortionThresh" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">100</Translation>
+        <Translation Language="PL">100</Translation>
+      </Text>
+      <Text Id="distortionLevel" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">10</Translation>
+        <Translation Language="PL">10</Translation>
+      </Text>
+      <Text Id="__SingleUse_2XM4" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Level: &lt;value&gt;%</Translation>
+        <Translation Language="PL">Poziom: &lt;value&gt;%</Translation>
+      </Text>
+      <Text Id="__SingleUse_LRSD" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Cutoff: &lt;value&gt; kHz</Translation>
+        <Translation Language="PL">Częstotliwość odcięcia: &lt;value&gt; kHz</Translation>
+      </Text>
+      <Text Id="__SingleUse_QNKX" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Threshold: &lt;value&gt;%</Translation>
+        <Translation Language="PL">Próg: &lt;value&gt;%</Translation>
+      </Text>
+      <Text Id="__SingleUse_LUFT" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Gain: &lt;value&gt; dB</Translation>
+        <Translation Language="PL">Wzmocnienie: &lt;value&gt; dB</Translation>
+      </Text>
+      <Text Id="__SingleUse_JAPG" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">GitHub</Translation>
+        <Translation Language="PL">GitHub</Translation>
+      </Text>
+      <Text Id="__SingleUse_V20W" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">STM32-based polyphonic digital sound synthesizer</Translation>
+        <Translation Language="PL">Cyfrowy syntezator polifoniczny oparty na STM32</Translation>
+      </Text>
+      <Text Id="__SingleUse_24QL" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">DEVELOPED BY</Translation>
+        <Translation Language="PL">AUTORZY</Translation>
+      </Text>
+      <Text Id="__SingleUse_D9CY" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">Jakub Łukaszewski</Translation>
+        <Translation Language="PL">Jakub Łukaszewski</Translation>
+      </Text>
+      <Text Id="__SingleUse_Q1VE" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">Artur Michna</Translation>
+        <Translation Language="PL">Artur Michna</Translation>
+      </Text>
+      <Text Id="__SingleUse_5QF0" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Min. stack</Translation>
+        <Translation Language="PL">Min. stos</Translation>
+      </Text>
+      <Text Id="defaultTask" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">Ok</Translation>
+        <Translation Language="PL">Ok</Translation>
+      </Text>
+      <Text Id="timeVal" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">00:00:00</Translation>
+        <Translation Language="PL">00:00:00</Translation>
+      </Text>
+      <Text Id="__SingleUse_KUN8" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_82OS" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">UPTIME</Translation>
+        <Translation Language="PL">CZAS PRACY</Translation>
+      </Text>
+      <Text Id="__SingleUse_AKPD" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Heap free</Translation>
+        <Translation Language="PL">Wolna sterta</Translation>
+      </Text>
+      <Text Id="qspival" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">10%</Translation>
+        <Translation Language="PL">10%</Translation>
+      </Text>
+      <Text Id="flashext" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">QSPI Flash</Translation>
+        <Translation Language="PL">QSPI Flash</Translation>
+      </Text>
+      <Text Id="Flash2" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Flash</Translation>
+        <Translation Language="PL">Flash</Translation>
+      </Text>
+      <Text Id="sram" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">10%</Translation>
+        <Translation Language="PL">10%</Translation>
+      </Text>
+      <Text Id="SRAMlargeVal" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="SRAMLoadTxt" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Heap</Translation>
+        <Translation Language="PL">Sterta</Translation>
+      </Text>
+      <Text Id="ram" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">10%</Translation>
+        <Translation Language="PL">10%</Translation>
+      </Text>
+      <Text Id="__SingleUse_TWWP" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="RAMloadtxt" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">RAM</Translation>
+        <Translation Language="PL">RAM</Translation>
+      </Text>
+      <Text Id="cpuloadval2" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="cpuLoadVal1" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">CPU LOAD</Translation>
+        <Translation Language="PL">CPU</Translation>
+      </Text>
+      <Text Id="__SingleUse_B9I7" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">CPU usage:</Translation>
+        <Translation Language="PL">CPU usage:</Translation>
+      </Text>
+      <Text Id="cpuLoadTxt" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">CPU LOAD</Translation>
+        <Translation Language="PL">CPU LOAD</Translation>
+      </Text>
+      <Text Id="TEMP_DELETE_LATER" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Here you add texts&#10;to have a changeable&#10;value add a wildcard below.&#10;add in this container, &#10;(scrollableContainer1).&#10;show it in left sidebar of&#10;TouchGFXdesigner (eye icon)&#10;after done editing generate&#10;code (pink buttons in&#10;designer), add code analogically&#10;to texts above (look in&#10;TouchGFX/gui/src for Screen3View &#10;.h and .c files</Translation>
+        <Translation Language="PL">Here you add texts&#10;to have a changeable&#10;value add a wildcard below.&#10;add in this container, &#10;(scrollableContainer1).&#10;show it in left sidebar of&#10;TouchGFXdesigner (eye icon)&#10;after done editing generate&#10;code (pink buttons in&#10;designer), add code analogically&#10;to texts above (look in&#10;TouchGFX/gui/src for Screen3View &#10;.h and .c files</Translation>
+      </Text>
+      <Text Id="cpu2margin" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">121313</Translation>
+        <Translation Language="PL">12341</Translation>
+      </Text>
+      <Text Id="__SingleUse_9D6I" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_1IS7" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Debug window</Translation>
+        <Translation Language="PL">Debug window</Translation>
+      </Text>
+      <Text Id="CPU2extra" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">1217642576</Translation>
+        <Translation Language="PL">1217642576</Translation>
+      </Text>
+      <Text Id="CPU2synth" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">12213341324</Translation>
+        <Translation Language="PL">1217642576</Translation>
+      </Text>
+      <Text Id="__SingleUse_NW85" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_7RI7" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_1BWH" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="CPU2Load" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">12343523</Translation>
+        <Translation Language="PL">12343523</Translation>
+      </Text>
+      <Text Id="cpuLoad" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">10%</Translation>
+        <Translation Language="PL">10%</Translation>
+      </Text>
+      <Text Id="__SingleUse_6NCD" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">total: &lt;value&gt;</Translation>
+        <Translation Language="PL">total: &lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_VUPD" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="buildtim" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">Jan 1 2026</Translation>
+        <Translation Language="PL">Jan 1 2026</Translation>
+      </Text>
+      <Text Id="cmsis" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">1.0.0</Translation>
+        <Translation Language="PL">1.0.0</Translation>
+      </Text>
+      <Text Id="tusb" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">1.20.1</Translation>
+        <Translation Language="PL">1.20.1</Translation>
+      </Text>
+      <Text Id="rtos" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">V1.00.00</Translation>
+        <Translation Language="PL">V1.00.00</Translation>
+      </Text>
+      <Text Id="__SingleUse_96KD" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">16 kB</Translation>
+        <Translation Language="PL">16 kB</Translation>
+      </Text>
+      <Text Id="__SingleUse_86Z6" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">ITCM RAM</Translation>
+        <Translation Language="PL">ITCM RAM</Translation>
+      </Text>
+      <Text Id="__SingleUse_5YX7" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">16 MB</Translation>
+        <Translation Language="PL">16 MB</Translation>
+      </Text>
+      <Text Id="Flashtex" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">QSPI Flash (external)</Translation>
+        <Translation Language="PL">QSPI Flash (zewnętrzny)</Translation>
+      </Text>
+      <Text Id="uid" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">123456789012345678901234</Translation>
+        <Translation Language="PL">123456789012345678901234</Translation>
+      </Text>
+      <Text Id="revID" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">123456</Translation>
+        <Translation Language="PL">123456</Translation>
+      </Text>
+      <Text Id="__SingleUse_EGCA" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">8 MB</Translation>
+        <Translation Language="PL">8 MB</Translation>
+      </Text>
+      <Text Id="__SingleUse_3Z31" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Available SDRAM</Translation>
+        <Translation Language="PL">Dostępna pamięć SDRAM</Translation>
+      </Text>
+      <Text Id="__SingleUse_BVGO" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">UID</Translation>
+        <Translation Language="PL">UID</Translation>
+      </Text>
+      <Text Id="__SingleUse_AM9U" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="devID" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">12332</Translation>
+        <Translation Language="PL">123321</Translation>
+      </Text>
+      <Text Id="__SingleUse_MDZZ" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_9Q0D" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_KEVR" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_J0ZI" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">REV ID</Translation>
+        <Translation Language="PL">REV ID</Translation>
+      </Text>
+      <Text Id="__SingleUse_TFR1" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">DEV ID</Translation>
+        <Translation Language="PL">DEV ID</Translation>
+      </Text>
+      <Text Id="MIDIPID" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">123456</Translation>
+        <Translation Language="PL">0000000</Translation>
+      </Text>
+      <Text Id="MIDIVID" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">123456</Translation>
+        <Translation Language="PL">0000000</Translation>
+      </Text>
+      <Text Id="__SingleUse_TO7G" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_CWC9" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_60XI" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">PID</Translation>
+        <Translation Language="PL">PID</Translation>
+      </Text>
+      <Text Id="__SingleUse_457O" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">VID</Translation>
+        <Translation Language="PL">VID</Translation>
+      </Text>
+      <Text Id="MIDIdevSN" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">v0000</Translation>
+        <Translation Language="PL">v0000</Translation>
+      </Text>
+      <Text Id="__SingleUse_Q3U3" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_2LSX" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Serial number</Translation>
+        <Translation Language="PL">Numer seryjny</Translation>
+      </Text>
+      <Text Id="__SingleUse_ZUGQ" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Connected device</Translation>
+        <Translation Language="PL">Podłączone urządzenie</Translation>
+      </Text>
+      <Text Id="__SingleUse_GWD2" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">MIDI devices</Translation>
+        <Translation Language="PL">Urządzenia MIDI</Translation>
+      </Text>
+      <Text Id="__SingleUse_I2G3" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_FVAX" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_HV4T" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">4.26.1</Translation>
+        <Translation Language="PL">4.26.1</Translation>
+      </Text>
+      <Text Id="__SingleUse_YCBC" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">&lt;value&gt;</Translation>
+        <Translation Language="PL">&lt;value&gt;</Translation>
+      </Text>
+      <Text Id="__SingleUse_ALHF" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">16 MB</Translation>
+        <Translation Language="PL">16 MB</Translation>
+      </Text>
+      <Text Id="__SingleUse_YNFU" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">340 kB</Translation>
+        <Translation Language="PL">340 kB</Translation>
+      </Text>
+      <Text Id="flashVal" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">1</Translation>
+        <Translation Language="PL">1</Translation>
+      </Text>
+      <Text Id="__SingleUse_B428" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">1 MB</Translation>
+        <Translation Language="PL">1 MB</Translation>
+      </Text>
+      <Text Id="__SingleUse_XUVQ" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">CMSIS</Translation>
+        <Translation Language="PL">CMSIS</Translation>
+      </Text>
+      <Text Id="__SingleUse_U741" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">TouchGFX</Translation>
+        <Translation Language="PL">TouchGFX</Translation>
+      </Text>
+      <Text Id="__SingleUse_KD6I" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">TinyUSB</Translation>
+        <Translation Language="PL">TinyUSB</Translation>
+      </Text>
+      <Text Id="__SingleUse_WYLR" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">FreeRTOS</Translation>
+        <Translation Language="PL">FreeRTOS</Translation>
+      </Text>
+      <Text Id="__SingleUse_HXIH" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Build date</Translation>
+        <Translation Language="PL">Data kompilacji</Translation>
+      </Text>
+      <Text Id="__SingleUse_QPK8" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">Software</Translation>
+        <Translation Language="PL">Oprogramowanie</Translation>
+      </Text>
+      <Text Id="__SingleUse_N1NR" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">SDRAM</Translation>
+        <Translation Language="PL">SDRAM</Translation>
+      </Text>
+      <Text Id="__SingleUse_0XCM" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">SRAM</Translation>
+        <Translation Language="PL">RAM</Translation>
+      </Text>
+      <Text Id="Flasht" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Flash (internal)</Translation>
+        <Translation Language="PL">Flash</Translation>
+      </Text>
+      <Text Id="__SingleUse_CEYX" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">Memory</Translation>
+        <Translation Language="PL">Pamięć</Translation>
+      </Text>
+      <Text Id="cpuClock" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">216</Translation>
+        <Translation Language="PL">216</Translation>
+      </Text>
+      <Text Id="flash" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">Flash</Translation>
+        <Translation Language="PL">New Text</Translation>
+      </Text>
+      <Text Id="manufacturer" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">New Text</Translation>
+        <Translation Language="PL">New Text</Translation>
+      </Text>
+      <Text Id="__SingleUse_LW6A" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">CPU Clock</Translation>
+        <Translation Language="PL">Taktowanie CPU</Translation>
+      </Text>
+      <Text Id="__SingleUse_S1DU" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Architecture</Translation>
+        <Translation Language="PL">Architektura</Translation>
+      </Text>
+      <Text Id="__SingleUse_T5IE" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Manufacturer</Translation>
+        <Translation Language="PL">Producent</Translation>
+      </Text>
+      <Text Id="__SingleUse_EPLH" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Microcontroller</Translation>
+        <Translation Language="PL">Mikrokontroler</Translation>
+      </Text>
+      <Text Id="__SingleUse_NRH7" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">216 MHz</Translation>
+        <Translation Language="PL">216 MHz</Translation>
+      </Text>
+      <Text Id="__SingleUse_EIGQ" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">ARM Cortex-M7</Translation>
+        <Translation Language="PL">ARM Cortex-M7</Translation>
+      </Text>
+      <Text Id="__SingleUse_H12F" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">STMicroelectronics</Translation>
+        <Translation Language="PL">STMicroelectronics</Translation>
+      </Text>
+      <Text Id="__SingleUse_T5F9" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">Hardware platform</Translation>
+        <Translation Language="PL">Platforma sprzętowa</Translation>
+      </Text>
+      <Text Id="__SingleUse_W4E1" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">Development board</Translation>
+        <Translation Language="PL">Płytka uruchomieniowa</Translation>
+      </Text>
+      <Text Id="__SingleUse_Y8F1" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">Device</Translation>
+        <Translation Language="PL">Urządzenie</Translation>
+      </Text>
+      <Text Id="stm32f7board" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">STM32F746G-DISCO</Translation>
+        <Translation Language="PL">STM32F746G-DISCO</Translation>
+      </Text>
+      <Text Id="boardInfo" Alignment="Right" TypographyId="Default">
+        <Translation Language="GB">stm32f746g-disco</Translation>
+        <Translation Language="PL">stm32f746g-disco</Translation>
+      </Text>
+      <Text Id="__SingleUse_VNQ3" Alignment="Right" TypographyId="Small">
+        <Translation Language="GB">STM32F746NGH6</Translation>
+        <Translation Language="PL">STM32F746NGH6</Translation>
+      </Text>
+      <Text Id="MIDIinfo" Alignment="Right" TypographyId="Default">
+        <Translation Language="GB">ExampleVXX</Translation>
+        <Translation Language="PL">Alesis V49</Translation>
+      </Text>
+      <Text Id="about" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">About</Translation>
+        <Translation Language="PL">O projekcie</Translation>
+      </Text>
+      <Text Id="guide" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">User Guide</Translation>
+        <Translation Language="PL">Instrukcja</Translation>
+      </Text>
+      <Text Id="device" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">Device</Translation>
+        <Translation Language="PL">Urządzenie</Translation>
+      </Text>
+      <Text Id="diagnostics" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">Diagnostics</Translation>
+        <Translation Language="PL">Diagnostyka</Translation>
+      </Text>
+      <Text Id="settings" Alignment="Left" TypographyId="Default">
+        <Translation Language="GB">Settings</Translation>
+        <Translation Language="PL">Ustawienia</Translation>
+      </Text>
       <Text Id="phaserMix" Alignment="Left" TypographyId="Default">
         <Translation Language="GB">100</Translation>
         <Translation Language="PL">100</Translation>
@@ -31,20 +607,20 @@
         <Translation Language="PL">100</Translation>
       </Text>
       <Text Id="__SingleUse_9VMA" Alignment="Left" TypographyId="Small">
-        <Translation Language="GB">Center: &lt;value&gt; %</Translation>
-        <Translation Language="PL">Środek: &lt;value&gt; %</Translation>
+        <Translation Language="GB">Center: &lt;value&gt;%</Translation>
+        <Translation Language="PL">Środek: &lt;value&gt;%</Translation>
       </Text>
       <Text Id="__SingleUse_3N3T" Alignment="Left" TypographyId="Small">
-        <Translation Language="GB">Feedback: &lt;value&gt; %</Translation>
-        <Translation Language="PL">Sprzężenie zwrotne: &lt;value&gt; %</Translation>
+        <Translation Language="GB">Feedback: &lt;value&gt;%</Translation>
+        <Translation Language="PL">Sprzężenie zwrotne: &lt;value&gt;%</Translation>
       </Text>
       <Text Id="__SingleUse_KPFK" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">Mix: &lt;value&gt; % wet</Translation>
-        <Translation Language="PL">Miks: &lt;value&gt; % efektu</Translation>
+        <Translation Language="PL">Miks: &lt;value&gt;% efektu</Translation>
       </Text>
       <Text Id="__SingleUse_5QSB" Alignment="Left" TypographyId="Small">
-        <Translation Language="GB">Depth: &lt;value&gt; %</Translation>
-        <Translation Language="PL">Głębia: &lt;value&gt; %</Translation>
+        <Translation Language="GB">Depth: &lt;value&gt;%</Translation>
+        <Translation Language="PL">Głębia: &lt;value&gt;%</Translation>
       </Text>
       <Text Id="__SingleUse_A381" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">Stages: &lt;value&gt;</Translation>
@@ -75,12 +651,12 @@
         <Translation Language="PL">0.05</Translation>
       </Text>
       <Text Id="__SingleUse_DKII" Alignment="Left" TypographyId="Small">
-        <Translation Language="GB">Mix: &lt;value&gt; % wet</Translation>
-        <Translation Language="PL">Miks: &lt;value&gt; % efektu.</Translation>
+        <Translation Language="GB">Mix: &lt;value&gt;% wet</Translation>
+        <Translation Language="PL">Miks: &lt;value&gt;% efektu.</Translation>
       </Text>
       <Text Id="__SingleUse_35IH" Alignment="Left" TypographyId="Small">
-        <Translation Language="GB">Feedback: &lt;value&gt; %</Translation>
-        <Translation Language="PL">Sprzężenie zwrotne: &lt;value&gt; %</Translation>
+        <Translation Language="GB">Feedback: &lt;value&gt;%</Translation>
+        <Translation Language="PL">Sprzężenie zwrotne: &lt;value&gt;%</Translation>
       </Text>
       <Text Id="__SingleUse_7RCK" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">Delay: &lt;value&gt; ms</Translation>
@@ -115,8 +691,8 @@
         <Translation Language="PL">12</Translation>
       </Text>
       <Text Id="__SingleUse_G3MH" Alignment="Left" TypographyId="Small">
-        <Translation Language="GB">Mix: &lt;value&gt; % wet</Translation>
-        <Translation Language="PL">Miks: &lt;value&gt; % efektu</Translation>
+        <Translation Language="GB">Mix: &lt;value&gt;% wet</Translation>
+        <Translation Language="PL">Miks: &lt;value&gt;% efektu</Translation>
       </Text>
       <Text Id="__SingleUse_GMNZ" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">Delay: &lt;value&gt; ms</Translation>
@@ -147,8 +723,8 @@
         <Translation Language="PL">1/16 T</Translation>
       </Text>
       <Text Id="__SingleUse_FMPY" Alignment="Left" TypographyId="Small">
-        <Translation Language="GB">Damping: &lt;value&gt; %</Translation>
-        <Translation Language="PL">Tłumienie: &lt;value&gt; %</Translation>
+        <Translation Language="GB">Damping: &lt;value&gt;%</Translation>
+        <Translation Language="PL">Tłumienie: &lt;value&gt;%</Translation>
       </Text>
       <Text Id="__SingleUse_MHC4" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">Repeats: &lt;value&gt;</Translation>
@@ -445,8 +1021,8 @@
     </TextGroup>
   </Texts>
   <Typographies>
-    <Typography Id="Default" Font="verdana.ttf" Size="20" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789-.,/TD" />
+    <Typography Id="Default" Font="verdana.ttf" Size="20" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789-.,/TD()|" WildcardCharacterRanges="0x2014" />
     <Typography Id="Large" Font="verdana.ttf" Size="40" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" />
-    <Typography Id="Small" Font="verdana.ttf" Size="10" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789-.,/TD" />
+    <Typography Id="Small" Font="verdana.ttf" Size="10" Bpp="4" IsVector="no" Direction="LTR" FallbackCharacter="?" WildcardCharacters="0123456789-.,/TD()|" WildcardCharacterRanges="0x2014" />
   </Typographies>
 </TextDatabase>

@@ -7,6 +7,28 @@ extern UART_HandleTypeDef huart1;
 
 LTDC_HandleTypeDef hltdc;
 
+HAL_StatusTypeDef TouchGFX_QSPI_EnableMemoryMapped(void)
+{
+  extern QSPI_HandleTypeDef hqspi;
+  QSPI_CommandTypeDef command = {0};
+  QSPI_MemoryMappedTypeDef memoryMappedConfig = {0};
+
+  command.InstructionMode = QSPI_INSTRUCTION_1_LINE;
+  command.Instruction = 0x0BU;
+  command.AddressMode = QSPI_ADDRESS_1_LINE;
+  command.AddressSize = QSPI_ADDRESS_24_BITS;
+  command.AlternateByteMode = QSPI_ALTERNATE_BYTES_NONE;
+  command.DataMode = QSPI_DATA_1_LINE;
+  command.DummyCycles = 8U;
+  command.DdrMode = QSPI_DDR_MODE_DISABLE;
+  command.SIOOMode = QSPI_SIOO_INST_EVERY_CMD;
+
+  memoryMappedConfig.TimeOutActivation = QSPI_TIMEOUT_COUNTER_DISABLE;
+  memoryMappedConfig.TimeOutPeriod = 0U;
+
+  return HAL_QSPI_MemoryMapped(&hqspi, &command, &memoryMappedConfig);
+}
+
 void TouchGFX_LTDC_Init(void)
 {
   LTDC_LayerCfgTypeDef layer = {0};

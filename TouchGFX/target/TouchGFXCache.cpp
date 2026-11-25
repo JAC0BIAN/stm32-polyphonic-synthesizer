@@ -17,8 +17,5 @@ void TouchGFX_CleanInvalidateBuffers(void)
         TouchGFX_ReportFatalError("TouchGFX: invalid framebuffer region\r\n");
     }
 
-    if ((SCB->CCR & SCB_CCR_DC_Msk) != 0U)
-    {
-        SCB_CleanInvalidateDCache_by_Addr(reinterpret_cast<uint32_t*>(start), static_cast<int32_t>(size));
-    }
+    // The MPU maps these frame buffers as non-cacheable SDRAM.
 }

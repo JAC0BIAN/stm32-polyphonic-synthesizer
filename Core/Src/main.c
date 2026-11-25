@@ -98,14 +98,13 @@ static void MX_TIM2_Init(void);
 static void MX_TIM3_Init(void);
 static void MX_TIM5_Init(void);
 static void MX_TIM8_Init(void);
-static void MX_TIM12_Init(void);
+//static void MX_TIM12_Init(void);
 static void MX_USART1_UART_Init(void);
-static void MX_USART6_UART_Init(void);
+//static void MX_USART6_UART_Init(void);
 static void MX_USB_OTG_FS_HCD_Init(void);
 static void MX_SAI2_Init(void);
 void StartDefaultTask(void const * argument);
 void StartTouchGFXTask(void const * argument);
-extern void audio_debug_print(UART_HandleTypeDef *huart);
 
 /* USER CODE BEGIN PFP */
 
@@ -113,6 +112,57 @@ extern void audio_debug_print(UART_HandleTypeDef *huart);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
+static void ConfigureMPURegions(void)
+{
+  MPU_Region_InitTypeDef region = {0};
+
+  HAL_MPU_Disable();
+
+  region.Enable = MPU_REGION_ENABLE;
+  region.Number = MPU_REGION_NUMBER0;
+  region.BaseAddress = 0x90000000U;
+  region.Size = MPU_REGION_SIZE_256MB;
+  region.SubRegionDisable = 0x00U;
+  region.TypeExtField = MPU_TEX_LEVEL0;
+  region.AccessPermission = MPU_REGION_NO_ACCESS;
+  region.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
+  region.IsShareable = MPU_ACCESS_SHAREABLE;
+  region.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
+  region.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
+  HAL_MPU_ConfigRegion(&region);
+
+  region.Number = MPU_REGION_NUMBER1;
+  region.Size = MPU_REGION_SIZE_16MB;
+  region.AccessPermission = MPU_REGION_PRIV_RO_URO;
+  /* Keep GUI reads from evicting the DSP's hot data from D-cache. */
+  region.IsShareable = MPU_ACCESS_NOT_SHAREABLE;
+  region.TypeExtField = MPU_TEX_LEVEL1;
+  region.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
+  region.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
+  HAL_MPU_ConfigRegion(&region);
+
+  region.Number = MPU_REGION_NUMBER2;
+  region.BaseAddress = 0xC0000000U;
+  region.Size = MPU_REGION_SIZE_8MB;
+  region.AccessPermission = MPU_REGION_FULL_ACCESS;
+  region.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
+  region.IsShareable = MPU_ACCESS_NOT_SHAREABLE;
+  region.TypeExtField = MPU_TEX_LEVEL1;
+  region.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
+  region.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
+  HAL_MPU_ConfigRegion(&region);
+
+  region.Number = MPU_REGION_NUMBER3;
+  region.BaseAddress = 0xC0000000U;
+  region.Size = MPU_REGION_SIZE_2MB;
+  region.TypeExtField = MPU_TEX_LEVEL0;
+  region.IsCacheable = MPU_ACCESS_CACHEABLE;
+  region.IsBufferable = MPU_ACCESS_BUFFERABLE;
+  HAL_MPU_ConfigRegion(&region);
+
+  HAL_MPU_Enable(MPU_PRIVILEGED_DEFAULT);
+}
 
 /* USER CODE END 0 */
 
@@ -124,6 +174,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
+  ConfigureMPURegions();
   SCB_EnableICache();
   SCB_EnableDCache();
   /* USER CODE END 1 */
@@ -532,7 +583,7 @@ static void MX_QUADSPI_Init(void)
   hqspi.Init.ClockPrescaler = 1;
   hqspi.Init.FifoThreshold = 4;
   hqspi.Init.SampleShifting = QSPI_SAMPLE_SHIFTING_HALFCYCLE;
-  hqspi.Init.FlashSize = 24;
+  hqspi.Init.FlashSize = 23;
   hqspi.Init.ChipSelectHighTime = QSPI_CS_HIGH_TIME_6_CYCLE;
   hqspi.Init.ClockMode = QSPI_CLOCK_MODE_0;
   hqspi.Init.FlashID = QSPI_FLASH_ID_1;
@@ -541,6 +592,7 @@ static void MX_QUADSPI_Init(void)
   {
     Error_Handler();
   }
+
   /* USER CODE BEGIN QUADSPI_Init 2 */
 
   /* USER CODE END QUADSPI_Init 2 */
@@ -1555,17 +1607,17 @@ void StartDefaultTask(void const * argument)
     TouchGFX_LogError("TouchGFX: task creation failed\r\n");
   }
 
-  static uint32_t print_counter = 0;
+  //static uint32_t print_counter = 0;
   for(;;)
   {
     MIDI_Process();
-    // - debug attempt -
+    /* - debug attempt -
     print_counter++;
     if (print_counter >= 1000) {
         print_counter = 0;
-        audio_debug_print(&huart1);
+        audio_debug_print();
     }
-    // - ARTUR --------
+     - ARTUR -------- */
     osDelay(1);
   }
 }
@@ -1573,6 +1625,10 @@ void StartDefaultTask(void const * argument)
 void StartTouchGFXTask(void const * argument)
 {
   (void)argument;
+  if (TouchGFX_QSPI_EnableMemoryMapped() != HAL_OK)
+  {
+    TouchGFX_ReportFatalError("TouchGFX: QSPI memory-mapped setup failed\r\n");
+  }
   TouchGFX_LogError("BOOT: starting LTDC init\r\n");
   TouchGFX_LTDC_Init();
   TouchGFX_LogError("BOOT: LTDC init OK; starting TouchGFX\r\n");

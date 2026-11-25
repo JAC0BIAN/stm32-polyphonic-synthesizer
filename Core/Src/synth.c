@@ -197,8 +197,9 @@ static void render_osc(WaveType wave, Harmonic *h, const float *lut, float *buf,
 
     case TRAPEZ:
     	const float R = 0.1f, H = 0.3f, F = 0.1f;
-    	const float kr = 2.0f / R;
-    	const float kf = 2.0f / F;
+	    const float kr = 2.0f / R;
+	    const float kf = 2.0f / F;
+	    const float dc = 2.0f * H + R + F - 1.0f;
         for (size_t n = 0; n < frames; n++) {
             float t = (float)phase * scale;
             float tri;
@@ -212,6 +213,7 @@ static void render_osc(WaveType wave, Harmonic *h, const float *lut, float *buf,
             tri -= kr * blamp_at(t, R, dt);
             tri -= kf * blamp_at(t, R + H, dt);
             tri += kf * blamp_at(t, R + H + F, dt);
+            tri -= dc;
 
             buf[n] += amp * tri;
             phase += phase_inc;

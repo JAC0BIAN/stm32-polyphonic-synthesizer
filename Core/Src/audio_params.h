@@ -13,6 +13,21 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+typedef struct
+{
+    uint32_t avg_load;
+    uint32_t max_load;
+    uint32_t synth_max;
+    uint32_t midi_max;
+    uint32_t budget;
+    uint32_t overruns;
+    uint32_t voices;
+    uint32_t gap_us;
+    int32_t  margin_pct;
+    uint32_t blocks;
+
+} AudioDebugData;
 // --------------------------------- EFFECTS --------------------------------------
 typedef enum {
     AUDIO_FX_LPF = 0,
@@ -87,9 +102,44 @@ float   audio_get_phaser_feedback(void);
 uint8_t audio_get_phaser_stages(void);
 float   audio_get_phaser_mix(void);
 // --------------------------- OVERDRIVE -----------------------------------------
+void  audio_set_overdrive_gain(float db);
+void  audio_set_overdrive_tone(float hz);
+void  audio_set_overdrive_level(float l);
+float audio_get_overdrive_gain(void);
+float audio_get_overdrive_tone(void);
+float audio_get_overdrive_level(void);
 // --------------------------- DISTORTION ----------------------------------------
+void  audio_set_distortion_gain(float db);
+void  audio_set_distortion_thresh(float t);
+void  audio_set_distortion_tone(float hz);
+void  audio_set_distortion_level(float l);
+float audio_get_distortion_gain(void);
+float audio_get_distortion_thresh(void);
+float audio_get_distortion_tone(void);
+float audio_get_distortion_level(void);
 // --------------------------- COMPRESSOR ----------------------------------------
-//TODO: add adjustable overdrive, distortion & compressor params (changed in GUI)
+void  audio_set_compressor_threshold(float db);
+void  audio_set_compressor_ratio(float r);
+void  audio_set_compressor_knee(float db);
+void  audio_set_compressor_attack(float ms);
+void  audio_set_compressor_release(float ms);
+void  audio_set_compressor_makeup(float db);
+float audio_get_compressor_threshold(void);
+float audio_get_compressor_ratio(void);
+float audio_get_compressor_knee(void);
+float audio_get_compressor_attack(void);
+float audio_get_compressor_release(void);
+float audio_get_compressor_makeup(void);
+// ----------------------------- FILTERS ----------------------------------------
+void    audio_set_lpf_cutoff(float hz);
+void    audio_set_lpf_stages(uint8_t n);
+float   audio_get_lpf_cutoff(void);
+uint8_t audio_get_lpf_stages(void);
+
+void    audio_set_hpf_cutoff(float hz);
+void    audio_set_hpf_stages(uint8_t n);
+float   audio_get_hpf_cutoff(void);
+uint8_t audio_get_hpf_stages(void);
 // -------------------------------------------------------------------------------
 
 void    audio_set_synth_type(AudioSynthType t);
@@ -117,6 +167,7 @@ float          audio_get_osc2_semitones(void);
 float          audio_get_osc2_detune(void);
 float          audio_get_osc2_level(void);
 
+AudioDebugData audio_debug_print(void);
 // ----------------------------- ENVELOPE ---------------------------------------
 void  audio_set_attack(float seconds);
 void  audio_set_decay(float seconds);

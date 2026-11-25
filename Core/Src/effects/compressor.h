@@ -39,6 +39,6 @@ typedef struct{
 
 void	compressor_init(Compressor *c);
 float	compressor_process(Compressor *c, float x);
-
+void  	compressor_set_params(Compressor *c, float threshold_db, float ratio, float knee_db, float attack_ms, float release_ms, float makeup_db);
 
 #endif /* SRC_EFFECTS_COMPRESSOR_H_ */

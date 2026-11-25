@@ -16,6 +16,12 @@ extern "C" {
 
 uint8_t midi_is_connected(void);
 
+const char* midi_get_manufacturer(void);
+const char* midi_get_product(void);
+const char* midi_get_serial(void);
+uint16_t    midi_get_vid(void);
+uint16_t    midi_get_pid(void);
+
 #ifdef __cplusplus
 }
 #endif

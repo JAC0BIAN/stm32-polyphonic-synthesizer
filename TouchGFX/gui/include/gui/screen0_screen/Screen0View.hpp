@@ -52,6 +52,12 @@ public:
 
     virtual void envSlidersToggled() override;
     virtual void envLeft() override;
+
+    virtual void filtersToggled() override;
+    virtual void lpfCutoffChanged(int value) override;
+    virtual void lpfStagesChanged(int value) override;
+    virtual void hpfCutoffChanged(int value) override;
+    virtual void hpfStagesChanged(int value) override;
 protected:
     bool midiShown = false;
 
@@ -62,6 +68,7 @@ protected:
     void updateSliderLabels();
     void updateEnvGraph();
     void updateAdsrLabels();
+    void updateFilterLabels();
 };
 
 #endif // SCREEN0VIEW_HPP

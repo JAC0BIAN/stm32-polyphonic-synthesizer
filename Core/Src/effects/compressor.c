@@ -37,30 +37,17 @@ static inline float fast_exp2(float x){
 
 // Compressor init
 void compressor_init(Compressor *c){
-	float threshold_db	= -26.0f;	// [dBFS]
-	float ratio			= 4.0f;		// 4:1
-	float knee_db		= 6.0f;		// soft knee width [dB]
-	float attack_t		= 0.010f;	// [s]
-	float release_t		= 0.100f;	// [s]
 	float rms_t			= 0.010f;	// RMS averaging time [s]
-	float makeup_db		= 4.0f;		// [dB]
 	float sc_cutoff		= 100.0f;	// sidechain HPF cutoff [Hz]
-
-	if (ratio < 1.0f) ratio = 1.0f;
-	if (knee_db < 0.0f) knee_db = 0.0f;
 
 	// calculate starting values of state variables
 	float fs_ctrl = (float)SAMPLE_RATE_HZ / (float)COMP_CTRL_RATE;	// control rate
 
-	c -> thresh			= threshold_db * COMP_DB_TO_LOG;
-	c -> knee 			= knee_db * COMP_DB_TO_LOG;
-	c -> slope 			= 1.0f - 1.0f / ratio;
-	c -> makeup_gain 	= makeup_db * COMP_DB_TO_LOG;
 	c -> a_rms 			= expf(-1.0f / (rms_t * fs_ctrl));
-	c -> a_att 			= expf(-1.0f / (attack_t * fs_ctrl));
-	c -> a_rel 			= expf(-1.0f / (release_t * fs_ctrl));
 
 	HPF_Init(&c -> cm_hpf, sc_cutoff);
+	// thresh -26 dB, ratio 4:1, knee 6 dB, attack 10 ms, release 100 ms, makeup 4 dB:
+	compressor_set_params(c, -26.0f, 4.0f, 6.0f, 10.0f, 100.0f, 4.0f);
 
 	// ---- state ----
 	c -> ms_acc		= 0.0f;
@@ -124,19 +111,26 @@ float compressor_process(Compressor *c, float x){
 
 }
 
+void compressor_set_params(Compressor *c, float threshold_db, float ratio, float knee_db, float attack_ms, float release_ms, float makeup_db) {
+    if (threshold_db < -60.0f) threshold_db = -60.0f;
+    if (threshold_db > 0.0f)   threshold_db = 0.0f;
+    if (ratio < 1.0f)          ratio = 1.0f;
+    if (ratio > 20.0f)         ratio = 20.0f;
+    if (knee_db < 0.0f)        knee_db = 0.0f;
+    if (knee_db > 24.0f)       knee_db = 24.0f;
+    if (attack_ms < 1.0f)      attack_ms = 1.0f;
+    if (attack_ms > 200.0f)    attack_ms = 200.0f;
+    if (release_ms < 10.0f)    release_ms = 10.0f;
+    if (release_ms > 1000.0f)  release_ms = 1000.0f;
+    if (makeup_db < 0.0f)      makeup_db = 0.0f;
+    if (makeup_db > 24.0f)     makeup_db = 24.0f;
 
+    float fs_ctrl = (float)SAMPLE_RATE_HZ / (float)COMP_CTRL_RATE;	// control rate
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    c->thresh      = threshold_db * COMP_DB_TO_LOG;
+    c->knee        = knee_db * COMP_DB_TO_LOG;
+    c->slope       = 1.0f - 1.0f / ratio;
+    c->makeup_gain = makeup_db * COMP_DB_TO_LOG;
+    c->a_att       = expf(-1.0f / (attack_ms  * 0.001f * fs_ctrl));
+    c->a_rel       = expf(-1.0f / (release_ms * 0.001f * fs_ctrl));
+}

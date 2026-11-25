@@ -47,6 +47,7 @@ MEMORY
   RAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = 320K
   FLASH  (rx)     : ORIGIN = 0x8000000,    LENGTH = 1024K
   SDRAM  (xrw)    : ORIGIN = 0xC0200000,   LENGTH = 6M
+  QSPI   (rx)      : ORIGIN = 0x90000000,   LENGTH = 16M
 }
 
 /* Sections */
@@ -185,6 +186,22 @@ SECTIONS
     . = ALIGN(32);
     __touchgfx_buffers_end__ = .;
   } >SDRAM
+
+  .ExtFlashSection :
+  {
+    . = ALIGN(4);
+    __ExtFlashSection_start__ = .;
+    KEEP(*(ExtFlashSection))
+    KEEP(*(ExtFlashSection.*))
+    KEEP(*(FontFlashSection))
+    KEEP(*(FontFlashSection.*))
+    KEEP(*(FontSearchFlashSection))
+    KEEP(*(FontSearchFlashSection.*))
+    KEEP(*(TextFlashSection))
+    KEEP(*(TextFlashSection.*))
+    . = ALIGN(4);
+    __ExtFlashSection_end__ = .;
+  } > QSPI
 
   /* Remove information from the compiler libraries */
   /DISCARD/ :

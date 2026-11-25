@@ -4,14 +4,30 @@
 #include "touchgfx_board.h"
 #include "tusb.h"
 #include "midi_status.h"
+#include <stdio.h>
 
 // - debug attempt -
 //volatile uint8_t dbg_usb_irq_active = 0;
 //volatile uint32_t dbg_dma_during_usb = 0;
 // -----------------
 
+//----------------------------- GUI MIDI data--------------------------
 static volatile uint8_t midi_connected = 0;
-uint8_t midi_is_connected(void) { return midi_connected; }
+static tusb_desc_device_t desc_dev;
+static uint16_t str_buf[64];
+static char     manufacturer[64];
+static char     product[64];
+static char     serial[64];
+
+#define LANGID 0x0409
+
+uint8_t 	midi_is_connected(void) 	{ return midi_connected; 	}
+const char* midi_get_manufacturer(void) { return manufacturer; 		}
+const char* midi_get_product(void)      { return product; 			}
+const char* midi_get_serial(void)       { return serial; 			}
+uint16_t    midi_get_vid(void)          { return desc_dev.idVendor; }
+uint16_t    midi_get_pid(void)          { return desc_dev.idProduct;}
+//---------------------------------------------------------------------
 
 void MIDI_Init(void)
 {
@@ -34,15 +50,67 @@ uint32_t tusb_time_millis_api(void)
 {
   return HAL_GetTick();
 }
+// MIDI device data -------------------------------------------------------------------------------------------
+static void utf16_to_ascii(const uint16_t *buf, char *out, size_t out_sz) {
+  size_t len = ((buf[0] & 0xFF) - 2) / 2;
+  if (len >= out_sz) len = out_sz - 1;
+  for (size_t i = 0; i < len; i++) {
+    uint16_t c = buf[1 + i];
+    out[i] = (c < 0x80) ? (char)c : '?';
+  }
+  out[len] = 0;
+}
+
+static void log_all(void) { // Display in terminal
+  char msg[200];
+  snprintf(msg, sizeof(msg),
+           "MIDI: %s | %s | SN: %s | VID:%04X PID:%04X | USB %x.%02x\r\n",
+           manufacturer, product, serial,
+           desc_dev.idVendor, desc_dev.idProduct,
+           desc_dev.bcdUSB >> 8, desc_dev.bcdUSB & 0xFF);
+  TouchGFX_LogError(msg);
+}
+
+static void serial_cb(tuh_xfer_t *xfer) {
+  if (xfer->result == XFER_RESULT_SUCCESS)
+    utf16_to_ascii(str_buf, serial, sizeof(serial));
+  else
+    strcpy(serial, "-");
+  log_all();
+}
+
+static void product_cb(tuh_xfer_t *xfer) {
+  if (xfer->result == XFER_RESULT_SUCCESS)
+    utf16_to_ascii(str_buf, product, sizeof(product));
+  else
+    strcpy(product, "-");
+  tuh_descriptor_get_serial_string(xfer->daddr, LANGID, str_buf, sizeof(str_buf), serial_cb, 0);
+}
+
+static void manufacturer_cb(tuh_xfer_t *xfer) {
+  if (xfer->result == XFER_RESULT_SUCCESS)
+    utf16_to_ascii(str_buf, manufacturer, sizeof(manufacturer));
+  else
+    strcpy(manufacturer, "-");
+  tuh_descriptor_get_product_string(xfer->daddr, LANGID, str_buf, sizeof(str_buf), product_cb, 0);
+}
+
+static void device_desc_cb(tuh_xfer_t *xfer) {
+  if (xfer->result != XFER_RESULT_SUCCESS) return;
+  tuh_descriptor_get_manufacturer_string(xfer->daddr, LANGID, str_buf, sizeof(str_buf), manufacturer_cb, 0);
+}
 
 void tuh_midi_mount_cb(uint8_t idx, const tuh_midi_mount_cb_t *mount_cb_data)
 {
   (void) idx;
   (void) mount_cb_data;
 
-  //turn on LED when device is connected
+
   midi_connected = 1;
+  uint8_t dev_addr = mount_cb_data->daddr;
+  //turn on LED when device is connected
   HAL_GPIO_WritePin(GPIOI, GPIO_PIN_1, GPIO_PIN_SET);
+  tuh_descriptor_get_device(dev_addr, &desc_dev, sizeof(desc_dev), device_desc_cb, 0);
 }
 
 void tuh_midi_umount_cb(uint8_t idx)
@@ -50,6 +118,7 @@ void tuh_midi_umount_cb(uint8_t idx)
   (void) idx;
   //turn off LED when device is disconnected
   midi_connected = 0;
+  manufacturer[0] = product[0] = serial[0] = 0;
   HAL_GPIO_WritePin(GPIOI, GPIO_PIN_1, GPIO_PIN_RESET);
   audio_all_notes_off();
 }

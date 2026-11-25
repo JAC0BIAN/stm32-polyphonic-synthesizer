@@ -11,9 +11,6 @@
 #include "touchgfx_board.h"
 #include <stdio.h>
 
-volatile uint8_t  dbg_usb_irq_active = 0;	// old debug flags
-volatile uint16_t dbg_dma_during_usb = 0;
-
 static volatile uint32_t dbg_last_cyc      = 0;	// CYCCNT at previous callback
 static volatile uint32_t dbg_gap_max_cyc   = 0;	// max distance between callbacks		should be ~1333 us
 static volatile uint32_t dbg_blocks        = 0;	// number of blocks generated			should be ~750
@@ -25,12 +22,16 @@ static volatile uint32_t dbg_overruns      = 0;	// blocks that exceeded the budg
 static volatile uint32_t dbg_voices_max    = 0;	// max active voices seen
 
 static uint32_t dbg_budget_cyc = 1;			// set in audio_init()
+static volatile int32_t dbg_margin_min = 0x7FFFFFFF;
 
+static inline void note_margin(int32_t left) {
+    if (left < dbg_margin_min) dbg_margin_min = left;
+}
 
 static int16_t audio_dma_buffer[AUDIO_BUFFER_SIZE] __attribute__((aligned(32)));
 static Synth synth;
 static Voice voice[MAX_VOICES];
-static int16_t mono_cache[AUDIO_BUFFER_SIZE];
+static int16_t mono_cache[AUDIO_BLOCK_SIZE];
 
 _Static_assert((int)AUDIO_SYNTH_SUB == (int)SUB && (int)AUDIO_SYNTH_ADD == (int)ADD, "AudioSynthType must match SynthType");
 _Static_assert((int)AUDIO_WAVE_TRAPEZ == (int)TRAPEZ && (int)AUDIO_WAVE_SAW == (int)SAW, "AudioWave must match WaveType");
@@ -166,9 +167,62 @@ float   audio_get_phaser_feedback(void) { return phaser_cfg.feedback; }
 uint8_t audio_get_phaser_stages(void)   { return phaser_cfg.stages; }
 float   audio_get_phaser_mix(void)      { return phaser_cfg.mix; }
 // --------------------------- OVERDRIVE --------------------------------------
+static struct { float gain_db, tone_hz, level; } overdrive_cfg = { 29.0f, 6000.0f, 0.061f };
+static volatile uint8_t overdrive_dirty = 0;
+
+void audio_set_overdrive_gain(float v)  { overdrive_cfg.gain_db = v; __DMB(); overdrive_dirty = 1; }
+void audio_set_overdrive_tone(float v)  { overdrive_cfg.tone_hz = v; __DMB(); overdrive_dirty = 1; }
+void audio_set_overdrive_level(float v) { overdrive_cfg.level   = v; __DMB(); overdrive_dirty = 1; }
+
+float audio_get_overdrive_gain(void)  { return overdrive_cfg.gain_db; }
+float audio_get_overdrive_tone(void)  { return overdrive_cfg.tone_hz; }
+float audio_get_overdrive_level(void) { return overdrive_cfg.level; }
 // --------------------------- DISTORTION -------------------------------------
+static struct { float gain_db, thresh, tone_hz, level; } distortion_cfg = { 33.4f, 0.5f, 3000.0f, 0.5f };
+static volatile uint8_t distortion_dirty = 0;
+
+void audio_set_distortion_gain(float v)   { distortion_cfg.gain_db = v; __DMB(); distortion_dirty = 1; }
+void audio_set_distortion_thresh(float v) { distortion_cfg.thresh  = v; __DMB(); distortion_dirty = 1; }
+void audio_set_distortion_tone(float v)   { distortion_cfg.tone_hz = v; __DMB(); distortion_dirty = 1; }
+void audio_set_distortion_level(float v)  { distortion_cfg.level   = v; __DMB(); distortion_dirty = 1; }
+
+float audio_get_distortion_gain(void)   { return distortion_cfg.gain_db; }
+float audio_get_distortion_thresh(void) { return distortion_cfg.thresh; }
+float audio_get_distortion_tone(void)   { return distortion_cfg.tone_hz; }
+float audio_get_distortion_level(void)  { return distortion_cfg.level; }
 // --------------------------- COMPRESSOR -------------------------------------
-//TODO: add adjustable overdrive, distortion & compressor params (changed in GUI)
+static struct { float threshold_db, ratio, knee_db, attack_ms, release_ms, makeup_db; }
+    compressor_cfg = { -26.0f, 4.0f, 6.0f, 10.0f, 100.0f, 4.0f };
+static volatile uint8_t compressor_dirty = 0;
+
+void audio_set_compressor_threshold(float v) { compressor_cfg.threshold_db = v; __DMB(); compressor_dirty = 1; }
+void audio_set_compressor_ratio(float v)     { compressor_cfg.ratio        = v; __DMB(); compressor_dirty = 1; }
+void audio_set_compressor_knee(float v)      { compressor_cfg.knee_db      = v; __DMB(); compressor_dirty = 1; }
+void audio_set_compressor_attack(float v)    { compressor_cfg.attack_ms    = v; __DMB(); compressor_dirty = 1; }
+void audio_set_compressor_release(float v)   { compressor_cfg.release_ms   = v; __DMB(); compressor_dirty = 1; }
+void audio_set_compressor_makeup(float v)    { compressor_cfg.makeup_db    = v; __DMB(); compressor_dirty = 1; }
+
+float audio_get_compressor_threshold(void) { return compressor_cfg.threshold_db; }
+float audio_get_compressor_ratio(void)     { return compressor_cfg.ratio; }
+float audio_get_compressor_knee(void)      { return compressor_cfg.knee_db; }
+float audio_get_compressor_attack(void)    { return compressor_cfg.attack_ms; }
+float audio_get_compressor_release(void)   { return compressor_cfg.release_ms; }
+float audio_get_compressor_makeup(void)    { return compressor_cfg.makeup_db; }
+// ----------------------------- FILTERS --------------------------------------
+static struct { float cutoff_hz; uint8_t stages; } lpf_cfg = { 5000.0f, 8u };
+static struct { float cutoff_hz; uint8_t stages; } hpf_cfg = { 100.0f,  8u };
+static volatile uint8_t lpf_dirty = 1;
+static volatile uint8_t hpf_dirty = 1;
+
+void audio_set_lpf_cutoff(float v)   { lpf_cfg.cutoff_hz = v; __DMB(); lpf_dirty = 1; }
+void audio_set_lpf_stages(uint8_t v) { lpf_cfg.stages    = v; __DMB(); lpf_dirty = 1; }
+void audio_set_hpf_cutoff(float v)   { hpf_cfg.cutoff_hz = v; __DMB(); hpf_dirty = 1; }
+void audio_set_hpf_stages(uint8_t v) { hpf_cfg.stages    = v; __DMB(); hpf_dirty = 1; }
+
+float   audio_get_lpf_cutoff(void) { return lpf_cfg.cutoff_hz; }
+uint8_t audio_get_lpf_stages(void) { return lpf_cfg.stages; }
+float   audio_get_hpf_cutoff(void) { return hpf_cfg.cutoff_hz; }
+uint8_t audio_get_hpf_stages(void) { return hpf_cfg.stages; }
 // ----------------------------------------------------------------------------
 
 uint8_t audio_get_chorus_voices(void) { return chorus_cfg.voices; }
@@ -293,8 +347,6 @@ static void fill_stereo_block(int16_t *dst, size_t frames)
 	// ---- profiling: start ----
 	uint32_t t_start = DWT->CYCCNT;
 
-	if (dbg_usb_irq_active) dbg_dma_during_usb++;
-
 	if (dbg_last_cyc != 0){
 	    uint32_t gap = t_start - dbg_last_cyc;
 	    if (gap > dbg_gap_max_cyc) dbg_gap_max_cyc = gap;
@@ -305,6 +357,15 @@ static void fill_stereo_block(int16_t *dst, size_t frames)
 	    osc2_dirty = 0;
 	    synth_set_osc2(&synth, osc2_cfg.en, osc2_cfg.wave, osc2_cfg.semi, osc2_cfg.detune, osc2_cfg.level);
 	}
+	// ----------------------------------------------------------------------------------------------------- filters
+		if (lpf_dirty) {
+		    lpf_dirty = 0;
+		    LPF_SetParams(&synth.lpf, lpf_cfg.cutoff_hz, lpf_cfg.stages);
+		}
+		if (hpf_dirty) {
+		    hpf_dirty = 0;
+		    HPF_SetParams(&synth.hpf, hpf_cfg.cutoff_hz, hpf_cfg.stages);
+		}
 	// ----------------------------------------------------------------------------------------------------- reverb
 	if (reverb_dirty) {
 	    reverb_dirty = 0;
@@ -331,14 +392,22 @@ static void fill_stereo_block(int16_t *dst, size_t frames)
 	    Phaser_SetParams(&synth.phaser, phaser_cfg.rate, phaser_cfg.depth, phaser_cfg.center, phaser_cfg.feedback, phaser_cfg.stages, phaser_cfg.mix);
 	}
 	// ----------------------------------------------------------------------------------------------------- overdrive
-	//overdrive
+	if (overdrive_dirty) {
+	    overdrive_dirty = 0;
+	    overdrive_set_params(&synth.overdrive, overdrive_cfg.gain_db, overdrive_cfg.tone_hz, overdrive_cfg.level);
+	}
 	// ----------------------------------------------------------------------------------------------------- distortion
-	//distortion
+	if (distortion_dirty) {
+	    distortion_dirty = 0;
+	    distortion_set_params(&synth.distortion, distortion_cfg.gain_db, distortion_cfg.thresh, distortion_cfg.tone_hz, distortion_cfg.level);
+	}
 	// ----------------------------------------------------------------------------------------------------- compressor
-	//compressor
-	//TODO: add adjustable overdrive, distortion & compressor params (changed in GUI)
+	if (compressor_dirty) {
+	    compressor_dirty = 0;
+	    compressor_set_params(&synth.compressor, compressor_cfg.threshold_db, compressor_cfg.ratio,
+	    		compressor_cfg.knee_db, compressor_cfg.attack_ms, compressor_cfg.release_ms, compressor_cfg.makeup_db);
+	}
 	// -----------------------------------------------------------------------------------------------------
-	midi_queue_pop();
 	midi_queue_pop();
 	uint32_t t_midi = DWT->CYCCNT;
 
@@ -391,7 +460,7 @@ void audio_init(void)
     // ---- DWT cycle counter ----
     CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
     *(volatile uint32_t *)0xE0001FB0 = 0xC5ACCE55;	// DWT->LAR unlock
-    DWT->CYCCNT = 0;
+    //DWT->CYCCNT = 0;
     DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
 
     // cycles available for one block
@@ -413,12 +482,20 @@ void audio_init(void)
     HAL_NVIC_SetPriority(DMA2_Stream4_IRQn, 1, 0);
 
     BSP_AUDIO_OUT_SetAudioFrameSlot(CODEC_AUDIOFRAME_SLOT_02);
+    // ------------------------------- debug ---------------------------------------------------------------
+    __disable_irq();
+    dbg_last_cyc = 0; dbg_gap_max_cyc = 0; dbg_blocks = 0; dbg_total_sum_cyc = 0;
+    dbg_total_max_cyc = 0; dbg_synth_max_cyc = 0; dbg_midi_max_cyc = 0;
+    dbg_overruns = 0; dbg_voices_max = 0; dbg_margin_min = INT32_MAX;
+    __enable_irq();
+
     if (BSP_AUDIO_OUT_Play((uint16_t *)audio_dma_buffer, sizeof(audio_dma_buffer)) != AUDIO_OK)
     {
         TouchGFX_LogError("BOOT ERROR: audio playback start failed\r\n");
         return;
     }
     TouchGFX_LogError("BOOT: audio playback started\r\n");
+    // -----------------------------------------------------------------------------------------------------
 //        BSP_AUDIO_OUT_Play((uint16_t *)audio_dma_buffer, AUDIO_BUFFER_SIZE);
 }
 
@@ -446,9 +523,12 @@ void audio_pitch_bend(uint16_t value) {
 }
 
 // - debug attempt - -> now used for performance checks
-void audio_debug_print(UART_HandleTypeDef *huart)
+AudioDebugData audio_debug_print(void)
 {
+    AudioDebugData data;
+
     __disable_irq();
+
     uint32_t blocks    = dbg_blocks;
     uint64_t sum_cyc   = dbg_total_sum_cyc;
     uint32_t total_max = dbg_total_max_cyc;
@@ -457,6 +537,7 @@ void audio_debug_print(UART_HandleTypeDef *huart)
     uint32_t overruns  = dbg_overruns;
     uint32_t voices    = dbg_voices_max;
     uint32_t gap_max   = dbg_gap_max_cyc;
+    int32_t margin     = dbg_margin_min;
 
     dbg_blocks = 0;
     dbg_total_sum_cyc = 0;
@@ -466,34 +547,29 @@ void audio_debug_print(UART_HandleTypeDef *huart)
     dbg_overruns = 0;
     dbg_voices_max = 0;
     dbg_gap_max_cyc = 0;
-    dbg_dma_during_usb = 0;
+    dbg_margin_min = INT32_MAX;
+
     __enable_irq();
 
-    uint32_t avg_cyc  = blocks ? (uint32_t)(sum_cyc / blocks) : 0;
+    uint32_t avg_cyc = blocks ? (uint32_t)(sum_cyc / blocks) : 0;
 
-    // load in 0.1 % units (integer math - newlib-nano printf has no %f)
-    uint32_t avg_load = (uint32_t)(((uint64_t)avg_cyc   * 1000u) / dbg_budget_cyc);
-    uint32_t max_load = (uint32_t)(((uint64_t)total_max * 1000u) / dbg_budget_cyc);
-    uint32_t gap_us   = gap_max / (SystemCoreClock / 1000000u);
+    data.avg_load = (uint32_t)(((uint64_t)avg_cyc * 1000u) / dbg_budget_cyc);
+    data.max_load = (uint32_t)(((uint64_t)total_max * 1000u) / dbg_budget_cyc);
 
-    char buf[160];
-    int len = snprintf(buf, sizeof(buf),
-        "CPU avg %lu.%lu%% max %lu.%lu%% | synth %lu midi %lu cyc | budget %lu | over %lu | voices %lu | gap %luus | blk %lu\r\n",
-        (unsigned long)(avg_load / 10u), (unsigned long)(avg_load % 10u),
-        (unsigned long)(max_load / 10u), (unsigned long)(max_load % 10u),
-        (unsigned long)synth_max,
-        (unsigned long)midi_max,
-        (unsigned long)dbg_budget_cyc,
-        (unsigned long)overruns,
-        (unsigned long)voices,
-        (unsigned long)gap_us,
-        (unsigned long)blocks);
+    data.synth_max = synth_max;
+    data.midi_max  = midi_max;
+    data.budget    = dbg_budget_cyc;
+    data.overruns  = overruns;
+    data.voices    = voices;
+    data.gap_us    = gap_max / (SystemCoreClock / 1000000u);
 
-    if (len > 0) {
-        if (len > (int)sizeof(buf)) len = sizeof(buf) - 1;
-        HAL_UART_Transmit(huart, (uint8_t *)buf, (uint16_t)len, 100);
-    }
+    data.margin_pct = (margin == INT32_MAX)
+        ? 0
+        : (margin * 100) / (int32_t)(AUDIO_BLOCK_SIZE * 2);
 
+    data.blocks = blocks;
+
+    return data;
 }
 // -----------------
 
@@ -502,6 +578,7 @@ void BSP_AUDIO_OUT_HalfTransfer_CallBack(void)
     int16_t *ptr = &audio_dma_buffer[0];
     fill_stereo_block(ptr, AUDIO_BLOCK_SIZE);
     SCB_CleanDCache_by_Addr((uint32_t *)ptr, AUDIO_BLOCK_SIZE * 2 * sizeof(int16_t));
+    note_margin((int32_t)DMA2_Stream4->NDTR);
 }
 
 void BSP_AUDIO_OUT_TransferComplete_CallBack(void)
@@ -509,4 +586,5 @@ void BSP_AUDIO_OUT_TransferComplete_CallBack(void)
     int16_t *ptr = &audio_dma_buffer[AUDIO_BLOCK_SIZE * 2];
     fill_stereo_block(ptr, AUDIO_BLOCK_SIZE);
     SCB_CleanDCache_by_Addr((uint32_t *)ptr, AUDIO_BLOCK_SIZE * 2 * sizeof(int16_t));
+    note_margin((int32_t)DMA2_Stream4->NDTR - AUDIO_BLOCK_SIZE*2);
 }

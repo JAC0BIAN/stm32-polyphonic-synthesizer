@@ -32,12 +32,6 @@
 using namespace touchgfx;
 CortexMMCUInstrumentation instrumentation;
 
-namespace
-{
-LOCATION_PRAGMA_NOLOAD("TouchGFX_Framebuffer")
-uint32_t animationBuffer[(480 * 272 * 2 + 3) / 4] LOCATION_ATTRIBUTE_NOLOAD("TouchGFX_Framebuffer");
-}
-
 void TouchGFXHAL::initialize()
 {
     // Calling parent implementation of initialize().
@@ -47,7 +41,6 @@ void TouchGFXHAL::initialize()
     // Please note, HAL::initialize() must be called to initialize the framework.
 
     TouchGFXGeneratedHAL::initialize();
-    setAnimationStorage((void*)animationBuffer);  //enable the animation storage to allow slide animations
     lockDMAToFrontPorch(false);
     instrumentation.init();
     setMCUInstrumentation(&instrumentation);

@@ -414,8 +414,8 @@
           {
             "Type": "FlexButton",
             "Name": "lpfButton",
-            "X": 84,
-            "Y": 229,
+            "X": 83,
+            "Y": 190,
             "Width": 60,
             "Height": 30,
             "ButtonTrigger": {
@@ -470,7 +470,7 @@
             "Type": "FlexButton",
             "Name": "hpfButton",
             "X": 153,
-            "Y": 229,
+            "Y": 190,
             "Width": 60,
             "Height": 30,
             "ButtonTrigger": {
@@ -693,8 +693,8 @@
           {
             "Type": "FlexButton",
             "Name": "basicButton",
-            "X": 84,
-            "Y": 190,
+            "X": 83,
+            "Y": 229,
             "Width": 60,
             "Height": 30,
             "ButtonTrigger": {
@@ -1145,7 +1145,7 @@
             "X": 13,
             "Y": 7,
             "Width": 200,
-            "Height": 215,
+            "Height": 179,
             "Visible": false,
             "Components": [
               {
@@ -1179,8 +1179,8 @@
               {
                 "Type": "ToggleButton",
                 "Name": "osc2Button",
-                "X": 2,
-                "Y": 181,
+                "X": 14,
+                "Y": 141,
                 "Width": 62,
                 "Height": 34,
                 "Pressed": "__generated\\alternate_theme_images_widgets_togglebutton_small_rounded_small_on_active.png",
@@ -1277,7 +1277,7 @@
                 "Type": "FlexButton",
                 "Name": "osc2TriangleButton",
                 "X": 88,
-                "Y": 74,
+                "Y": 68,
                 "Width": 70,
                 "Height": 30,
                 "ButtonTrigger": {
@@ -1330,7 +1330,7 @@
                 "Type": "FlexButton",
                 "Name": "osc2TrapezButton",
                 "X": 10,
-                "Y": 114,
+                "Y": 104,
                 "Width": 70,
                 "Height": 30,
                 "ButtonTrigger": {
@@ -1383,7 +1383,7 @@
                 "Type": "FlexButton",
                 "Name": "osc2SquareButton",
                 "X": 10,
-                "Y": 74,
+                "Y": 68,
                 "Width": 70,
                 "Height": 30,
                 "ButtonTrigger": {
@@ -1730,7 +1730,7 @@
                 "Type": "FlexButton",
                 "Name": "squareButton",
                 "X": 10,
-                "Y": 74,
+                "Y": 68,
                 "Width": 70,
                 "Height": 30,
                 "ButtonTrigger": {
@@ -1783,7 +1783,7 @@
                 "Type": "FlexButton",
                 "Name": "triangleButton",
                 "X": 88,
-                "Y": 74,
+                "Y": 68,
                 "Width": 70,
                 "Height": 30,
                 "ButtonTrigger": {
@@ -1836,7 +1836,7 @@
                 "Type": "FlexButton",
                 "Name": "trapezButton",
                 "X": 10,
-                "Y": 114,
+                "Y": 104,
                 "Width": 70,
                 "Height": 30,
                 "ButtonTrigger": {
@@ -2148,6 +2148,56 @@
                 "X": 66,
                 "Y": -7,
                 "Width": 24,
+                "Height": 211,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_rounded_dark.png",
+                "BackgroundX": 9,
+                "BackgroundY": 8,
+                "IndicatorMax": 187,
+                "IndicatorMin": 13,
+                "ValueMax": 8,
+                "ValueMin": 1,
+                "InitValue": 4
+              }
+            ]
+          },
+          {
+            "Type": "Container",
+            "Name": "filterSliders",
+            "X": 13,
+            "Y": 7,
+            "Width": 420,
+            "Height": 218,
+            "Visible": false,
+            "Components": [
+              {
+                "Type": "Image",
+                "Name": "filtersMask",
+                "X": -13,
+                "Y": -7,
+                "Width": 480,
+                "Height": 272,
+                "RelativeFilename": "__generated\\dark_theme_images_backgrounds_480x272_wavy_lines.png"
+              },
+              {
+                "Type": "BoxWithBorder",
+                "Name": "filtersBg",
+                "Width": 420,
+                "Height": 218,
+                "Color": {
+                  "Red": 135,
+                  "Green": 135,
+                  "Blue": 135
+                },
+                "Alpha": 90
+              },
+              {
+                "Type": "Slider",
+                "Name": "hpfStagesSlider",
+                "X": 338,
+                "Y": -6,
+                "Width": 24,
                 "Height": 212,
                 "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_track_small.png",
                 "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_filler_small.png",
@@ -2156,10 +2206,243 @@
                 "BackgroundY": 12,
                 "IndicatorMax": 187,
                 "IndicatorMin": 13,
-                "ValueMax": 16,
+                "ValueMax": 8,
                 "ValueMin": 1,
-                "InitValue": 4,
+                "InitValue": 1,
                 "Preset": "alternate_theme\\presets\\slider\\vertical\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "Slider",
+                "Name": "hpfCutoffSlider",
+                "X": 251,
+                "Y": -6,
+                "Width": 24,
+                "Height": 212,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_rounded_dark.png",
+                "BackgroundX": 9,
+                "BackgroundY": 12,
+                "IndicatorMax": 187,
+                "IndicatorMin": 13,
+                "ValueMax": 100,
+                "Preset": "alternate_theme\\presets\\slider\\vertical\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "Slider",
+                "Name": "lpfStagesSlider",
+                "X": 151,
+                "Y": -2,
+                "Width": 24,
+                "Height": 212,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_rounded_dark.png",
+                "BackgroundX": 9,
+                "BackgroundY": 12,
+                "IndicatorMax": 187,
+                "IndicatorMin": 13,
+                "ValueMax": 8,
+                "ValueMin": 1,
+                "InitValue": 1,
+                "Preset": "alternate_theme\\presets\\slider\\vertical\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "Slider",
+                "Name": "lpfCutoffSlider",
+                "X": 58,
+                "Y": -2,
+                "Width": 24,
+                "Height": 212,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_vertical_thin_rounded_dark.png",
+                "BackgroundX": 9,
+                "BackgroundY": 12,
+                "IndicatorMax": 187,
+                "IndicatorMin": 13,
+                "ValueMax": 100,
+                "Preset": "alternate_theme\\presets\\slider\\vertical\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "TextArea",
+                "Name": "lpfTitle",
+                "X": 10,
+                "Y": 4,
+                "Width": 35,
+                "Height": 24,
+                "TextId": "__SingleUse_ODI9",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "lpfCutoffTxt",
+                "X": 14,
+                "Y": 56,
+                "Width": 31,
+                "Height": 12,
+                "TextId": "cutoff",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "lpfCutoffValue",
+                "X": 86,
+                "Y": 192,
+                "Width": 47,
+                "Height": 12,
+                "TextId": "__SingleUse_YM3E",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "lpfCutoff",
+                  "UseBuffer": true,
+                  "BufferSize": 10
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "lpfSlopeValue",
+                "X": 180,
+                "Y": 192,
+                "Width": 49,
+                "Height": 12,
+                "TextId": "__SingleUse_MMBE",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "lpfSlope",
+                  "UseBuffer": true,
+                  "BufferSize": 4
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "hpfSlopeValue",
+                "X": 366,
+                "Y": 188,
+                "Width": 49,
+                "Height": 12,
+                "TextId": "__SingleUse_V2LG",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "lpfSlope",
+                  "UseBuffer": true,
+                  "BufferSize": 4
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "hpfCutoffValue",
+                "X": 280,
+                "Y": 188,
+                "Width": 47,
+                "Height": 12,
+                "TextId": "__SingleUse_QZND",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "lpfCutoff",
+                  "UseBuffer": true,
+                  "BufferSize": 10
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "lpfSlopeTxt",
+                "X": 109,
+                "Y": 56,
+                "Width": 28,
+                "Height": 12,
+                "TextId": "slope",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "hpfSlopeTxt",
+                "X": 303,
+                "Y": 56,
+                "Width": 28,
+                "Height": 12,
+                "TextId": "slope",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "hpfCutoffTxt",
+                "X": 212,
+                "Y": 56,
+                "Width": 31,
+                "Height": 12,
+                "TextId": "cutoff",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "hpfTitle",
+                "X": 204,
+                "Y": 4,
+                "Width": 39,
+                "Height": 24,
+                "TextId": "__SingleUse_SKJ1",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
               }
             ]
           },
@@ -2214,7 +2497,7 @@
             "Type": "FlexButton",
             "Name": "additiveButton",
             "X": 153,
-            "Y": 190,
+            "Y": 229,
             "Width": 60,
             "Height": 30,
             "ButtonTrigger": {
@@ -2241,6 +2524,50 @@
                 "Type": "BoxWithBorderButtonStyle",
                 "Width": 60,
                 "Height": 30,
+                "LockToFlexButtonSize": true,
+                "BorderSize": 2,
+                "ColorReleased": {
+                  "Green": 102,
+                  "Blue": 153
+                },
+                "ColorPressed": {
+                  "Green": 153,
+                  "Blue": 204
+                },
+                "ColorBorderReleased": {
+                  "Green": 51,
+                  "Blue": 102
+                },
+                "ColorBorderPressed": {
+                  "Red": 51,
+                  "Green": 102,
+                  "Blue": 153
+                }
+              }
+            ]
+          },
+          {
+            "Type": "FlexButton",
+            "Name": "editFilters",
+            "X": 29,
+            "Y": 189,
+            "Width": 32,
+            "Height": 32,
+            "ButtonTrigger": {
+              "Type": "ToggleButtonTrigger"
+            },
+            "ButtonStyles": [
+              {
+                "Type": "IconButtonStyle",
+                "X": 2,
+                "Y": 2,
+                "IconReleased": "__generated\\icon_theme_images_editor_mode_edit_30_30_E8F6FB.svg.png",
+                "IconPressed": "__generated\\icon_theme_images_action_edit_off_30_30_E8F6FB.svg.png"
+              },
+              {
+                "Type": "BoxWithBorderButtonStyle",
+                "Width": 32,
+                "Height": 32,
                 "LockToFlexButtonSize": true,
                 "BorderSize": 2,
                 "ColorReleased": {
@@ -2845,6 +3172,61 @@
               "Type": "ActionCustom",
               "FunctionName": "envLeft"
             }
+          },
+          {
+            "InteractionName": "filtersToggled",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "editFilters"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "filtersToggled"
+            }
+          },
+          {
+            "InteractionName": "lpfCutoffChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "lpfCutoffSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "lpfCutoffChanged"
+            }
+          },
+          {
+            "InteractionName": "lpfStagesChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "lpfStagesSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "lpfStagesChanged"
+            }
+          },
+          {
+            "InteractionName": "hpfCutoffChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "hpfCutoffSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "hpfCutoffChanged"
+            }
+          },
+          {
+            "InteractionName": "hpfStagesChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "hpfStagesSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "hpfStagesChanged"
+            }
           }
         ]
       },
@@ -3090,6 +3472,257 @@
                   "Blue": 255
                 },
                 "AutoSize": true
+              },
+              {
+                "Type": "ScrollableContainer",
+                "Name": "scrollableContainer1",
+                "Width": 384,
+                "Height": 193,
+                "HorizontalScrollEnabled": true,
+                "VerticalScrollEnabled": true,
+                "ScrollbarsVisibleOnPressed": true,
+                "ScrollbarsColor": {
+                  "Red": 48,
+                  "Green": 48,
+                  "Blue": 48
+                },
+                "ScrollbarsAlpha": 255,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "compressorMakeupValue",
+                    "X": 87,
+                    "Y": 265,
+                    "Width": 76,
+                    "Height": 12,
+                    "TextId": "__SingleUse_JFUO",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "compressorMakeup",
+                      "UseBuffer": true,
+                      "BufferSize": 4
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "compressorReleaseValue",
+                    "X": 56,
+                    "Y": 222,
+                    "Width": 139,
+                    "Height": 12,
+                    "TextId": "__SingleUse_VGS6",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "compressorRelease",
+                      "UseBuffer": true,
+                      "BufferSize": 5
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "compressorAttackValue",
+                    "X": 58,
+                    "Y": 178,
+                    "Width": 134,
+                    "Height": 12,
+                    "TextId": "__SingleUse_T3CK",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "compressorAttack",
+                      "UseBuffer": true,
+                      "BufferSize": 5
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "compressorKneeValue",
+                    "X": 94,
+                    "Y": 131,
+                    "Width": 63,
+                    "Height": 12,
+                    "TextId": "__SingleUse_X3K8",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "compressorKnee",
+                      "UseBuffer": true,
+                      "BufferSize": 8
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "compressorRatioValue",
+                    "X": 102,
+                    "Y": 84,
+                    "Width": 47,
+                    "Height": 12,
+                    "TextId": "__SingleUse_1SLK",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "compressorRatio",
+                      "UseBuffer": true,
+                      "BufferSize": 6
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "compressorThresholdValue",
+                    "X": 79,
+                    "Y": 39,
+                    "Width": 86,
+                    "Height": 12,
+                    "TextId": "__SingleUse_U8HD",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "compressorThreshold",
+                      "UseBuffer": true,
+                      "BufferSize": 5
+                    }
+                  },
+                  {
+                    "Type": "Slider",
+                    "Name": "compressorMakeupSlider",
+                    "X": 13,
+                    "Y": 241,
+                    "Width": 224,
+                    "Height": 24,
+                    "IsHorizontalSlider": true,
+                    "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                    "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                    "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                    "BackgroundX": 12,
+                    "BackgroundY": 9,
+                    "IndicatorMax": 200,
+                    "ValueMax": 24,
+                    "InitValue": 6,
+                    "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+                  },
+                  {
+                    "Type": "Slider",
+                    "Name": "compressorReleaseSlider",
+                    "X": 13,
+                    "Y": 198,
+                    "Width": 224,
+                    "Height": 24,
+                    "IsHorizontalSlider": true,
+                    "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                    "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                    "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                    "BackgroundX": 12,
+                    "BackgroundY": 9,
+                    "IndicatorMax": 200,
+                    "ValueMax": 100,
+                    "InitValue": 50,
+                    "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+                  },
+                  {
+                    "Type": "Slider",
+                    "Name": "compressorAttackSlider",
+                    "X": 13,
+                    "Y": 154,
+                    "Width": 224,
+                    "Height": 24,
+                    "IsHorizontalSlider": true,
+                    "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                    "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                    "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                    "BackgroundX": 12,
+                    "BackgroundY": 9,
+                    "IndicatorMax": 200,
+                    "ValueMax": 100,
+                    "InitValue": 50,
+                    "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+                  },
+                  {
+                    "Type": "Slider",
+                    "Name": "compressorKneeSlider",
+                    "X": 13,
+                    "Y": 107,
+                    "Width": 224,
+                    "Height": 24,
+                    "IsHorizontalSlider": true,
+                    "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                    "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                    "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                    "BackgroundX": 12,
+                    "BackgroundY": 9,
+                    "IndicatorMax": 200,
+                    "ValueMax": 24,
+                    "InitValue": 6,
+                    "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+                  },
+                  {
+                    "Type": "Slider",
+                    "Name": "compressorRatioSlider",
+                    "X": 13,
+                    "Y": 60,
+                    "Width": 224,
+                    "Height": 24,
+                    "IsHorizontalSlider": true,
+                    "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                    "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                    "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                    "BackgroundX": 12,
+                    "BackgroundY": 9,
+                    "IndicatorMax": 200,
+                    "ValueMax": 100,
+                    "InitValue": 50,
+                    "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+                  },
+                  {
+                    "Type": "Slider",
+                    "Name": "compressorThresholdSlider",
+                    "X": 13,
+                    "Y": 15,
+                    "Width": 224,
+                    "Height": 24,
+                    "IsHorizontalSlider": true,
+                    "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                    "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                    "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                    "BackgroundX": 12,
+                    "BackgroundY": 9,
+                    "IndicatorMax": 200,
+                    "ValueMax": 60,
+                    "InitValue": 25,
+                    "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+                  }
+                ]
               }
             ]
           },
@@ -3129,6 +3762,163 @@
                   "Blue": 255
                 },
                 "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "distortionGainValue",
+                "X": 95,
+                "Y": 30,
+                "Width": 61,
+                "Height": 12,
+                "TextId": "__SingleUse_LUFT",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "distortionLevel",
+                  "UseBuffer": true,
+                  "BufferSize": 4
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "distortionThreshValue",
+                "X": 80,
+                "Y": 76,
+                "Width": 86,
+                "Height": 12,
+                "TextId": "__SingleUse_QNKX",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "distortionThresh",
+                  "UseBuffer": true,
+                  "BufferSize": 4
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "distortionToneValue",
+                "X": 82,
+                "Y": 126,
+                "Width": 87,
+                "Height": 12,
+                "TextId": "__SingleUse_LRSD",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "distortionTone",
+                  "UseBuffer": true,
+                  "BufferSize": 6
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "distortionLevelValue",
+                "X": 93,
+                "Y": 175,
+                "Width": 65,
+                "Height": 12,
+                "TextId": "__SingleUse_2XM4",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "distortionLevel1",
+                  "UseBuffer": true,
+                  "BufferSize": 4
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "distortionGainSlider",
+                "X": 13,
+                "Y": 6,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 40,
+                "InitValue": 30,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "Slider",
+                "Name": "distortionThreshSlider",
+                "X": 13,
+                "Y": 52,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "ValueMin": 5,
+                "InitValue": 50,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "Slider",
+                "Name": "distortionToneSlider",
+                "X": 13,
+                "Y": 102,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "InitValue": 49,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "Slider",
+                "Name": "distortionLevelSlider",
+                "X": 13,
+                "Y": 151,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "InitValue": 50,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
               }
             ]
           },
@@ -3168,6 +3958,123 @@
                   "Blue": 255
                 },
                 "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "overdriveLevelValue",
+                "X": 93,
+                "Y": 163,
+                "Width": 65,
+                "Height": 12,
+                "TextId": "__SingleUse_AGRO",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "overdriveLevelValue",
+                  "UseBuffer": true,
+                  "BufferSize": 4
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "overdriveToneValue",
+                "X": 82,
+                "Y": 100,
+                "Width": 87,
+                "Height": 12,
+                "TextId": "__SingleUse_M2EK",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "overdriveTone",
+                  "UseBuffer": true,
+                  "BufferSize": 8
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "overdriveGainValue",
+                "X": 95,
+                "Y": 34,
+                "Width": 61,
+                "Height": 12,
+                "TextId": "__SingleUse_9BQA",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true,
+                "Wildcard1": {
+                  "TextId": "overdriveGain",
+                  "UseBuffer": true,
+                  "BufferSize": 4
+                }
+              },
+              {
+                "Type": "Slider",
+                "Name": "overdriveLevelSlider",
+                "X": 13,
+                "Y": 139,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "InitValue": 6,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "Slider",
+                "Name": "overdriveToneSlider",
+                "X": 13,
+                "Y": 76,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 100,
+                "InitValue": 67,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
+              },
+              {
+                "Type": "Slider",
+                "Name": "overdriveGainSlider",
+                "X": 13,
+                "Y": 10,
+                "Width": 224,
+                "Height": 24,
+                "IsHorizontalSlider": true,
+                "BackgroundUnselected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_track_small.png",
+                "BackgroundSelected": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_filler_small.png",
+                "Indicator": "__generated\\alternate_theme_images_widgets_slider_horizontal_thin_rounded_dark.png",
+                "BackgroundX": 12,
+                "BackgroundY": 9,
+                "IndicatorMax": 200,
+                "ValueMax": 40,
+                "InitValue": 29,
+                "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
               }
             ]
           },
@@ -3205,7 +4112,7 @@
                 "Name": "phaserFeedbackValue",
                 "X": 81,
                 "Y": 178,
-                "Width": 88,
+                "Width": 84,
                 "Height": 12,
                 "TextId": "__SingleUse_3N3T",
                 "TextRotation": "0",
@@ -3284,7 +4191,7 @@
                 "Name": "phaserCenterValue",
                 "X": 88,
                 "Y": 131,
-                "Width": 74,
+                "Width": 70,
                 "Height": 12,
                 "TextId": "__SingleUse_9VMA",
                 "TextRotation": "0",
@@ -3323,7 +4230,7 @@
                 "Name": "phaserDepthValue",
                 "X": 89,
                 "Y": 84,
-                "Width": 72,
+                "Width": 68,
                 "Height": 12,
                 "TextId": "__SingleUse_5QSB",
                 "TextRotation": "0",
@@ -3492,7 +4399,7 @@
                 "Name": "flangerMixValue",
                 "X": 86,
                 "Y": 205,
-                "Width": 81,
+                "Width": 77,
                 "Height": 12,
                 "TextId": "__SingleUse_DKII",
                 "TextRotation": "0",
@@ -3531,7 +4438,7 @@
                 "Name": "flangerFeedbackValue",
                 "X": 82,
                 "Y": 160,
-                "Width": 88,
+                "Width": 84,
                 "Height": 12,
                 "TextId": "__SingleUse_35IH",
                 "TextRotation": "0",
@@ -3800,7 +4707,7 @@
                 "Name": "chorusMixValue",
                 "X": 86,
                 "Y": 206,
-                "Width": 81,
+                "Width": 77,
                 "Height": 12,
                 "TextId": "__SingleUse_G3MH",
                 "TextRotation": "0",
@@ -3995,7 +4902,7 @@
                 "Name": "delayDampingValue",
                 "X": 85,
                 "Y": 175,
-                "Width": 81,
+                "Width": 77,
                 "Height": 12,
                 "TextId": "__SingleUse_FMPY",
                 "TextRotation": "0",
@@ -4320,7 +5227,7 @@
                 "X": 2,
                 "Y": 2,
                 "IconReleased": "__generated\\icon_theme_images_hardware_keyboard_return_30_30_E8F6FB.svg.png",
-                "IconPressed": "__generated\\icon_theme_images_action_done_30_30_E8F6FB.svg.png"
+                "IconPressed": "__generated\\icon_theme_images_hardware_keyboard_return_30_30_E8F6FB.svg.png"
               },
               {
                 "Type": "BoxWithBorderButtonStyle",
@@ -5625,6 +6532,149 @@
               "Type": "ActionHide",
               "ActionComponent": "effectName_3"
             }
+          },
+          {
+            "InteractionName": "distortionGainChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "distortionGainSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "distortionGainChanged"
+            }
+          },
+          {
+            "InteractionName": "distortionThreshChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "distortionThreshSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "distortionThreshChanged"
+            }
+          },
+          {
+            "InteractionName": "distortionToneChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "distortionToneSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "distortionToneChanged"
+            }
+          },
+          {
+            "InteractionName": "distortionLevelChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "distortionLevelSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "distortionLevelChanged"
+            }
+          },
+          {
+            "InteractionName": "overdriveGainChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "overdriveGainSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "overdriveGainChanged"
+            }
+          },
+          {
+            "InteractionName": "overdriveToneChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "overdriveToneSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "overdriveToneChanged"
+            }
+          },
+          {
+            "InteractionName": "overdriveLevelChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "overdriveLevelSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "overdriveLevelChanged"
+            }
+          },
+          {
+            "InteractionName": "compressorThresholdChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "compressorThresholdSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "compressorThresholdChanged"
+            }
+          },
+          {
+            "InteractionName": "compressorRatioChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "compressorRatioSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "compressorRatioChanged"
+            }
+          },
+          {
+            "InteractionName": "compressorKneeChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "compressorKneeSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "compressorKneeChanged"
+            }
+          },
+          {
+            "InteractionName": "compressorAttackChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "compressorAttackSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "compressorAttackChanged"
+            }
+          },
+          {
+            "InteractionName": "compressorReleaseChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "compressorReleaseSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "compressorReleaseChanged"
+            }
+          },
+          {
+            "InteractionName": "compressorMakeupChanged",
+            "Trigger": {
+              "Type": "TriggerSliderValueChanged",
+              "TriggerComponent": "compressorMakeupSlider"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "compressorMakeupChanged"
+            }
           }
         ]
       },
@@ -6013,6 +7063,7 @@
       },
       {
         "Name": "Screen3",
+        "CanvasBufferSize": 7200,
         "Components": [
           {
             "Type": "Image",
@@ -6020,6 +7071,1867 @@
             "Width": 480,
             "Height": 272,
             "RelativeFilename": "__generated\\dark_theme_images_backgrounds_480x272_wavy_lines.png"
+          },
+          {
+            "Type": "Container",
+            "Name": "about",
+            "Width": 480,
+            "Height": 231,
+            "Visible": false,
+            "Components": [
+              {
+                "Type": "TextArea",
+                "Name": "aboutTxt",
+                "X": 13,
+                "Y": 7,
+                "Width": 59,
+                "Height": 24,
+                "TextId": "about",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "authorName2",
+                "X": 13,
+                "Y": 91,
+                "Width": 130,
+                "Height": 24,
+                "TextId": "__SingleUse_Q1VE",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "authorName1",
+                "X": 13,
+                "Y": 67,
+                "Width": 189,
+                "Height": 24,
+                "TextId": "__SingleUse_D9CY",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "authors",
+                "X": 13,
+                "Y": 55,
+                "Width": 78,
+                "Height": 12,
+                "TextId": "__SingleUse_24QL",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "git",
+                "X": 361,
+                "Y": 171,
+                "Width": 35,
+                "Height": 12,
+                "TextId": "__SingleUse_JAPG",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "authors_1",
+                "X": 13,
+                "Y": 124,
+                "Width": 252,
+                "Height": 12,
+                "TextId": "__SingleUse_V20W",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "ScalableImage",
+                "Name": "gitQR",
+                "X": 323,
+                "Y": 55,
+                "Width": 110,
+                "Height": 110,
+                "Filename": "github_qr.png",
+                "ScalingAlgorithm": "Nearest-neighbor"
+              }
+            ]
+          },
+          {
+            "Type": "Container",
+            "Name": "userGuide",
+            "Width": 442,
+            "Height": 216,
+            "Visible": false,
+            "Components": [
+              {
+                "Type": "TextArea",
+                "Name": "userGuideTxt",
+                "X": 13,
+                "Y": 7,
+                "Width": 111,
+                "Height": 24,
+                "TextId": "guide",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              }
+            ]
+          },
+          {
+            "Type": "Container",
+            "Name": "device",
+            "Width": 442,
+            "Height": 216,
+            "Visible": false,
+            "Components": [
+              {
+                "Type": "TextArea",
+                "Name": "deviceTxt",
+                "X": 13,
+                "Y": 7,
+                "Width": 66,
+                "Height": 24,
+                "TextId": "__SingleUse_Y8F1",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "ScrollableContainer",
+                "Name": "deviceScroll",
+                "Y": 31,
+                "Width": 400,
+                "Height": 185,
+                "VerticalScrollEnabled": true,
+                "ScrollbarsVisibleOnPressed": true,
+                "ScrollbarsColor": {
+                  "Red": 48,
+                  "Green": 48,
+                  "Blue": 48
+                },
+                "ScrollbarsAlpha": 255,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "MIDIdevice",
+                    "X": 260,
+                    "Y": 488,
+                    "Width": 64,
+                    "Height": 12,
+                    "TextId": "__SingleUse_MDZZ",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "MIDIinfo",
+                      "UseBuffer": true,
+                      "BufferSize": 50
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "MIDIsn",
+                    "X": 292,
+                    "Y": 506,
+                    "Width": 30,
+                    "Height": 12,
+                    "Visible": false,
+                    "TextId": "__SingleUse_Q3U3",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "MIDIdevSN",
+                      "UseBuffer": true,
+                      "BufferSize": 8
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "MIDIvid",
+                    "X": 286,
+                    "Y": 525,
+                    "Width": 36,
+                    "Height": 12,
+                    "Visible": false,
+                    "TextId": "__SingleUse_CWC9",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "MIDIVID",
+                      "UseBuffer": true,
+                      "BufferSize": 10
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "MIDIpid",
+                    "X": 286,
+                    "Y": 544,
+                    "Width": 36,
+                    "Height": 12,
+                    "Visible": false,
+                    "TextId": "__SingleUse_TO7G",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "MIDIPID",
+                      "UseBuffer": true,
+                      "BufferSize": 10
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "mcuval",
+                    "X": 236,
+                    "Y": 77,
+                    "Width": 86,
+                    "Height": 12,
+                    "TextId": "__SingleUse_VNQ3",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "mcutxt",
+                    "X": 14,
+                    "Y": 77,
+                    "Width": 73,
+                    "Height": 12,
+                    "TextId": "__SingleUse_EPLH",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "flashtxt",
+                    "X": 14,
+                    "Y": 238,
+                    "Width": 78,
+                    "Height": 12,
+                    "TextId": "Flasht",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "flashtxt_1",
+                    "X": 14,
+                    "Y": 256,
+                    "Width": 110,
+                    "Height": 12,
+                    "TextId": "Flashtex",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "MIDIdevicename",
+                    "X": 14,
+                    "Y": 488,
+                    "Width": 88,
+                    "Height": 12,
+                    "TextId": "__SingleUse_ZUGQ",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "Serialnumber",
+                    "X": 14,
+                    "Y": 506,
+                    "Width": 71,
+                    "Height": 12,
+                    "Visible": false,
+                    "TextId": "__SingleUse_2LSX",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "vid",
+                    "X": 14,
+                    "Y": 525,
+                    "Width": 19,
+                    "Height": 12,
+                    "Visible": false,
+                    "TextId": "__SingleUse_457O",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "pid",
+                    "X": 14,
+                    "Y": 544,
+                    "Width": 18,
+                    "Height": 12,
+                    "Visible": false,
+                    "TextId": "__SingleUse_60XI",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "bootloadertxt",
+                    "X": 14,
+                    "Y": 375,
+                    "Width": 51,
+                    "Height": 12,
+                    "TextId": "__SingleUse_HXIH",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "freertostxt",
+                    "X": 14,
+                    "Y": 394,
+                    "Width": 50,
+                    "Height": 12,
+                    "TextId": "__SingleUse_WYLR",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "touchgfxtxt",
+                    "X": 14,
+                    "Y": 413,
+                    "Width": 50,
+                    "Height": 12,
+                    "TextId": "__SingleUse_U741",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "tinyusbtxt",
+                    "X": 14,
+                    "Y": 431,
+                    "Width": 42,
+                    "Height": 12,
+                    "TextId": "__SingleUse_KD6I",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "cmsistxt",
+                    "X": 14,
+                    "Y": 448,
+                    "Width": 33,
+                    "Height": 12,
+                    "TextId": "__SingleUse_XUVQ",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "ramtxt",
+                    "X": 14,
+                    "Y": 274,
+                    "Width": 29,
+                    "Height": 12,
+                    "TextId": "__SingleUse_0XCM",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "ramtxt_1",
+                    "X": 14,
+                    "Y": 292,
+                    "Width": 51,
+                    "Height": 12,
+                    "TextId": "__SingleUse_86Z6",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "sdramtxt",
+                    "X": 14,
+                    "Y": 310,
+                    "Width": 37,
+                    "Height": 12,
+                    "TextId": "__SingleUse_N1NR",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "sdramtxt_1",
+                    "X": 14,
+                    "Y": 328,
+                    "Width": 87,
+                    "Height": 12,
+                    "TextId": "__SingleUse_3Z31",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "manufacturertxt",
+                    "X": 14,
+                    "Y": 99,
+                    "Width": 65,
+                    "Height": 12,
+                    "TextId": "__SingleUse_T5IE",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "archtxt",
+                    "X": 14,
+                    "Y": 120,
+                    "Width": 60,
+                    "Height": 12,
+                    "TextId": "__SingleUse_S1DU",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "cpuclktxt",
+                    "X": 14,
+                    "Y": 141,
+                    "Width": 51,
+                    "Height": 12,
+                    "TextId": "__SingleUse_LW6A",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "devid",
+                    "X": 14,
+                    "Y": 160,
+                    "Width": 37,
+                    "Height": 12,
+                    "TextId": "__SingleUse_TFR1",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "revid",
+                    "X": 14,
+                    "Y": 179,
+                    "Width": 36,
+                    "Height": 12,
+                    "TextId": "__SingleUse_J0ZI",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "UID",
+                    "X": 14,
+                    "Y": 198,
+                    "Width": 19,
+                    "Height": 12,
+                    "TextId": "__SingleUse_BVGO",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "manufacturerval",
+                    "X": 230,
+                    "Y": 99,
+                    "Width": 92,
+                    "Height": 12,
+                    "TextId": "__SingleUse_H12F",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "archval",
+                    "X": 244,
+                    "Y": 120,
+                    "Width": 78,
+                    "Height": 12,
+                    "TextId": "__SingleUse_EIGQ",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "cpuClock",
+                    "X": 279,
+                    "Y": 141,
+                    "Width": 43,
+                    "Height": 12,
+                    "TextId": "__SingleUse_NRH7",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "devIDval",
+                    "X": 292,
+                    "Y": 160,
+                    "Width": 30,
+                    "Height": 12,
+                    "TextId": "__SingleUse_KEVR",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "devID",
+                      "UseBuffer": true,
+                      "BufferSize": 8
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "uIDval",
+                    "X": 178,
+                    "Y": 198,
+                    "Width": 144,
+                    "Height": 12,
+                    "TextId": "__SingleUse_9Q0D",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "uid",
+                      "UseBuffer": true,
+                      "BufferSize": 25
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "revIDval",
+                    "X": 286,
+                    "Y": 179,
+                    "Width": 36,
+                    "Height": 12,
+                    "TextId": "__SingleUse_AM9U",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "revID",
+                      "UseBuffer": true,
+                      "BufferSize": 8
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "flashval",
+                    "X": 297,
+                    "Y": 238,
+                    "Width": 25,
+                    "Height": 12,
+                    "TextId": "__SingleUse_B428",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "flashval_1",
+                    "X": 291,
+                    "Y": 256,
+                    "Width": 31,
+                    "Height": 12,
+                    "TextId": "__SingleUse_5YX7",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "ramval",
+                    "X": 287,
+                    "Y": 274,
+                    "Width": 35,
+                    "Height": 12,
+                    "TextId": "__SingleUse_YNFU",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "ramval_1",
+                    "X": 293,
+                    "Y": 292,
+                    "Width": 29,
+                    "Height": 12,
+                    "TextId": "__SingleUse_96KD",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "sdramval",
+                    "X": 291,
+                    "Y": 310,
+                    "Width": 31,
+                    "Height": 12,
+                    "TextId": "__SingleUse_ALHF",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "sdramval_1",
+                    "X": 297,
+                    "Y": 328,
+                    "Width": 25,
+                    "Height": 12,
+                    "TextId": "__SingleUse_EGCA",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "bootval",
+                    "X": 267,
+                    "Y": 375,
+                    "Width": 55,
+                    "Height": 12,
+                    "TextId": "__SingleUse_VUPD",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "buildtim",
+                      "UseBuffer": true,
+                      "BufferSize": 15
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "rtosval",
+                    "X": 277,
+                    "Y": 394,
+                    "Width": 45,
+                    "Height": 12,
+                    "TextId": "__SingleUse_YCBC",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "rtos",
+                      "UseBuffer": true,
+                      "BufferSize": 10
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "touchval",
+                    "X": 290,
+                    "Y": 413,
+                    "Width": 32,
+                    "Height": 12,
+                    "TextId": "__SingleUse_HV4T",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "tusbval",
+                    "X": 290,
+                    "Y": 431,
+                    "Width": 32,
+                    "Height": 12,
+                    "TextId": "__SingleUse_FVAX",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "tusb",
+                      "UseBuffer": true,
+                      "BufferSize": 8
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "cmsisval",
+                    "X": 296,
+                    "Y": 448,
+                    "Width": 26,
+                    "Height": 12,
+                    "TextId": "__SingleUse_I2G3",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "cmsis",
+                      "UseBuffer": true,
+                      "BufferSize": 10
+                    }
+                  },
+                  {
+                    "Type": "FlexButton",
+                    "Name": "board",
+                    "X": 14,
+                    "Width": 50,
+                    "Height": 50,
+                    "ButtonTrigger": {
+                      "Type": "ClickButtonTrigger"
+                    },
+                    "ButtonStyles": [
+                      {
+                        "Type": "IconButtonStyle",
+                        "X": 2,
+                        "Y": 1,
+                        "IconReleased": "__generated\\icon_theme_images_hardware_developer_board_50_50_FFFFFF.svg.png",
+                        "IconPressed": "__generated\\icon_theme_images_hardware_developer_board_50_50_FFFFFF.svg.png"
+                      }
+                    ]
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "boardName",
+                    "X": 70,
+                    "Y": 4,
+                    "Width": 212,
+                    "Height": 24,
+                    "TextId": "stm32f7board",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "textArea1",
+                    "X": 70,
+                    "Y": 28,
+                    "Width": 99,
+                    "Height": 12,
+                    "TextId": "__SingleUse_W4E1",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "deviceData",
+                    "X": 13,
+                    "Y": 50,
+                    "Width": 188,
+                    "Height": 24,
+                    "TextId": "__SingleUse_T5F9",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "Memory",
+                    "X": 13,
+                    "Y": 210,
+                    "Width": 81,
+                    "Height": 24,
+                    "TextId": "__SingleUse_CEYX",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "Software",
+                    "X": 13,
+                    "Y": 344,
+                    "Width": 90,
+                    "Height": 24,
+                    "TextId": "__SingleUse_QPK8",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "MIDI",
+                    "X": 13,
+                    "Y": 464,
+                    "Width": 128,
+                    "Height": 24,
+                    "TextId": "__SingleUse_GWD2",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Type": "Container",
+            "Name": "diagnostics",
+            "Width": 440,
+            "Height": 263,
+            "Visible": false,
+            "Components": [
+              {
+                "Type": "TextArea",
+                "Name": "diagnosticsTxt",
+                "X": 13,
+                "Y": 7,
+                "Width": 112,
+                "Height": 24,
+                "TextId": "diagnostics",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "Container",
+                "Name": "debugView",
+                "X": 239,
+                "Y": 47,
+                "Width": 193,
+                "Height": 123,
+                "Components": [
+                  {
+                    "Type": "Box",
+                    "Name": "terminal",
+                    "Width": 193,
+                    "Height": 123
+                  },
+                  {
+                    "Type": "Box",
+                    "Name": "boxSide",
+                    "X": 184,
+                    "Y": 12,
+                    "Width": 9,
+                    "Height": 110,
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    }
+                  },
+                  {
+                    "Type": "ScrollableContainer",
+                    "Name": "scrollableContainer1",
+                    "Y": 15,
+                    "Width": 193,
+                    "Height": 108,
+                    "VerticalScrollEnabled": true,
+                    "ScrollbarsVisibleOnPressed": true,
+                    "ScrollbarsColor": {
+                      "Red": 48,
+                      "Green": 48,
+                      "Blue": 48
+                    },
+                    "ScrollbarsAlpha": 255,
+                    "Components": [
+                      {
+                        "Type": "TextArea",
+                        "Name": "CPU2extra",
+                        "X": 1,
+                        "Y": 40,
+                        "Width": 60,
+                        "Height": 12,
+                        "TextId": "__SingleUse_NW85",
+                        "TextRotation": "0",
+                        "Color": {
+                          "Red": 255,
+                          "Green": 255,
+                          "Blue": 255
+                        },
+                        "AutoSize": true,
+                        "Wildcard1": {
+                          "TextId": "CPU2extra",
+                          "UseBuffer": true,
+                          "BufferSize": 40
+                        }
+                      },
+                      {
+                        "Type": "TextArea",
+                        "Name": "temp",
+                        "X": 1,
+                        "Y": 83,
+                        "Width": 179,
+                        "Height": 156,
+                        "TextId": "TEMP_DELETE_LATER",
+                        "TextRotation": "0",
+                        "Color": {
+                          "Red": 255,
+                          "Green": 255,
+                          "Blue": 255
+                        },
+                        "AutoSize": true
+                      },
+                      {
+                        "Type": "TextArea",
+                        "Name": "CPU2margin",
+                        "X": 1,
+                        "Y": 53,
+                        "Width": 36,
+                        "Height": 12,
+                        "TextId": "__SingleUse_9D6I",
+                        "TextRotation": "0",
+                        "Color": {
+                          "Red": 255,
+                          "Green": 255,
+                          "Blue": 255
+                        },
+                        "AutoSize": true,
+                        "Wildcard1": {
+                          "TextId": "cpu2margin",
+                          "UseBuffer": true,
+                          "BufferSize": 40
+                        }
+                      },
+                      {
+                        "Type": "TextArea",
+                        "Name": "CPU2synth",
+                        "X": 1,
+                        "Y": 66,
+                        "Width": 66,
+                        "Height": 12,
+                        "TextId": "__SingleUse_7RI7",
+                        "TextRotation": "0",
+                        "Color": {
+                          "Red": 255,
+                          "Green": 255,
+                          "Blue": 255
+                        },
+                        "AutoSize": true,
+                        "Wildcard1": {
+                          "TextId": "CPU2synth",
+                          "UseBuffer": true,
+                          "BufferSize": 40
+                        }
+                      },
+                      {
+                        "Type": "TextArea",
+                        "Name": "CPU2load",
+                        "X": 1,
+                        "Y": 15,
+                        "Width": 48,
+                        "Height": 12,
+                        "TextId": "__SingleUse_1BWH",
+                        "TextRotation": "0",
+                        "Color": {
+                          "Red": 255,
+                          "Green": 255,
+                          "Blue": 255
+                        },
+                        "AutoSize": true,
+                        "Wildcard1": {
+                          "TextId": "CPU2Load",
+                          "UseBuffer": true,
+                          "BufferSize": 40
+                        }
+                      },
+                      {
+                        "Type": "TextArea",
+                        "Name": "CPU2load_1",
+                        "X": 1,
+                        "Y": 2,
+                        "Width": 58,
+                        "Height": 12,
+                        "TextId": "__SingleUse_B9I7",
+                        "TextRotation": "0",
+                        "Color": {
+                          "Red": 255,
+                          "Green": 255,
+                          "Blue": 255
+                        },
+                        "AutoSize": true
+                      },
+                      {
+                        "Type": "TextArea",
+                        "Name": "CPUload",
+                        "X": 1,
+                        "Y": 27,
+                        "Width": 55,
+                        "Height": 12,
+                        "TextId": "__SingleUse_6NCD",
+                        "TextRotation": "0",
+                        "Color": {
+                          "Red": 255,
+                          "Green": 255,
+                          "Blue": 255
+                        },
+                        "AutoSize": true,
+                        "Wildcard1": {
+                          "TextId": "cpuLoad",
+                          "UseBuffer": true,
+                          "BufferSize": 8
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "Type": "Box",
+                    "Name": "boxTop",
+                    "Width": 193,
+                    "Height": 15,
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    }
+                  },
+                  {
+                    "Type": "ScalableImage",
+                    "Name": "scalableImage1",
+                    "X": 2,
+                    "Width": 15,
+                    "Height": 15,
+                    "Filename": "__generated\\icon_theme_images_hardware_computer_50_50_000000.svg.png",
+                    "ScalingAlgorithm": "Nearest-neighbor"
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "debText",
+                    "X": 21,
+                    "Y": 1,
+                    "Width": 73,
+                    "Height": 12,
+                    "TextId": "__SingleUse_1IS7",
+                    "TextRotation": "0",
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "ScrollableContainer",
+                "Name": "scrollableContainer2",
+                "X": 13,
+                "Y": 48,
+                "Width": 207,
+                "Height": 168,
+                "VerticalScrollEnabled": true,
+                "ScrollbarsVisibleOnPressed": true,
+                "ScrollbarsAlpha": 255,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "cpu1txt",
+                    "Width": 53,
+                    "Height": 12,
+                    "TextId": "cpuLoadTxt",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "cpu1txt_3",
+                    "Y": 57,
+                    "Width": 37,
+                    "Height": 12,
+                    "TextId": "__SingleUse_82OS",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "cpu1txt_1",
+                    "X": 112,
+                    "Width": 22,
+                    "Height": 12,
+                    "TextId": "RAMloadtxt",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "CPUlargeVal",
+                    "Y": 12,
+                    "Width": 48,
+                    "Height": 24,
+                    "TextId": "cpuloadval2",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "cpuLoad",
+                      "UseBuffer": true,
+                      "BufferSize": 8
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "uptimeVal",
+                    "Y": 69,
+                    "Width": 96,
+                    "Height": 24,
+                    "TextId": "__SingleUse_KUN8",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "timeVal",
+                      "UseBuffer": true,
+                      "BufferSize": 10
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "cpu1txt_2",
+                    "Y": 121,
+                    "Width": 26,
+                    "Height": 12,
+                    "TextId": "SRAMLoadTxt",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "SRAMlargeVal",
+                    "Y": 133,
+                    "Width": 48,
+                    "Height": 24,
+                    "TextId": "SRAMlargeVal",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "sram",
+                      "UseBuffer": true,
+                      "BufferSize": 8
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "SDRAMlargetx",
+                    "X": 64,
+                    "Y": 121,
+                    "Width": 50,
+                    "Height": 12,
+                    "TextId": "__SingleUse_AKPD",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "SRAMlargeVal_1",
+                    "X": 64,
+                    "Y": 133,
+                    "Width": 48,
+                    "Height": 24,
+                    "TextId": "SRAMlargeVal",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "sram",
+                      "UseBuffer": true,
+                      "BufferSize": 8
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "SDRAMlargetx_1",
+                    "X": 136,
+                    "Y": 121,
+                    "Width": 51,
+                    "Height": 12,
+                    "TextId": "__SingleUse_5QF0",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "SRAMlargeVal_2",
+                    "X": 136,
+                    "Y": 133,
+                    "Width": 48,
+                    "Height": 24,
+                    "TextId": "SRAMlargeVal",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "sram",
+                      "UseBuffer": true,
+                      "BufferSize": 8
+                    }
+                  },
+                  {
+                    "Type": "TextArea",
+                    "Name": "RAMlargeVal",
+                    "X": 112,
+                    "Y": 12,
+                    "Width": 48,
+                    "Height": 24,
+                    "TextId": "__SingleUse_TWWP",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true,
+                    "Wildcard1": {
+                      "TextId": "ram",
+                      "UseBuffer": true,
+                      "BufferSize": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Type": "FlexButton",
+            "Name": "backButton",
+            "X": 400,
+            "Y": 184,
+            "Width": 32,
+            "Height": 32,
+            "Visible": false,
+            "Alpha": 200,
+            "ButtonTrigger": {
+              "Type": "ClickButtonTrigger"
+            },
+            "ButtonStyles": [
+              {
+                "Type": "IconButtonStyle",
+                "X": 2,
+                "Y": 2,
+                "IconReleased": "__generated\\icon_theme_images_hardware_keyboard_return_30_30_FFFFFF.svg.png",
+                "IconPressed": "__generated\\icon_theme_images_hardware_keyboard_return_30_30_FFFFFF.svg.png"
+              },
+              {
+                "Type": "BoxWithBorderButtonStyle",
+                "Width": 32,
+                "Height": 32,
+                "LockToFlexButtonSize": true,
+                "BorderSize": 2,
+                "ColorReleased": {
+                  "Red": 56,
+                  "Green": 56,
+                  "Blue": 56
+                },
+                "ColorPressed": {
+                  "Red": 135,
+                  "Green": 135,
+                  "Blue": 135
+                },
+                "ColorBorderReleased": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "ColorBorderPressed": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                }
+              }
+            ]
+          },
+          {
+            "Type": "Container",
+            "Name": "main",
+            "Width": 442,
+            "Height": 216,
+            "Components": [
+              {
+                "Type": "FlexButton",
+                "Name": "Diagnostics",
+                "X": 23,
+                "Y": 50,
+                "Width": 205,
+                "Height": 75,
+                "Alpha": 200,
+                "ButtonTrigger": {
+                  "Type": "ClickButtonTrigger"
+                },
+                "ButtonStyles": [
+                  {
+                    "Type": "TextButtonStyle",
+                    "X": 6,
+                    "Y": 28,
+                    "TextId": "diagnostics",
+                    "TextRotation": "0",
+                    "ColorReleased": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "ColorPressed": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    }
+                  },
+                  {
+                    "Type": "IconButtonStyle",
+                    "X": 2,
+                    "Y": 1,
+                    "IconReleased": "__generated\\icon_theme_images_editor_bar_chart_32_32_FFFFFF.svg.png",
+                    "IconPressed": "__generated\\icon_theme_images_editor_bar_chart_32_32_FFFFFF.svg.png"
+                  },
+                  {
+                    "Type": "BoxWithBorderButtonStyle",
+                    "Width": 205,
+                    "Height": 75,
+                    "LockToFlexButtonSize": true,
+                    "BorderSize": 1,
+                    "ColorReleased": {
+                      "Red": 56,
+                      "Green": 56,
+                      "Blue": 56
+                    },
+                    "ColorPressed": {
+                      "Red": 135,
+                      "Green": 135,
+                      "Blue": 135
+                    },
+                    "ColorBorderReleased": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "ColorBorderPressed": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    }
+                  }
+                ]
+              },
+              {
+                "Type": "FlexButton",
+                "Name": "Guide",
+                "X": 23,
+                "Y": 134,
+                "Width": 205,
+                "Height": 75,
+                "Alpha": 200,
+                "ButtonTrigger": {
+                  "Type": "ClickButtonTrigger"
+                },
+                "ButtonStyles": [
+                  {
+                    "Type": "TextButtonStyle",
+                    "X": 6,
+                    "Y": 28,
+                    "TextId": "guide",
+                    "TextRotation": "0",
+                    "ColorReleased": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "ColorPressed": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    }
+                  },
+                  {
+                    "Type": "IconButtonStyle",
+                    "X": 4,
+                    "Y": 1,
+                    "IconReleased": "__generated\\icon_theme_images_maps_menu_book_28_28_FFFFFF.svg.png",
+                    "IconPressed": "__generated\\icon_theme_images_maps_menu_book_28_28_FFFFFF.svg.png"
+                  },
+                  {
+                    "Type": "BoxWithBorderButtonStyle",
+                    "Width": 205,
+                    "Height": 75,
+                    "LockToFlexButtonSize": true,
+                    "BorderSize": 1,
+                    "ColorReleased": {
+                      "Red": 56,
+                      "Green": 56,
+                      "Blue": 56
+                    },
+                    "ColorPressed": {
+                      "Red": 135,
+                      "Green": 135,
+                      "Blue": 135
+                    },
+                    "ColorBorderReleased": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "ColorBorderPressed": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    }
+                  }
+                ]
+              },
+              {
+                "Type": "FlexButton",
+                "Name": "Device",
+                "X": 237,
+                "Y": 50,
+                "Width": 205,
+                "Height": 75,
+                "Alpha": 200,
+                "ButtonTrigger": {
+                  "Type": "ClickButtonTrigger"
+                },
+                "ButtonStyles": [
+                  {
+                    "Type": "TextButtonStyle",
+                    "X": 6,
+                    "Y": 28,
+                    "TextId": "device",
+                    "TextRotation": "0",
+                    "ColorReleased": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "ColorPressed": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    }
+                  },
+                  {
+                    "Type": "IconButtonStyle",
+                    "X": 2,
+                    "Y": 3,
+                    "IconReleased": "__generated\\icon_theme_images_device_usb_28_28_FFFFFF.svg.png",
+                    "IconPressed": "__generated\\icon_theme_images_device_usb_28_28_FFFFFF.svg.png"
+                  },
+                  {
+                    "Type": "BoxWithBorderButtonStyle",
+                    "Width": 205,
+                    "Height": 75,
+                    "LockToFlexButtonSize": true,
+                    "BorderSize": 1,
+                    "ColorReleased": {
+                      "Red": 56,
+                      "Green": 56,
+                      "Blue": 56
+                    },
+                    "ColorPressed": {
+                      "Red": 135,
+                      "Green": 135,
+                      "Blue": 135
+                    },
+                    "ColorBorderReleased": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "ColorBorderPressed": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    }
+                  }
+                ]
+              },
+              {
+                "Type": "FlexButton",
+                "Name": "About",
+                "X": 237,
+                "Y": 134,
+                "Width": 205,
+                "Height": 75,
+                "Alpha": 200,
+                "ButtonTrigger": {
+                  "Type": "ClickButtonTrigger"
+                },
+                "ButtonStyles": [
+                  {
+                    "Type": "TextButtonStyle",
+                    "X": 6,
+                    "Y": 28,
+                    "TextId": "about",
+                    "TextRotation": "0",
+                    "ColorReleased": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "ColorPressed": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    }
+                  },
+                  {
+                    "Type": "IconButtonStyle",
+                    "X": 4,
+                    "Y": 3,
+                    "IconReleased": "__generated\\icon_theme_images_action_info_24_24_FFFFFF.svg.png",
+                    "IconPressed": "__generated\\icon_theme_images_action_info_24_24_FFFFFF.svg.png"
+                  },
+                  {
+                    "Type": "BoxWithBorderButtonStyle",
+                    "Width": 205,
+                    "Height": 75,
+                    "LockToFlexButtonSize": true,
+                    "BorderSize": 1,
+                    "ColorReleased": {
+                      "Red": 56,
+                      "Green": 56,
+                      "Blue": 56
+                    },
+                    "ColorPressed": {
+                      "Red": 135,
+                      "Green": 135,
+                      "Blue": 135
+                    },
+                    "ColorBorderReleased": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "ColorBorderPressed": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    }
+                  }
+                ]
+              },
+              {
+                "Type": "TextArea",
+                "Name": "mainSettings",
+                "X": 13,
+                "Y": 7,
+                "Width": 82,
+                "Height": 24,
+                "TextId": "settings",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              }
+            ]
           },
           {
             "Type": "ScalableImage",
@@ -6218,6 +9130,25 @@
             "AutoSize": true
           },
           {
+            "Type": "Line",
+            "Name": "line1",
+            "X": 13,
+            "Y": 216,
+            "Width": 452,
+            "Height": 15,
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "StartX": 2.0,
+            "StartY": 5.0,
+            "EndX": 450.0,
+            "EndY": 5.0,
+            "LineWidth": 1.0,
+            "LineEndingStyle": "Round"
+          },
+          {
             "Type": "SlideMenu",
             "Name": "volumeMenu",
             "X": 400,
@@ -6390,6 +9321,220 @@
               "Type": "ActionGotoScreen",
               "ScreenTransitionType": "ScreenTransitionNone",
               "ActionComponent": "Screen2"
+            }
+          },
+          {
+            "InteractionName": "hideMainDiagnostics",
+            "HasCompletedTrigger": true,
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "Diagnostics"
+            },
+            "Action": {
+              "Type": "ActionHide",
+              "ActionComponent": "main"
+            }
+          },
+          {
+            "InteractionName": "showMain",
+            "HasCompletedTrigger": true,
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "backButton"
+            },
+            "Action": {
+              "Type": "ActionShow",
+              "ActionComponent": "main"
+            }
+          },
+          {
+            "InteractionName": "showDiagnostics",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "hideMainDiagnostics"
+            },
+            "Action": {
+              "Type": "ActionShow",
+              "ActionComponent": "diagnostics"
+            }
+          },
+          {
+            "InteractionName": "hideDiagnostics",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "showMain"
+            },
+            "Action": {
+              "Type": "ActionHide",
+              "ActionComponent": "diagnostics"
+            }
+          },
+          {
+            "InteractionName": "showBackButtonDiagnosics",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "hideMainDiagnostics"
+            },
+            "Action": {
+              "Type": "ActionShow",
+              "ActionComponent": "backButton"
+            }
+          },
+          {
+            "InteractionName": "hideSelf",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "backButton"
+            },
+            "Action": {
+              "Type": "ActionHide",
+              "ActionComponent": "backButton"
+            }
+          },
+          {
+            "InteractionName": "hideMainDevice",
+            "HasCompletedTrigger": true,
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "Device"
+            },
+            "Action": {
+              "Type": "ActionHide",
+              "ActionComponent": "main"
+            }
+          },
+          {
+            "InteractionName": "hideMainGuide",
+            "HasCompletedTrigger": true,
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "Guide"
+            },
+            "Action": {
+              "Type": "ActionHide",
+              "ActionComponent": "main"
+            }
+          },
+          {
+            "InteractionName": "hideMainAbout",
+            "HasCompletedTrigger": true,
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "About"
+            },
+            "Action": {
+              "Type": "ActionHide",
+              "ActionComponent": "main"
+            }
+          },
+          {
+            "InteractionName": "showDevice",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "hideMainDevice"
+            },
+            "Action": {
+              "Type": "ActionShow",
+              "ActionComponent": "device"
+            }
+          },
+          {
+            "InteractionName": "showGuide",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "hideMainGuide"
+            },
+            "Action": {
+              "Type": "ActionShow",
+              "ActionComponent": "userGuide"
+            }
+          },
+          {
+            "InteractionName": "showAbout",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "hideMainAbout"
+            },
+            "Action": {
+              "Type": "ActionShow",
+              "ActionComponent": "about"
+            }
+          },
+          {
+            "InteractionName": "hideDevice",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "showMain"
+            },
+            "Action": {
+              "Type": "ActionHide",
+              "ActionComponent": "device"
+            }
+          },
+          {
+            "InteractionName": "showBackButtonDevice",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "hideMainDevice"
+            },
+            "Action": {
+              "Type": "ActionShow",
+              "ActionComponent": "backButton"
+            }
+          },
+          {
+            "InteractionName": "hideGuide",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "showMain"
+            },
+            "Action": {
+              "Type": "ActionHide",
+              "ActionComponent": "userGuide"
+            }
+          },
+          {
+            "InteractionName": "showBackButtonGuide",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "hideMainGuide"
+            },
+            "Action": {
+              "Type": "ActionShow",
+              "ActionComponent": "backButton"
+            }
+          },
+          {
+            "InteractionName": "hideAbout",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "showMain"
+            },
+            "Action": {
+              "Type": "ActionHide",
+              "ActionComponent": "about"
+            }
+          },
+          {
+            "InteractionName": "showBackButtonAbout",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "hideMainAbout"
+            },
+            "Action": {
+              "Type": "ActionShow",
+              "ActionComponent": "backButton"
+            }
+          },
+          {
+            "InteractionName": "ShowboardInfo",
+            "Trigger": {
+              "Type": "TriggerInteractionCompleted",
+              "InteractionToTriggerOn": "hideMainDevice"
+            },
+            "Action": {
+              "Type": "ActionCustom",
+              "FunctionName": "ShowboardInfo"
             }
           }
         ]

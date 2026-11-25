@@ -13,6 +13,6 @@ typedef struct {
 
 void overdrive_init(Overdrive *ov);
 float overdrive_process(Overdrive *ov, float x);
-
+void  overdrive_set_params(Overdrive *ov, float gain_db, float tone_hz, float level);
 
 #endif
