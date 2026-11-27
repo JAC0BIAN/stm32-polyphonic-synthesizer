@@ -19,7 +19,7 @@
 #define LUT_MASK            (LUT_SIZE-1)
 
 #define MAX_HARMONICS       16u
-#define MAX_VOICES          8u
+#define MAX_VOICES          10u
 #define MAX_BLOCK_FRAMES    256
 
 uint32_t freq_to_phase_inc(float f, float fs);

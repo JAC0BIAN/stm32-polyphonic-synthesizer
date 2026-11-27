@@ -179,6 +179,7 @@ float audio_get_decay(void);
 float audio_get_sustain(void);
 float audio_get_release(void);
 // ------------------------------------------------------------------------------
+void  audio_all_notes_off(void);
 #ifdef __cplusplus
 }
 #endif

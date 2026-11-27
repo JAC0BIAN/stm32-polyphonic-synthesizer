@@ -6,6 +6,98 @@
   </Languages>
   <Texts>
     <TextGroup Id="Unsorted">
+      <Text Id="__SingleUse_NE68" Alignment="Left" TypographyId="Small">
+        <Translation Language="GB">SWIPE TO EXPLORE PRESETS</Translation>
+        <Translation Language="PL">PRZEWIŃ, ABY PRZEGLĄDAĆ BRZMIENIA</Translation>
+      </Text>
+      <Text Id="__SingleUse_38G8" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Industrial Synth</Translation>
+        <Translation Language="PL">Indystrial Synth</Translation>
+      </Text>
+      <Text Id="__SingleUse_3JKA" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Metal Guitar</Translation>
+        <Translation Language="PL">Metal Guitar</Translation>
+      </Text>
+      <Text Id="__SingleUse_3V13" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Metal Bass</Translation>
+        <Translation Language="PL">Metal Bass</Translation>
+      </Text>
+      <Text Id="__SingleUse_KXBX" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Choir</Translation>
+        <Translation Language="PL">Choir</Translation>
+      </Text>
+      <Text Id="__SingleUse_9MW8" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Metallic Flanger</Translation>
+        <Translation Language="PL">Metallic Flanger</Translation>
+      </Text>
+      <Text Id="__SingleUse_5O2M" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Whooshy Flanger</Translation>
+        <Translation Language="PL">Whooshy Flanger</Translation>
+      </Text>
+      <Text Id="__SingleUse_OC8W" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Agressive Phaser</Translation>
+        <Translation Language="PL">Agressive Phaser</Translation>
+      </Text>
+      <Text Id="__SingleUse_3PBQ" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Space Phaser</Translation>
+        <Translation Language="PL">Space Phaser</Translation>
+      </Text>
+      <Text Id="__SingleUse_9B0T" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Bells</Translation>
+        <Translation Language="PL">Bells</Translation>
+      </Text>
+      <Text Id="__SingleUse_9O0D" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Duststorm</Translation>
+        <Translation Language="PL">Duststorm</Translation>
+      </Text>
+      <Text Id="__SingleUse_E12U" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Dreamy Piano</Translation>
+        <Translation Language="PL">Dreamy Piano</Translation>
+      </Text>
+      <Text Id="__SingleUse_L44P" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Church Organs</Translation>
+        <Translation Language="PL">Church Organs</Translation>
+      </Text>
+      <Text Id="__SingleUse_3N4G" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Marimba</Translation>
+        <Translation Language="PL">Marimba</Translation>
+      </Text>
+      <Text Id="__SingleUse_3SRC" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Nylon Guitar</Translation>
+        <Translation Language="PL">Nylon Guitar</Translation>
+      </Text>
+      <Text Id="__SingleUse_WNWP" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Home Organs</Translation>
+        <Translation Language="PL">Home Organs</Translation>
+      </Text>
+      <Text Id="__SingleUse_EFTR" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Synth Flute</Translation>
+        <Translation Language="PL">Synth Flute</Translation>
+      </Text>
+      <Text Id="__SingleUse_V3AG" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Fingerpicked Bass</Translation>
+        <Translation Language="PL">Fingerpicked Bass</Translation>
+      </Text>
+      <Text Id="__SingleUse_U21X" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">String Ensemble</Translation>
+        <Translation Language="PL">String Ensemble</Translation>
+      </Text>
+      <Text Id="__SingleUse_IOX0" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Synth Brass</Translation>
+        <Translation Language="PL">Synth Brass</Translation>
+      </Text>
+      <Text Id="__SingleUse_9DK5" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Home Piano</Translation>
+        <Translation Language="PL">Home Piano</Translation>
+      </Text>
+      <Text Id="__SingleUse_I9L7" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Electric Piano</Translation>
+        <Translation Language="PL">Electric Piano</Translation>
+      </Text>
+      <Text Id="InitPreset" Alignment="Center" TypographyId="Large">
+        <Translation Language="GB">Init</Translation>
+        <Translation Language="PL">Init</Translation>
+      </Text>
       <Text Id="__SingleUse_V2LG" Alignment="Left" TypographyId="Small">
         <Translation Language="GB">&lt;value&gt; dB/oct</Translation>
         <Translation Language="PL">&lt;value&gt; dB/oct</Translation>
@@ -379,12 +471,12 @@
         <Translation Language="PL">DEV ID</Translation>
       </Text>
       <Text Id="MIDIPID" Alignment="Right" TypographyId="Small">
-        <Translation Language="GB">123456</Translation>
-        <Translation Language="PL">0000000</Translation>
+        <Translation Language="GB">no data</Translation>
+        <Translation Language="PL">nieznany</Translation>
       </Text>
       <Text Id="MIDIVID" Alignment="Right" TypographyId="Small">
-        <Translation Language="GB">123456</Translation>
-        <Translation Language="PL">0000000</Translation>
+        <Translation Language="GB">no data</Translation>
+        <Translation Language="PL">nieznany</Translation>
       </Text>
       <Text Id="__SingleUse_TO7G" Alignment="Right" TypographyId="Small">
         <Translation Language="GB">&lt;value&gt;</Translation>
@@ -403,8 +495,8 @@
         <Translation Language="PL">VID</Translation>
       </Text>
       <Text Id="MIDIdevSN" Alignment="Right" TypographyId="Small">
-        <Translation Language="GB">v0000</Translation>
-        <Translation Language="PL">v0000</Translation>
+        <Translation Language="GB">no data</Translation>
+        <Translation Language="PL">nieznany</Translation>
       </Text>
       <Text Id="__SingleUse_Q3U3" Alignment="Right" TypographyId="Small">
         <Translation Language="GB">&lt;value&gt;</Translation>

@@ -36,7 +36,7 @@ protected:
     };
 
     static const uint8_t MAX_LABELS = 40;
-    static const uint8_t MAX_VALUES = 32;
+    static const uint8_t MAX_VALUES = 64;
 
     touchgfx::TextArea* labels[MAX_LABELS];
     ValueArea values[MAX_VALUES];

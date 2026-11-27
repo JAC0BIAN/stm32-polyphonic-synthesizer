@@ -122,7 +122,7 @@ void compressor_set_params(Compressor *c, float threshold_db, float ratio, float
     if (attack_ms > 200.0f)    attack_ms = 200.0f;
     if (release_ms < 10.0f)    release_ms = 10.0f;
     if (release_ms > 1000.0f)  release_ms = 1000.0f;
-    if (makeup_db < 0.0f)      makeup_db = 0.0f;
+    if (makeup_db < -24.0f)      makeup_db = -24.0f;
     if (makeup_db > 24.0f)     makeup_db = 24.0f;
 
     float fs_ctrl = (float)SAMPLE_RATE_HZ / (float)COMP_CTRL_RATE;	// control rate

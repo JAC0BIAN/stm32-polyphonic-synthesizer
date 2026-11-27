@@ -3629,6 +3629,7 @@
                     "BackgroundY": 9,
                     "IndicatorMax": 200,
                     "ValueMax": 24,
+                    "ValueMin": -24,
                     "InitValue": 6,
                     "Preset": "alternate_theme\\presets\\slider\\horizontal\\thin\\small_rounded_dark.json"
                   },
@@ -6689,6 +6690,551 @@
             "RelativeFilename": "__generated\\dark_theme_images_backgrounds_480x272_wavy_lines.png"
           },
           {
+            "Type": "SwipeContainer",
+            "Name": "presets",
+            "Width": 480,
+            "Height": 272,
+            "SwipeCutoff": 50,
+            "ShowPageIndicator": true,
+            "PageIndicatorX": 48,
+            "PageIndicatorY": 42,
+            "IndicatorImageNormal": "__generated\\alternate_theme_images_widgets_swipecontainer_small_off_normal.png",
+            "IndicatorImageHighlight": "__generated\\alternate_theme_images_widgets_swipecontainer_small_on_active.png",
+            "EndSwipeElasticWidth": 50,
+            "SelectedPage": "AgressivePhaser",
+            "Preset": "alternate_theme\\presets\\swipecontainer\\small_active.json",
+            "Components": [
+              {
+                "Type": "Container",
+                "Name": "initPreset",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "initPresetTxt",
+                    "X": 206,
+                    "Y": 88,
+                    "Width": 69,
+                    "Height": 48,
+                    "TextId": "InitPreset",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "FM_ElectricPiano",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "FM_ElectricPianoTxt",
+                    "X": 106,
+                    "Y": 88,
+                    "Width": 268,
+                    "Height": 48,
+                    "TextId": "__SingleUse_I9L7",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "HomeKeyboardPiano",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "HomeKEyboardPianoTxt",
+                    "X": 121,
+                    "Y": 88,
+                    "Width": 239,
+                    "Height": 48,
+                    "TextId": "__SingleUse_9DK5",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "DreamyPiano",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "DreamyPianoTxt",
+                    "X": 100,
+                    "Y": 88,
+                    "Width": 281,
+                    "Height": 48,
+                    "TextId": "__SingleUse_E12U",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "SynthBrass",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "SynthBrassTxt",
+                    "X": 121,
+                    "Y": 88,
+                    "Width": 239,
+                    "Height": 48,
+                    "TextId": "__SingleUse_IOX0",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "StringEnsemble",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "StringEnsembleTxt",
+                    "X": 76,
+                    "Y": 88,
+                    "Width": 329,
+                    "Height": 48,
+                    "TextId": "__SingleUse_U21X",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "FingerBass",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "FingerBassTxt",
+                    "X": 59,
+                    "Y": 88,
+                    "Width": 362,
+                    "Height": 48,
+                    "TextId": "__SingleUse_V3AG",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "SynthFlute",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "SynthFluteTxt",
+                    "X": 126,
+                    "Y": 88,
+                    "Width": 229,
+                    "Height": 48,
+                    "TextId": "__SingleUse_EFTR",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "DustStorm",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "DuststormTxt",
+                    "X": 135,
+                    "Y": 88,
+                    "Width": 210,
+                    "Height": 48,
+                    "TextId": "__SingleUse_9O0D",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "HomeOrgans",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "HomeOrgansTxt",
+                    "X": 103,
+                    "Y": 88,
+                    "Width": 274,
+                    "Height": 48,
+                    "TextId": "__SingleUse_WNWP",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "NylonGuitar",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "NylonGuitarTxt",
+                    "X": 114,
+                    "Y": 88,
+                    "Width": 252,
+                    "Height": 48,
+                    "TextId": "__SingleUse_3SRC",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "Marimba",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "MarimbaTxt",
+                    "X": 153,
+                    "Y": 88,
+                    "Width": 174,
+                    "Height": 48,
+                    "TextId": "__SingleUse_3N4G",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "Bells",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "BellsTxt",
+                    "X": 193,
+                    "Y": 88,
+                    "Width": 94,
+                    "Height": 48,
+                    "TextId": "__SingleUse_9B0T",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "ChurchOrgans",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "ChurchOrgansTxt",
+                    "X": 91,
+                    "Y": 88,
+                    "Width": 298,
+                    "Height": 48,
+                    "TextId": "__SingleUse_L44P",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "SpacePhaser",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "spacephaserTxt",
+                    "X": 105,
+                    "Y": 88,
+                    "Width": 270,
+                    "Height": 48,
+                    "TextId": "__SingleUse_3PBQ",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "AgressivePhaser",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "agressivephasertxt",
+                    "X": 69,
+                    "Y": 88,
+                    "Width": 343,
+                    "Height": 48,
+                    "TextId": "__SingleUse_OC8W",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "WhooshyFlanger",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "whooshyflangertxt",
+                    "X": 67,
+                    "Y": 88,
+                    "Width": 346,
+                    "Height": 48,
+                    "TextId": "__SingleUse_5O2M",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "MetallicFlanger",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "metallicflangertxt",
+                    "X": 83,
+                    "Y": 88,
+                    "Width": 315,
+                    "Height": 48,
+                    "TextId": "__SingleUse_9MW8",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "AnalogChoir",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "analogchoirtxt",
+                    "X": 188,
+                    "Y": 88,
+                    "Width": 105,
+                    "Height": 48,
+                    "TextId": "__SingleUse_KXBX",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "MetalBass",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "metalbasstxt",
+                    "X": 132,
+                    "Y": 88,
+                    "Width": 216,
+                    "Height": 48,
+                    "TextId": "__SingleUse_3V13",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "MetalGuitar",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "metalguitarTxt",
+                    "X": 117,
+                    "Y": 88,
+                    "Width": 247,
+                    "Height": 48,
+                    "TextId": "__SingleUse_3JKA",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              },
+              {
+                "Type": "Container",
+                "Name": "IndustrialSynth",
+                "Width": 480,
+                "Height": 272,
+                "Components": [
+                  {
+                    "Type": "TextArea",
+                    "Name": "industrialsynthTxt",
+                    "X": 79,
+                    "Y": 88,
+                    "Width": 322,
+                    "Height": 48,
+                    "TextId": "__SingleUse_38G8",
+                    "TextRotation": "0",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    },
+                    "AutoSize": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "Type": "ScalableImage",
             "Name": "MIDIstatus",
             "X": 409,
@@ -6918,6 +7464,58 @@
                 "IndicatorMax": 200,
                 "ValueMax": 100,
                 "InitValue": 50
+              }
+            ]
+          },
+          {
+            "Type": "TextArea",
+            "Name": "swipeText",
+            "X": 165,
+            "Y": 194,
+            "Width": 150,
+            "Height": 12,
+            "TextId": "__SingleUse_NE68",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "AutoSize": true
+          },
+          {
+            "Type": "FlexButton",
+            "Name": "flexButton1",
+            "X": 135,
+            "Y": 190,
+            "Width": 20,
+            "Height": 20,
+            "ButtonTrigger": {
+              "Type": "ClickButtonTrigger"
+            },
+            "ButtonStyles": [
+              {
+                "Type": "IconButtonStyle",
+                "IconReleased": "__generated\\icon_theme_images_action_swipe_20_20_FFFFFF.svg.png",
+                "IconPressed": "__generated\\icon_theme_images_action_touch_app_20_20_FFFFFF.svg.png"
+              }
+            ]
+          },
+          {
+            "Type": "FlexButton",
+            "Name": "flexButton1_1",
+            "X": 325,
+            "Y": 190,
+            "Width": 20,
+            "Height": 20,
+            "ButtonTrigger": {
+              "Type": "ClickButtonTrigger"
+            },
+            "ButtonStyles": [
+              {
+                "Type": "IconButtonStyle",
+                "IconReleased": "__generated\\icon_theme_images_action_compare_arrows_20_20_E8F6FB.svg.png",
+                "IconPressed": "__generated\\icon_theme_images_action_compare_arrows_20_20_E8F6FB.svg.png"
               }
             ]
           }
@@ -7274,9 +7872,9 @@
                   {
                     "Type": "TextArea",
                     "Name": "MIDIsn",
-                    "X": 292,
+                    "X": 286,
                     "Y": 506,
-                    "Width": 30,
+                    "Width": 38,
                     "Height": 12,
                     "Visible": false,
                     "TextId": "__SingleUse_Q3U3",
@@ -7298,7 +7896,7 @@
                     "Name": "MIDIvid",
                     "X": 286,
                     "Y": 525,
-                    "Width": 36,
+                    "Width": 38,
                     "Height": 12,
                     "Visible": false,
                     "TextId": "__SingleUse_CWC9",
@@ -7320,7 +7918,7 @@
                     "Name": "MIDIpid",
                     "X": 286,
                     "Y": 544,
-                    "Width": 36,
+                    "Width": 38,
                     "Height": 12,
                     "Visible": false,
                     "TextId": "__SingleUse_TO7G",

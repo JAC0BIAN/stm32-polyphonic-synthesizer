@@ -20,7 +20,7 @@ static void relayout(touchgfx::TextArea& t)
 }
 
 static float sliderToDecay(int v)   { return 0.2f * powf(100.0f, v / 100.0f); }
-static int   decayToSlider(float t) { return (int)lroundf(100.0f * logf(t / 0.2f) / logf(40.0f)); }
+static int   decayToSlider(float t) { return (int)lroundf(100.0f * logf(t / 0.2f) / logf(100.0f)); }
 static float sliderToDamp(int v)    { return 1000.0f * powf(16.0f, v / 100.0f); }
 static int   dampToSlider(float f)  { return (int)lroundf(100.0f * logf(f / 1000.0f) / logf(16.0f)); }
 
