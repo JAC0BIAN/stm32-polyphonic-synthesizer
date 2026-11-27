@@ -6,9 +6,13 @@
   </Languages>
   <Texts>
     <TextGroup Id="Unsorted">
-      <Text Id="__SingleUse_NE68" Alignment="Left" TypographyId="Small">
-        <Translation Language="GB">SWIPE TO EXPLORE PRESETS</Translation>
-        <Translation Language="PL">PRZEWIŃ, ABY PRZEGLĄDAĆ BRZMIENIA</Translation>
+      <Text Id="__SingleUse_2UMU" Alignment="Center" TypographyId="Small">
+        <Translation Language="GB">SPECTRUM</Translation>
+        <Translation Language="PL">WIDMO AMPLITUDOWE</Translation>
+      </Text>
+      <Text Id="__SingleUse_RN0L" Alignment="Center" TypographyId="Small">
+        <Translation Language="GB">WAVEFORM</Translation>
+        <Translation Language="PL">PRZEBIEG CZASOWY</Translation>
       </Text>
       <Text Id="__SingleUse_38G8" Alignment="Center" TypographyId="Large">
         <Translation Language="GB">Industrial Synth</Translation>
@@ -659,8 +663,8 @@
         <Translation Language="PL">O projekcie</Translation>
       </Text>
       <Text Id="guide" Alignment="Left" TypographyId="Default">
-        <Translation Language="GB">User Guide</Translation>
-        <Translation Language="PL">Instrukcja</Translation>
+        <Translation Language="GB">Waveforms</Translation>
+        <Translation Language="PL">Przebiegi</Translation>
       </Text>
       <Text Id="device" Alignment="Left" TypographyId="Default">
         <Translation Language="GB">Device</Translation>

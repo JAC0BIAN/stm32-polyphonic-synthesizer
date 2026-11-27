@@ -6,6 +6,102 @@
 #include <touchgfx/Unicode.hpp>
 #include <stdio.h>
 #include "cmsis_os.h"
+#include <cmath>
+
+namespace {
+    constexpr int   SCOPE_POINTS   = 256;
+    constexpr int   SCOPE_DECIM    = 2;
+    constexpr int   SCOPE_SEARCH   = 512;
+    constexpr int   SCOPE_READ     = SCOPE_SEARCH + SCOPE_POINTS * SCOPE_DECIM;
+    constexpr int   SCOPE_HYST     = 200;
+    constexpr float SCOPE_GAIN_MAX = 20.0f;
+
+    constexpr int   FFT_N    = 2048;
+    constexpr int   BARS     = 64;
+    constexpr float FS_HZ    = 48000.0f;
+    constexpr float F_MIN    = 30.0f;
+    constexpr float F_MAX    = 16000.0f;
+    constexpr float DB_FLOOR = -80.0f;
+    constexpr float DB_FALL_PER_S = 60.0f;
+    uint32_t lastSpecTick = 0;
+    constexpr float DB_REF   = 144.5f;
+
+    static_assert(SCOPE_READ <= FFT_N, "bufor wspolny dla oscyloskopu i FFT");
+
+    int16_t  sampleBuf[FFT_N];
+    float    fftRe[FFT_N];
+    float    fftIm[FFT_N];
+    float    twCos[FFT_N / 2];
+    float    twSin[FFT_N / 2];
+    float    hann[FFT_N];
+    uint16_t barLo[BARS], barHi[BARS];
+    float    barDb[BARS];
+    float    scopeGain = 1.0f;
+    bool     spectrumReady = false;
+
+    void fft(float* re, float* im) {
+        for (int i = 1, j = 0; i < FFT_N; i++)
+        {
+            int bit = FFT_N >> 1;
+            for (; j & bit; bit >>= 1) j ^= bit;
+            j ^= bit;
+            if (i < j)
+            {
+                float tr = re[i]; re[i] = re[j]; re[j] = tr;
+                float ti = im[i]; im[i] = im[j]; im[j] = ti;
+            }
+        }
+
+        for (int len = 2; len <= FFT_N; len <<= 1)
+        {
+            const int half = len >> 1;
+            const int step = FFT_N / len;
+            for (int i = 0; i < FFT_N; i += len)
+            {
+                for (int k = 0, t = 0; k < half; k++, t += step)
+                {
+                    const float wr = twCos[t], wi = twSin[t];
+                    const int a = i + k, b = a + half;
+                    const float xr = re[b] * wr - im[b] * wi;
+                    const float xi = re[b] * wi + im[b] * wr;
+                    re[b] = re[a] - xr;  im[b] = im[a] - xi;
+                    re[a] += xr;         im[a] += xi;
+                }
+            }
+        }
+    }
+
+    void initSpectrum()
+    {
+        if (spectrumReady) return;
+
+        for (int i = 0; i < FFT_N / 2; i++)
+        {
+            float ang = -2.0f * 3.14159265f * i / FFT_N;
+            twCos[i] = cosf(ang);
+            twSin[i] = sinf(ang);
+        }
+
+        for (int n = 0; n < FFT_N; n++)
+            hann[n] = 0.5f * (1.0f - cosf(2.0f * 3.14159265f * n / (FFT_N - 1)));
+
+        const float binHz = FS_HZ / FFT_N;
+        for (int k = 0; k < BARS; k++)
+        {
+            float f0 = F_MIN * powf(F_MAX / F_MIN, (float)k / BARS);
+            float f1 = F_MIN * powf(F_MAX / F_MIN, (float)(k + 1) / BARS);
+            int lo = (int)(f0 / binHz + 0.5f);
+            int hi = (int)(f1 / binHz + 0.5f);
+            if (lo < 1) lo = 1;                       // bin 0 = DC
+            if (hi < lo) hi = lo;
+            if (hi > FFT_N / 2 - 1) hi = FFT_N / 2 - 1;
+            barLo[k] = (uint16_t)lo;
+            barHi[k] = (uint16_t)hi;
+            barDb[k] = DB_FLOOR;
+        }
+        spectrumReady = true;
+    }
+}
 
 extern "C" char _sdata, _ebss;
 extern "C" osThreadId defaultTaskHandle;
@@ -83,11 +179,91 @@ void Screen3View::setupScreen()
 
     envTick = 0;
     displayDebugData();
+    initSpectrum();
+    for (int k = 0; k < BARS; k++) barDb[k] = DB_FLOOR;
+    lastSpecTick = (uint32_t)xTaskGetTickCount();
 }
 
 void Screen3View::tearDownScreen()
 {
     Screen3ViewBase::tearDownScreen();
+}
+
+void Screen3View::updateScope() {
+    audio_scope_copy(sampleBuf, SCOPE_READ);
+
+    int start = 0;
+    for (int i = 1; i < SCOPE_SEARCH; i++) {
+        if (sampleBuf[i - 1] < -SCOPE_HYST && sampleBuf[i] >= 0) { start = i; break; }
+    }
+
+    int peak = 1;
+    for (int n = 0; n < SCOPE_POINTS; n++) {
+        int a = sampleBuf[start + n * SCOPE_DECIM];
+        if (a < 0) a = -a;
+        if (a > peak) peak = a;
+    }
+
+    float target = 0.8f * 32768.0f / (float)peak;
+    if (target > SCOPE_GAIN_MAX) target = SCOPE_GAIN_MAX;
+    if (target < scopeGain) scopeGain = target;
+    else                    scopeGain += (target - scopeGain) * 0.05f;
+
+    const float k = scopeGain * (100.0f / 32768.0f);
+
+    scopeGraph.clear();
+    for (int n = 0; n < SCOPE_POINTS; n++) {
+        float y = sampleBuf[start + n * SCOPE_DECIM] * k;
+        if (y >  100.0f) y =  100.0f;
+        if (y < -100.0f) y = -100.0f;
+        scopeGraph.addDataPoint((float)n, y);
+    }
+    scopeGraph.invalidate();
+}
+
+void Screen3View::updateSpectrum() {
+    audio_scope_copy(sampleBuf, FFT_N);
+    const uint32_t nowTick = (uint32_t)xTaskGetTickCount();
+    float dt = (float)(nowTick - lastSpecTick) / (float)configTICK_RATE_HZ;
+    lastSpecTick = nowTick;
+    if (dt > 0.25f) dt = 0.25f;
+    const float fall = DB_FALL_PER_S * dt;
+
+    int peak = 0;
+    for (int i = 0; i < FFT_N; i++) {
+        int s = sampleBuf[i];
+        int a = s < 0 ? -s : s;
+        if (a > peak) peak = a;
+        fftRe[i] = (float)s * hann[i];
+        fftIm[i] = 0.0f;
+    }
+
+    const bool silent = (peak == 0);
+    if (!silent)
+        fft(fftRe, fftIm);
+
+    spectrumGraph.clear();
+    for (int k = 0; k < BARS; k++) {
+        float db = DB_FLOOR;
+
+        if (!silent) {
+            float pmax = 0.0f;
+            for (int b = barLo[k]; b <= barHi[k]; b++)
+            {
+                float p = fftRe[b] * fftRe[b] + fftIm[b] * fftIm[b];
+                if (p > pmax) pmax = p;
+            }
+            if (pmax > 0.0f) db = 10.0f * log10f(pmax) - DB_REF;
+            if (db < DB_FLOOR) db = DB_FLOOR;
+        }
+
+        if (db < barDb[k]) { db = barDb[k] - fall; if (db < DB_FLOOR) db = DB_FLOOR; }
+        barDb[k] = db;
+
+        float y = (db - DB_FLOOR) * (100.0f / -DB_FLOOR);
+        spectrumGraph.addDataPoint((float)k, y);
+    }
+    spectrumGraph.invalidate();
 }
 
 void Screen3View::addLabel(touchgfx::TextArea& t)
@@ -338,5 +514,11 @@ void Screen3View::handleTickEvent() {
     if (++envTick >= 60) {
         envTick = 0;
         displayDebugData();
+    }
+
+    if (userGuide.isVisible()) {
+        ++uiTick;
+        if ((uiTick & 1) == 0)       updateScope();
+        else if ((uiTick & 3) == 1)  updateSpectrum();
     }
 }

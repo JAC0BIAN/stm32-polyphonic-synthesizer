@@ -6725,6 +6725,24 @@
                       "Blue": 255
                     },
                     "AutoSize": true
+                  },
+                  {
+                    "Type": "FlexButton",
+                    "Name": "flexButton1",
+                    "X": 224,
+                    "Y": 173,
+                    "Width": 32,
+                    "Height": 32,
+                    "ButtonTrigger": {
+                      "Type": "ClickButtonTrigger"
+                    },
+                    "ButtonStyles": [
+                      {
+                        "Type": "IconButtonStyle",
+                        "IconReleased": "__generated\\icon_theme_images_action_swipe_32_32_FFFFFF.svg.png",
+                        "IconPressed": "__generated\\icon_theme_images_action_swipe_32_32_FFFFFF.svg.png"
+                      }
+                    ]
                   }
                 ]
               },
@@ -7466,58 +7484,6 @@
                 "InitValue": 50
               }
             ]
-          },
-          {
-            "Type": "TextArea",
-            "Name": "swipeText",
-            "X": 165,
-            "Y": 194,
-            "Width": 150,
-            "Height": 12,
-            "TextId": "__SingleUse_NE68",
-            "TextRotation": "0",
-            "Color": {
-              "Red": 255,
-              "Green": 255,
-              "Blue": 255
-            },
-            "AutoSize": true
-          },
-          {
-            "Type": "FlexButton",
-            "Name": "flexButton1",
-            "X": 135,
-            "Y": 190,
-            "Width": 20,
-            "Height": 20,
-            "ButtonTrigger": {
-              "Type": "ClickButtonTrigger"
-            },
-            "ButtonStyles": [
-              {
-                "Type": "IconButtonStyle",
-                "IconReleased": "__generated\\icon_theme_images_action_swipe_20_20_FFFFFF.svg.png",
-                "IconPressed": "__generated\\icon_theme_images_action_touch_app_20_20_FFFFFF.svg.png"
-              }
-            ]
-          },
-          {
-            "Type": "FlexButton",
-            "Name": "flexButton1_1",
-            "X": 325,
-            "Y": 190,
-            "Width": 20,
-            "Height": 20,
-            "ButtonTrigger": {
-              "Type": "ClickButtonTrigger"
-            },
-            "ButtonStyles": [
-              {
-                "Type": "IconButtonStyle",
-                "IconReleased": "__generated\\icon_theme_images_action_compare_arrows_20_20_E8F6FB.svg.png",
-                "IconPressed": "__generated\\icon_theme_images_action_compare_arrows_20_20_E8F6FB.svg.png"
-              }
-            ]
           }
         ],
         "Interactions": [
@@ -7797,7 +7763,7 @@
                 "Name": "userGuideTxt",
                 "X": 13,
                 "Y": 7,
-                "Width": 111,
+                "Width": 112,
                 "Height": 24,
                 "TextId": "guide",
                 "TextRotation": "0",
@@ -7807,6 +7773,92 @@
                   "Blue": 255
                 },
                 "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "textArea2",
+                "X": 103,
+                "Y": 194,
+                "Width": 59,
+                "Height": 12,
+                "TextId": "__SingleUse_RN0L",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "TextArea",
+                "Name": "textArea2_1",
+                "X": 317,
+                "Y": 194,
+                "Width": 54,
+                "Height": 12,
+                "TextId": "__SingleUse_2UMU",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "AutoSize": true
+              },
+              {
+                "Type": "StaticGraph",
+                "Name": "scopeGraph",
+                "X": 26,
+                "Y": 39,
+                "Width": 213,
+                "Height": 149,
+                "DataSeed": -442172330,
+                "NumberOfValues": 256,
+                "MaxX": 255.0,
+                "PrecisionX": "1",
+                "MaxY": 100.0,
+                "MinY": -100.0,
+                "PrecisionY": "1",
+                "XAxisScale": 1.0,
+                "GraphDrawers": [
+                  {
+                    "Type": "LineDrawer",
+                    "LineWidth": 2,
+                    "FileNameImage": "",
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    }
+                  }
+                ]
+              },
+              {
+                "Type": "StaticGraph",
+                "Name": "spectrumGraph",
+                "X": 249,
+                "Y": 39,
+                "Width": 190,
+                "Height": 149,
+                "DataSeed": -442172330,
+                "NumberOfValues": 64,
+                "MaxX": 63.0,
+                "PrecisionX": "1",
+                "MaxY": 100.0,
+                "PrecisionY": "1",
+                "XAxisScale": 1.0,
+                "GraphDrawers": [
+                  {
+                    "Type": "HistogramDrawer",
+                    "BarWidth": 1,
+                    "Color": {
+                      "Red": 255,
+                      "Green": 255,
+                      "Blue": 255
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -9351,8 +9403,8 @@
                     "Type": "IconButtonStyle",
                     "X": 4,
                     "Y": 1,
-                    "IconReleased": "__generated\\icon_theme_images_maps_menu_book_28_28_FFFFFF.svg.png",
-                    "IconPressed": "__generated\\icon_theme_images_maps_menu_book_28_28_FFFFFF.svg.png"
+                    "IconReleased": "__generated\\icon_theme_images_editor_show_chart_28_28_FFFFFF.svg.png",
+                    "IconPressed": "__generated\\icon_theme_images_editor_show_chart_28_28_FFFFFF.svg.png"
                   },
                   {
                     "Type": "BoxWithBorderButtonStyle",

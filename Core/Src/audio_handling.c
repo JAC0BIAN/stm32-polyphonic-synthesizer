@@ -21,6 +21,10 @@ static volatile uint32_t dbg_midi_max_cyc  = 0;	// max midi_queue_pop time
 static volatile uint32_t dbg_overruns      = 0;	// blocks that exceeded the budget
 static volatile uint32_t dbg_voices_max    = 0;	// max active voices seen
 
+#define SCOPE_SIZE 4096u
+static int16_t scope_buf[SCOPE_SIZE];
+static volatile uint32_t scope_head = 0;
+
 static uint32_t dbg_budget_cyc = 1;			// set in audio_init()
 static volatile int32_t dbg_margin_min = 0x7FFFFFFF;
 
@@ -342,6 +346,12 @@ static void midi_queue_push_pitch_bend(uint16_t value) {
 }
 //----------------------------------------------
 
+uint32_t audio_scope_copy(int16_t *dst, uint32_t count) {
+    uint32_t start = scope_head - count;
+    for (uint32_t i = 0; i < count; i++) dst[i] = scope_buf[(start + i) & (SCOPE_SIZE - 1u)];
+    return count;
+}
+
 static void fill_stereo_block(int16_t *dst, size_t frames)
 {
 	// ---- profiling: start ----
@@ -412,6 +422,9 @@ static void fill_stereo_block(int16_t *dst, size_t frames)
 	uint32_t t_midi = DWT->CYCCNT;
 
     synth_generate_block_i16(&synth, voice, mono_cache, frames);
+    uint32_t h = scope_head;
+    for (size_t n = 0; n < frames; n++) scope_buf[(h + n) & (SCOPE_SIZE - 1u)] = mono_cache[n];
+    scope_head = h + frames;
     uint32_t t_synth = DWT->CYCCNT;
 
     // Duplicate mono channel to emulate stereo

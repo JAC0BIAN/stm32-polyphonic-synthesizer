@@ -50,6 +50,10 @@ protected:
 
     void applyMidiVisibility(bool connected);
     void displayDebugData(void);
+
+    uint8_t uiTick = 0;
+    void updateSpectrum();
+    void updateScope();
 };
 
 #endif // SCREEN3VIEW_HPP

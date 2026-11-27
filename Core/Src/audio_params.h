@@ -179,6 +179,7 @@ float audio_get_decay(void);
 float audio_get_sustain(void);
 float audio_get_release(void);
 // ------------------------------------------------------------------------------
+uint32_t audio_scope_copy(int16_t *dst, uint32_t count);
 void  audio_all_notes_off(void);
 #ifdef __cplusplus
 }
