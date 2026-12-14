@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-#define PI                  3.14159265359
+#define PI                  3.14159265359f
 #define SAMPLE_RATE_HZ      48000.0f
 
 #define LUT_SIZE            2048u
