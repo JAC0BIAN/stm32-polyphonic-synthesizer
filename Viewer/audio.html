@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STM32 Synthesizer – Audio Samples</title>
+<style>
+:root {
+  color-scheme: dark;
+  /* GitHub Dark-inspired palette */
+  --bg: #010409;
+  --panel: #0d1117;
+  --hover: #161b22;
+  --ink: #e6edf3;
+  --muted: #8b949e;
+  --line: #30363d;
+  --accent: #58a6ff;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 56px}
+h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.2;margin:0 0 16px;font-weight:600;letter-spacing:-0.035em}
+.lead{max-width:60ch;color:var(--muted);margin:0 0 32px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+
+/* Preset list */
+ul.presets{list-style:none;margin:0;padding:0}
+.preset{display:grid;grid-template-columns:1fr minmax(0,240px);gap:6px 16px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);transition:background .15s ease}
+.preset:first-child{border-top:0}
+.preset:hover,.preset.playing{background:var(--hover)}
+.preset.playing{box-shadow:inset 3px 0 0 var(--accent)}
+.preset strong{display:block;font-weight:650}
+.preset span{display:block;font-size:.85rem;color:var(--muted)}
+.preset audio{width:100%;height:36px;accent-color:var(--accent)}
+@media (max-width:600px){
+  .preset{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>STM32 synthesizer presets</h1>
+    <p class="lead">Audio samples of all 22 factory presets.</p>
+  </header>
+
+  <main>
+    <ul class="panel presets" id="presets" aria-label="Audio samples"></ul>
+  </main>
+
+  <footer>
+    <p>Copyright © 2026 Jakub Łukaszewski, Artur Michna. All rights reserved. The audio samples and page content are provided for viewing only; any use, copying, modification or distribution requires prior written permission from the authors.</p>
+  </footer>
+</div>
+
+<script>
+const AUDIO_DIR = "../Audio samples/";
+const PRESETS = [
+ ["Init","Init","Plain sawtooth, no effects. The starting point for your own sounds"],
+ ["ElectricPiano","Electric Piano","Bright, short piano with light chorus and reverb"],
+ ["HomePiano","Home Piano","Softer, darker piano with compression"],
+ ["DreamyPiano","Dreamy Piano","Piano drowned in a very long reverb"],
+ ["SynthBrass","Synth Brass","Two detuned sawtooth oscillators with mild overdrive"],
+ ["StringEnsemble","String Ensemble","Slow attack, wide 8-voice chorus"],
+ ["Fingerbass","Finger Plucked Bass","Punchy bass with a sub-octave layer"],
+ ["SynthFlute","Synth Flute","Soft sine tone with gentle chorus"],
+ ["Duststorm","Duststorm","Distorted saw and square lead. An oddly familiar sound?"],
+ ["HomeOrgans","Home Organs","Organ tone with chorus and slow phaser"],
+ ["NylonGuitar","Nylon Guitar","Plucked, warm, short decay"],
+ ["Marimba","Marimba","Percussive mallet sound, no sustain"],
+ ["Bells","Bells","Detuned sine pair with delay and long reverb"],
+ ["ChurchOrgans","Church Organs","Big, slow organ with flanger and huge reverb"],
+ ["SpacePhaser","Space Phaser","Slow sweeping phaser pad"],
+ ["AggressivePhaser","Aggressive Phaser","Faster, resonant phaser combined with flanger"],
+ ["WhooshyFlanger","Whooshy Flanger","Classic “jet plane” flanger sweep"],
+ ["MetallicFlanger","Metallic Flanger","Short, metallic, fast flanger"],
+ ["Choir","Choir","Slow, wide choir pad"],
+ ["MetalBass","Metal Bass","Heavy distorted bass"],
+ ["MetalGuitar","Metal Guitar","Aggressive fuzz lead"],
+ ["IndustrialSynth","Industrial Synth","Dark, distorted, phased bass"]
+];
+const list = document.getElementById("presets");
+PRESETS.forEach(([file,name,desc])=>{
+  const li = document.createElement("li");
+  li.className = "preset";
+  li.innerHTML = '<div><strong></strong><span></span></div><audio controls preload="none"></audio>';
+  li.querySelector("strong").textContent = name;
+  li.querySelector("span").textContent = desc;
+  const a = li.querySelector("audio");
+  a.src = encodeURI(AUDIO_DIR + file + ".wav");
+  a.setAttribute("aria-label", "Play " + name);
+  list.appendChild(li);
+});
+document.addEventListener("play", e=>{
+  document.querySelectorAll(".preset audio").forEach(a=>{
+    if(a!==e.target) a.pause();
+    a.closest(".preset").classList.toggle("playing", a===e.target);
+  });
+}, true);
+document.addEventListener("pause", e=>{
+  const row = e.target.closest && e.target.closest(".preset");
+  if(row) row.classList.remove("playing");
+}, true);
+</script>
+</body>
+</html>

@@ -6,8 +6,8 @@
 
 | File              | Use |
 |-------------------|-----|
-| `STM32Holder.3mf` | Ready to print. Open in your slicer (units and settings included) |
-| `STM32Holder.step`  | Editable CAD model. Open in Fusion 360, FreeCAD, SolidWorks, etc. |
+| `STMHolder.3mf` | Ready to print. Open in your slicer (units and settings included) |
+| `STMHolder.step`  | Editable CAD model. Open in Fusion 360, FreeCAD, SolidWorks, etc. |
 
 ---
 

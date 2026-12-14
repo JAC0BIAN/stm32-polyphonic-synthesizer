@@ -1,8 +1,8 @@
 # STM32-based polyphonic digital sound synthesizer
 
 [![Platform](https://img.shields.io/badge/platform-STM32F746G--DISCO-03234B.svg)](https://www.st.com/en/evaluation-tools/32f746gdiscovery.html)
-[![CAD](https://img.shields.io/badge/CAD-CASING-green.svg)](CAD)
-[![SAMPLES](https://img.shields.io/badge/AUDIO-SAMPLES-blue.svg)](Audio%20samples)
+[![CAD](https://img.shields.io/badge/CAD-CASING-green.svg)](https://github.com/JAC0BIAN/stm32-polyphonic-synthesizer/Viewer/viewer.html)
+[![SAMPLES](https://img.shields.io/badge/AUDIO-SAMPLES-blue.svg)](https://github.com/JAC0BIAN/stm32-polyphonic-synthesizer/Viewer/audio.html)
 
 This project is a real-time polyphonic digital synthesizer developed as part of an engineering thesis. It is designed for an embedded STM32 platform and features polyphonic audio synthesis, multiple oscillator types, digital filters, ADSR envelopes, time-based audio effects, USB-MIDI support, and a touchscreen user interface. The project focuses on efficient DSP implementation to achieve low-latency, high-quality audio performance.
 

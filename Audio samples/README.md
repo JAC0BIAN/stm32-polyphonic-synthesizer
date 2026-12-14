@@ -17,7 +17,7 @@ Recordings of the synthesizer's 22 factory presets.
 | 1 | `ElectricPiano.wav`    | Electric Piano      | Bright, short piano with light chorus and reverb                           |
 | 2 | `HomePiano.wav`        | Home Piano          | Softer, darker piano with compression                                      |
 | 3 | `DreamyPiano.wav`      | Dreamy Piano        | Piano drowned in a very long reverb                                        |
-| 4 | `SynthBrassrass.wav`   | Synth Brass         | Two detuned sawtooth oscillators with mild overdrive                       |
+| 4 | `SynthBrass.wav`   | Synth Brass         | Two detuned sawtooth oscillators with mild overdrive                       |
 | 5 | `StringEnsemble.wav`   | String Ensemble     | Slow attack, wide 8-voice chorus                                           |
 | 6 | `Fingerbass.wav`       | Finger Plucked Bass | Punchy bass with a sub-octave layer                                        |
 | 7 | `SynthFlute.wav`       | Synth Flute         | Soft sine tone with gentle chorus                                          |
