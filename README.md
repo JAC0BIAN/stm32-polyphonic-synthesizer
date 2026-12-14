@@ -1,14 +1,18 @@
 # STM32-based polyphonic digital sound synthesizer
 
+[![Platform](https://img.shields.io/badge/platform-STM32F746G--DISCO-03234B.svg)](https://www.st.com/en/evaluation-tools/32f746gdiscovery.html)
+[![CAD](https://img.shields.io/badge/CAD-CASING-green.svg)](CAD)
+[![SAMPLES](https://img.shields.io/badge/AUDIO-SAMPLES-blue.svg)](Audio%20samples)
+
 This project is a real-time polyphonic digital synthesizer developed as part of an engineering thesis. It is designed for an embedded STM32 platform and features polyphonic audio synthesis, multiple oscillator types, digital filters, ADSR envelopes, time-based audio effects, USB-MIDI support, and a touchscreen user interface. The project focuses on efficient DSP implementation to achieve low-latency, high-quality audio performance.
 
-## Project status
-- [x] Basic project setup
-- [x] MIDI-USB communication
-- [x] Audio synthesis
-- [x] Antialiasing
-- [x] Effects
-- [x] Touchscreen GUI
+## Repository structure
+
+| Path                             | Content |
+|----------------------------------|---------|
+| `Core/`, `Drivers/`, `TouchGFX/` | Firmware and GUI |
+| `Audio samples/`                 | [Audio demos of all presets](docs/audio/README.md) |
+| `CAD/`                           | [3D-printable enclosure](hardware/enclosure/README.md) |
 
 ## Requirements
 
@@ -89,3 +93,10 @@ This project uses external software components licensed as follows:
 | STM32Utilities          | [BSD 3-Clause](https://github.com/STMicroelectronics/STM32CubeF7/blob/master/LICENSE.md)                              |
 | STM32 Projects          | [SLA0044 (BSD-3-Clause for basic Examples)](https://github.com/STMicroelectronics/STM32CubeF7/blob/master/LICENSE.md) |
 | TouchGFX				  | [SLA0044](https://github.com/STMicroelectronics/STM32CubeF7/blob/master/LICENSE.md) |
+
+---
+
+Copyright © 2026 Jakub Łukaszewski, Artur Michna. All rights reserved.
+The source code, 3D models and audio samples in this repository are
+provided for viewing only. Any use, copying, modification or distribution
+requires prior written permission from the authors.
