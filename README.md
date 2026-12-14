@@ -1,18 +1,18 @@
 # STM32-based polyphonic digital sound synthesizer
 
 [![Platform](https://img.shields.io/badge/platform-STM32F746G--DISCO-03234B.svg)](https://www.st.com/en/evaluation-tools/32f746gdiscovery.html)
-[![CAD](https://img.shields.io/badge/CAD-CASING-green.svg)](https://github.com/JAC0BIAN/stm32-polyphonic-synthesizer/Viewer/viewer.html)
-[![SAMPLES](https://img.shields.io/badge/AUDIO-SAMPLES-blue.svg)](https://github.com/JAC0BIAN/stm32-polyphonic-synthesizer/Viewer/audio.html)
+[![CAD](https://img.shields.io/badge/CAD-CASING-green.svg)](https://JAC0BIAN.github.io/stm32-polyphonic-synthesizer/Viewer/viewer.html)
+[![SAMPLES](https://img.shields.io/badge/AUDIO-SAMPLES-blue.svg)](https://JAC0BIAN.github.io/stm32-polyphonic-synthesizer/Viewer/audio.html)
 
 This project is a real-time polyphonic digital synthesizer developed as part of an engineering thesis. It is designed for an embedded STM32 platform and features polyphonic audio synthesis, multiple oscillator types, digital filters, ADSR envelopes, time-based audio effects, USB-MIDI support, and a touchscreen user interface. The project focuses on efficient DSP implementation to achieve low-latency, high-quality audio performance.
 
 ## Repository structure
 
-| Path                             | Content |
-|----------------------------------|---------|
-| `Core/`, `Drivers/`, `TouchGFX/` | Firmware and GUI |
-| `Audio samples/`                 | [Audio demos of all presets](docs/audio/README.md) |
-| `CAD/`                           | [3D-printable enclosure](hardware/enclosure/README.md) |
+| Path                             | Content                                         |
+|----------------------------------|-------------------------------------------------|
+| `Core/`, `Drivers/`, `TouchGFX/` | Firmware and GUI                                |
+| `Audio samples/`                 | [Audio demos of all presets](https://github.com/JAC0BIAN/stm32-polyphonic-synthesizer/tree/main/Audio%20samples#readme) |
+| `CAD/`                           | [3D-printable enclosure](CAD/README.md)         |
 
 ## Requirements
 
