@@ -12,38 +12,47 @@ This project is a real-time polyphonic digital synthesizer developed as part of 
 |----------------------------------|-------------------------------------------------|
 | `Core/`, `Drivers/`, `TouchGFX/` | Firmware and GUI                                |
 | `Audio samples/`                 | [Audio demos of all presets](https://github.com/JAC0BIAN/stm32-polyphonic-synthesizer/tree/main/Audio%20samples#readme) |
-| `CAD/`                           | [3D-printable enclosure](CAD/README.md)         |
+| `CAD/`                           | [3D-printable enclosure](CAD/)         |
 
 ## Requirements
 
-The project is developed and tested on the **STM32F746G-DISCO Discovery Kit** by **STMicroelectronics**.
+The project is developed and tested on the **STM32F746G-DISCO Discovery Kit** by **STMicroelectronics**. 
 
 ### Required software:
+To build and run the project you need a **Windows 10 or 11** PC (TouchGFX Designer is Windows-only).
+ 
+- **[STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html)** 1.18.1 or newer (newer versions may require project metadata updates). On Windows, its installer also installs the ST-LINK USB driver.
+- **TouchGFX Designer 4.26.1**. It is distributed as part of [X-CUBE-TOUCHGFX](https://www.st.com/en/development-tools/touchgfxdesigner.html): download version 4.26.1, unzip it and run the `.msi` installer from `Utilities/PC_Software/TouchGFXDesigner`.
 
-- **STM32CubeIDE** 1.18.1 or newer (newer versions may require project metadata updates),
-- **STM32CubeMX** (required separately in newer STM32CubeIDE versions for editing `.ioc` configuration files),
-- **TouchGFX Designer & environment** preferably version 4.26.1 (needed for GUI code generation and GUI modifications).
+Optional software:
+- **Git** (optional, you can also download the repository as a ZIP file).
+- **STM32CubeMX** (optional, required separately in newer STM32CubeIDE versions for editing `.ioc` configuration files, only if you want to modify the hardware configuration).
+---
+Downloading software from ST **requires a free STMicroelectronics account**.
 
 ### Required hardware
-
+ 
 - **STM32F746G-DISCO** Discovery Kit.
-- USB-MIDI controller.
-- USB Mini-B cable for the ST-LINK interface (programming, debugging and optionally powering the board),
-- Micro-USB cable for the USB FS OTG connector (connecting the MIDI controller),
-- Micro-USB cable with an external 5 V USB power supply for the USB HS connector (when using an external power source).
+- USB-MIDI controller. It should be **class compliant** (work without a dedicated driver) and be connected directly, without a USB hub.
+- USB Type-A to **Mini-B** data cable for the ST-LINK interface (programming, debugging and optionally powering the board).
+- **Micro-USB OTG adapter** (Micro-B plug to USB-A socket) and the controller's own USB cable.
+- Headphones or powered speakers with a **3.5 mm jack**.
+- Optional: a 5 V USB power supply and a Micro-USB cable (see [Power supply](#power-supply)).
 
-## Hardware connections
+| Board connector | Connect to | Purpose |
+|---|---|---|
+| USB ST-LINK (**CN14**, Mini-B) | PC | Programming, debugging and power. |
+| USB FS OTG (**CN13**, Micro-USB) | USB-MIDI controller, through the OTG adapter | USB host communication and MIDI message transfer. |
+| Green audio jack (**CN10**) | Headphones or powered speakers | Sound output. |
+| USB HS (**CN12**, Micro-USB) | 5 V USB power supply | Alternative power source. |
+ 
+The board has two Micro-USB connectors. Check the label next to the connector: the MIDI controller goes to **USB FS**, not USB HS.
 
-The system uses three USB connections:
+---
 
-| Connection | Purpose |
-|---|---|
-| PC ↔ USB ST-LINK | Programming, debugging and communication with the development environment. |
-| External 5 V supply ↔ USB HS | Alternative power source for the STM32F746G-DISCO board. |
-| USB FS OTG ↔ USB-MIDI controller | USB host communication and MIDI message transfer. |
+### Power supply
 
-
-The STM32F746G-DISCO board supports two power configurations. Set the **JP1 jumper** according to the selected power source.
+The STM32F746G-DISCO board supports two power configurations. Set the **JP1 jumper** according to the selected power source. Make sure JP1 is set to the correct position **before** powering the board. Refer to the official [STM32F746G-DISCO user manual](https://www.st.com/resource/en/user_manual/um1907-discovery-kit-with-stm32f746ng-mcu-stmicroelectronics.pdf#page=17) for the exact jumper configuration (Figures 9 & 11 in 6.4 "Power Supply").
 
 **Option 1: Power through ST-LINK**
 
@@ -62,17 +71,48 @@ In both configurations, connect the USB-MIDI controller to the **USB FS OTG** co
 
 The USB FS OTG port is used for USB host communication with the MIDI controller. The USB HS port is used as an external power input in the second configuration.
 
-**Important:** Make sure JP1 is set to the correct position before powering the board. Refer to the official [STM32F746G-DISCO user manual](https://www.st.com/resource/en/user_manual/um1907-discovery-kit-with-stm32f746ng-mcu-stmicroelectronics.pdf#page=17) for the exact jumper configuration.
-
 ## Setup
 
 The project is prepared for the STM32F746G-DISCO board. After cloning the repository and installing the required software, no manual firmware configuration should be necessary.
-1. **Clone the repository**,
-2. **Open TouchGFX/SynthTouchGFX.touchgfx** file in TouchGFX Designer (just double click it in project view),
-3. In TouchGFX Designer, click the **Generate Code** button (marked with `</>`),
-4. **Run the project** Click the Run button in CubeIDE.
+1. **Clone this repository**: ```git clone https://github.com/JAC0BIAN/stm32-polyphonic-synthesizer.git```
+2. **Import the project to IDE.** Start STM32CubeIDE and accept the proposed workspace folder (keep it outside the project folder). Select **File → Import… → General → Existing Projects into Workspace**, choose the project folder and click **Finish**.
+3. **Generate the GUI code.** In Project Explorer or in file explorer, double-click `TouchGFX/SynthTouchGFX.touchgfx`. In TouchGFX Designer, click **Generate Code** (the `</>` button) and wait until it finishes. This step is **required**: the project will not build without it.
+4. Build. Select the project in Project Explorer, then select Project → Build Project (F11). The console should report 0 errors (warnings may appear, as long as there are no errors th build is succesfull).
+5. **Connect the board** to the PC via USB-STLink.
+6. **Run project.** In *Project Explorer*, right-click `stm32-polyphonic-synthesizer Debug.launch` and select **Run As → stm32-polyphonic-synthesizer Debug**. Use this file, because it already contains the external loader settings. Wait until the console reports that the download has been verified.
 
 If the LCD screen appears empty after running the project on board, restart STM32 board using the **Reset button B2** (black button).
+
+## First sound
+
+1. Power the board, [build and run](#setup) the code.
+2. Connect headphones or powered speakers to the green jack (**CN10**). Set the speaker volume low at first.
+3. Connect the MIDI controller to **USB FS** (CN13) through the OTG adapter.
+4. The green user LED **LD1** turns on when the controller is detected & and a USB icon appears in GUI.
+5. Press a key on the controller. You should hear sound.
+
+## Troubleshooting
+ 
+| Problem | What to do |
+|---|---|
+| Build errors about missing TouchGFX files | Repeat step 2 (**Generate Code**), then build again. |
+| ST-LINK is not detected | Check that the cable supports data (not charging only) and is connected to CN14. |
+| Programming fails, for example at an address starting with `0x90` | Check the [external loader](#changing-the-external-loader). |
+| The screen is empty after programming | Press the **Reset button B2** (black button). |
+| Graphics or text are missing or distorted | Check the external loader, then run the project again. |
+| LD1 stays off | Check that the controller is in the **USB FS** port and the adapter is an OTG adapter. Try [option 2](#power-supply) or another controller. |
+| LD1 is on, but there is no sound | Check that the output is plugged into the **green** jack and the speakers are powered and turned up. |
+ 
+### Changing the external loader
+ 
+1. Select **Run → Run Configurations…**
+2. Under **STM32 C/C++ Application**, select **stm32-polyphonic-synthesizer Debug**.
+3. Open the **Debugger** tab and find **External loaders**.
+4. Click **Add** and select the loader for your board revision. Make sure it is enabled.
+5. Disable or remove the other external loader.
+6. Click **Apply**, then **Run**.
+
+
 ## Authors
 
 - Jakub Łukaszewski ([@JAC0BIAN](https://github.com/JAC0BIAN))
