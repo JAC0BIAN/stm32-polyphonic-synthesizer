@@ -12,6 +12,6 @@
 ---
 
 Copyright © 2026 Jakub Łukaszewski, Artur Michna. All rights reserved.
-The source code, 3D models and audio samples in this repository are
+The original source code, 3D models and audio samples in this repository are
 provided for viewing only. Any use, copying, modification or distribution
-requires prior written permission from the authors.
+requires prior written permission from the authors. Third-party components remain under their own licenses.

@@ -52,7 +52,8 @@ The board has two Micro-USB connectors. Check the label next to the connector: t
 
 ### Power supply
 
-The STM32F746G-DISCO board supports two power configurations. Set the **JP1 jumper** according to the selected power source. Make sure JP1 is set to the correct position **before** powering the board. Refer to the official [STM32F746G-DISCO user manual](https://www.st.com/resource/en/user_manual/um1907-discovery-kit-with-stm32f746ng-mcu-stmicroelectronics.pdf#page=17) for the exact jumper configuration (Figures 9 & 11 in 6.4 "Power Supply").
+The STM32F746G-DISCO board supports two power configurations. Set the **JP1 jumper** according to the selected power source. Make sure JP1 is set to the correct position **before** powering the board. Refer to the official [STM32F746G-DISCO user manual](https://www.st.com/resource/en/user_manual/um1907-discovery-kit-with-stm32f746ng-mcu-stmicroelectronics.pdf#page=17) for the exact jumper configuration (Figures 9 & 11 in 6.4 "Power Supply", 6.5 "Programming/debugging when the power supply is not from
+ST-LINK (5V link)").
 
 **Option 1: Power through ST-LINK**
 
@@ -77,7 +78,7 @@ The project is prepared for the STM32F746G-DISCO board. After cloning the reposi
 1. **Clone this repository**: ```git clone https://github.com/JAC0BIAN/stm32-polyphonic-synthesizer.git```
 2. **Import the project to IDE.** Start STM32CubeIDE and accept the proposed workspace folder (keep it outside the project folder). Select **File → Import… → General → Existing Projects into Workspace**, choose the project folder and click **Finish**.
 3. **Generate the GUI code.** In Project Explorer or in file explorer, double-click `TouchGFX/SynthTouchGFX.touchgfx`. In TouchGFX Designer, click **Generate Code** (the `</>` button) and wait until it finishes. This step is **required**: the project will not build without it.
-4. Build. Select the project in Project Explorer, then select Project → Build Project (F11). The console should report 0 errors (warnings may appear, as long as there are no errors th build is succesfull).
+4. Build. Select the project in Project Explorer, then select Project → Build Project (F11). The console should report 0 errors (warnings may appear, as long as there are no errors the build is succesfull).
 5. **Connect the board** to the PC via USB-STLink.
 6. **Run project.** In *Project Explorer*, right-click `stm32-polyphonic-synthesizer Debug.launch` and select **Run As → stm32-polyphonic-synthesizer Debug**. Use this file, because it already contains the external loader settings. Wait until the console reports that the download has been verified.
 
@@ -88,14 +89,14 @@ If the LCD screen appears empty after running the project on board, restart STM3
 1. Power the board, [build and run](#setup) the code.
 2. Connect headphones or powered speakers to the green jack (**CN10**). Set the speaker volume low at first.
 3. Connect the MIDI controller to **USB FS** (CN13) through the OTG adapter.
-4. The green user LED **LD1** turns on when the controller is detected & and a USB icon appears in GUI.
+4. The green user LED **LD1** turns on when the controller is detected and a USB icon appears in GUI.
 5. Press a key on the controller. You should hear sound.
 
 ## Troubleshooting
  
 | Problem | What to do |
 |---|---|
-| Build errors about missing TouchGFX files | Repeat step 2 (**Generate Code**), then build again. |
+| Build errors about missing TouchGFX files | Repeat step 3 (**Generate Code**), then build again. |
 | ST-LINK is not detected | Check that the cable supports data (not charging only) and is connected to CN14. |
 | Programming fails, for example at an address starting with `0x90` | Check the [external loader](#changing-the-external-loader). |
 | The screen is empty after programming | Press the **Reset button B2** (black button). |
@@ -137,6 +138,6 @@ This project uses external software components licensed as follows:
 ---
 
 Copyright © 2026 Jakub Łukaszewski, Artur Michna. All rights reserved.
-The source code, 3D models and audio samples in this repository are
+The original source code, 3D models and audio samples in this repository are
 provided for viewing only. Any use, copying, modification or distribution
-requires prior written permission from the authors.
+requires prior written permission from the authors. Third-party components remain under their own licenses.
